@@ -20,7 +20,6 @@ export interface NavLink {
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Products", href: "/safecarehub", megaMenu: true },
-  { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
