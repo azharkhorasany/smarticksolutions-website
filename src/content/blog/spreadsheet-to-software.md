@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "From Spreadsheet to Software: When Your Business Has Outgrown What You've Got"
 description: "Still running your business on spreadsheets and workarounds? Discover the signs you've outgrown your current tools — and what to do about it before the cracks become crises."
 pubDate: 2026-07-10

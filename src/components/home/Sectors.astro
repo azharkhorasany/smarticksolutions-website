@@ -1,0 +1,39 @@
+---
+const groups = [
+  {
+    title: 'Smartick SafeCareHub is for',
+    items: ['Nurseries', 'After-school and holiday clubs', 'Tuition centres', 'Wraparound care'],
+    link: { label: 'See SafeCareHub', href: '/safecarehub' },
+  },
+  {
+    title: 'Smartick SafeGate is for software that serves',
+    items: ['Schools and colleges', 'Gyms and leisure centres', 'Offices and workplaces', 'Visitor management'],
+    link: { label: 'See SafeGate', href: '/safegate' },
+  },
+];
+---
+
+<section class="py-16 md:py-24 bg-navy-50" aria-labelledby="sectors-heading">
+  <div class="container-custom">
+    <div class="max-w-2xl reveal">
+      <p class="section-label">Who it is for</p>
+      <h2 id="sectors-heading" class="section-title">Made for places that look after people.</h2>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+      {groups.map((group) => (
+        <div class="card p-8 reveal">
+          <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">{group.title}</h3>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="px-4 py-2 rounded-full border border-navy-200 bg-white text-navy-800 text-sm font-medium">{item}</li>
+            ))}
+          </ul>
+          <a href={group.link.href} class="inline-flex items-center gap-1.5 mt-6 font-bold text-sm text-navy hover:text-scarlet transition-colors">
+            {group.link.label}
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

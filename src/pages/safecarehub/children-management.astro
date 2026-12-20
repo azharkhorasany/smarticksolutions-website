@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import consentCard from '../../assets/product/person-page-child.png';
+import parentAbsence from '../../assets/product/parent-absence.png';
+import sitesRooms from '../../assets/product/setup-sites-rooms.png';
+---
+
+<BaseLayout
+  title="Children Management | SafeCareHub"
+  description="Smartick SafeCareHub children management: who may collect each child, medical and handover notes, face recognition consent, rooms and booked sessions, in one record."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Children Management', url: '/safecarehub/children-management' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Children Management"
+      title="Every child's record, in one place."
+      body="Who may collect them, what staff need to know, and whether face recognition is on. Smartick SafeCareHub keeps it all in one record for each child."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+
+
+    <FeatureSection
+      label="The child's record"
+      title="What each record holds."
+      points={[
+        'A list of who may collect, and the child’s main contacts.',
+        'A do-not-release list, with an urgent alert if someone on it turns up.',
+        'Medical and handover notes, shown to staff at the moment of release.',
+        'Whether face recognition is on, and whether a parent’s consent has been recorded.',
+        'The child’s room and age group.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={consentCard}
+          alt="A child's record in SafeCareHub showing that face recognition is off, that consent has not been recorded, and that the child signs in with a card or with staff instead."
+          caption="A child's record. Face recognition is off until a parent gives consent."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="Adding children"
+      title="Get your children in, your way."
+      intro="Add children one by one, from a spreadsheet, or keep them in step with your own system."
+      points={[
+        'A spreadsheet import shows a preview first. Every row is marked as new, an update or a problem (with the reason) before anything changes. You then import the good rows, or cancel.',
+        'Rooms with age groups, so ratios are worked out the right way.',
+        'Several sites under one account.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={sitesRooms}
+          alt="The set-up page for sites and rooms, listing a site with a room, the ages in it and the number of children per adult."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="Sessions and absences"
+      title="Know who should be there."
+      points={[
+        'Booked sessions, with absences, late arrivals and unexpected arrivals.',
+        'Parents can report an absence from their link, with a choice of ill, holiday or something else.',
+      ]}
+      link={{ label: 'See Parent Links', href: '/safecarehub/parent-links' }}
+    >
+      <div slot="media">
+        <Screenshot
+          variant="phone"
+          src={parentAbsence}
+          alt="A parent's phone with a form to report that their child is absent, with a choice of ill, holiday or something else."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="Face recognition and consent"
+      title="A choice for every child."
+      intro="For children, face recognition is off by default. It switches on only with a parent's consent, and any parent can withdraw it. A child's own objection always wins."
+      link={{ label: 'Read how we handle consent and data', href: '/safecarehub/safeguarding-and-data-protection' }}
+    />
+
+    <RelatedPages
+      items={[
+        { label: 'Verified Children Collection', href: '/safecarehub/verified-children-collection', text: 'Only the right adult takes a child home.' },
+        { label: 'Parent Links', href: '/safecarehub/parent-links', text: 'No account, no password.' },
+        { label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports', text: 'Know who is in, and prove it.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you a child's record and the register."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

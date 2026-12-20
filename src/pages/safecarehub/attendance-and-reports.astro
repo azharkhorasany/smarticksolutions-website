@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import dashboard from '../../assets/product/dashboard.png';
+import onSiteNow from '../../assets/product/on-site-now.png';
+import history from '../../assets/product/history.png';
+import dailyRegister from '../../assets/product/reports-daily-register.png';
+const pains = [
+  {
+    pain: 'Who is in right now?',
+    detail: 'Staff count heads, and the number is different each time.',
+    answer: 'The dashboard and On site now show everyone in, with a printable roll-call.',
+  },
+  {
+    pain: 'Is every room in ratio?',
+    detail: 'You find out when someone counts, or when an inspector does.',
+    answer: 'Live ratios for each room by age group, with an alert when you are out.',
+    link: { label: 'Staff alerts', href: '/safecarehub/staff-alerts' },
+  },
+  {
+    pain: 'Can you settle a parent’s query about a day?',
+    detail: 'You are left piecing it together from a paper register.',
+    answer: 'Every sign-in and sign-out is kept, with how it happened and who collected.',
+  },
+  {
+    pain: 'Who was booked but did not come?',
+    detail: 'The register shows who came, not who should have.',
+    answer: 'Booked sessions show absences, late arrivals and unexpected arrivals.',
+  },
+  {
+    pain: 'How long does month-end reporting take?',
+    detail: 'The register, staff hours and the visitor book are all in different places.',
+    answer: 'The reports are ready when you are, with spreadsheet downloads.',
+  },
+];
+---
+
+<BaseLayout
+  title="Attendance & Reports | SafeCareHub"
+  description="Smartick SafeCareHub attendance and reports: a live register, history of every sign-in and sign-out, booked sessions, live ratios and reports with spreadsheet downloads."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Attendance & Reports', url: '/safecarehub/attendance-and-reports' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Attendance & Reports"
+      title="Know who is in, and prove it."
+      body="A live register without paper, a full history, and the reports you need, all from the same sign-ins at your door."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+
+
+    <PainPoints
+      label="Your register and reports"
+      title="Can you say who is in right now, and prove who was in last Tuesday?"
+      intro="Registers, ratios and reports are daily work. Here is what changes."
+      items={pains}
+    />
+
+    <FeatureSection
+      label="Right now"
+      title="See your setting at a glance."
+      points={[
+        'The dashboard shows children, staff and visitors in, your ratio, and what needs attention.',
+        'On site now is refreshed every 15 seconds, with a printable roll-call.',
+      ]}
+    >
+      <div slot="media" class="space-y-6">
+        <Screenshot
+          src={dashboard}
+          alt="The dashboard showing today's totals for children, staff and visitors in, the ratio, and items that need attention."
+        />
+        <Screenshot
+          src={onSiteNow}
+          alt="The On site now page listing the children, staff and visitors currently in the building, with a button to print a roll-call."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="History"
+      title="Every sign-in and sign-out."
+      points={[
+        'How it happened: face, card, staff or school run.',
+        'Who collected.',
+        'Booked sessions, with absences, late arrivals and unexpected arrivals.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={history}
+          alt="The attendance history page, listing each sign-in and sign-out with how it happened, who collected, and any corrections."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="Ratios"
+      title="Always know if a room is in ratio."
+      intro="Live staff-to-child ratios for each room, by age group, with an alert when you are out of ratio."
+    />
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="Reports"
+      title="Reports, ready when you are."
+      points={[
+        'Daily register.',
+        'Attendance summary.',
+        'Staff hours.',
+        'Ratios.',
+        'Visitor book.',
+        'Spreadsheet downloads for each report.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={dailyRegister}
+          alt="The daily register report showing who attended, their times in and out, who collected each child, and a button to download a spreadsheet."
+        />
+      </div>
+    </FeatureSection>
+
+    <RelatedPages
+      items={[
+        { label: 'Children Management', href: '/safecarehub/children-management', text: 'Every child’s record, in one place.' },
+        { label: 'Visitor Management', href: '/safecarehub/visitor-management', text: 'Visitors sign in at the same tablet.' },
+        { label: 'Fire Drills and Evacuations', href: '/safecarehub/fire-drills-and-evacuations', text: 'A printable record of every drill.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the register and the reports."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

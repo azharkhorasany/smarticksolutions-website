@@ -1,0 +1,33 @@
+---
+import ProductHero from '../ProductHero.astro';
+import Screenshot from '../Screenshot.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+import kioskStart from '../../assets/product/kiosk-start.png';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+const {
+  title = 'Know who is in the building. Know who takes each child home.',
+  body = "Smartick SafeCareHub runs a nursery or club's door, register and collections. Parents stay in the loop by text or email.",
+} = Astro.props;
+---
+
+<ProductHero
+  eyebrow="Smartick Solutions"
+  title={title}
+  body={body}
+  primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+  secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
+  note="Also from us: Smartick SafeGate, a sign-in and sign-out gate for software companies."
+>
+  <Screenshot
+    slot="media"
+    variant="tablet"
+    src={kioskStart}
+    alt="The SafeCareHub sign-in screen on a tablet, with large buttons labelled Scan Face, Scan Card, Visitors and Staff: sign someone in, and a Help button."
+    sizes="(min-width: 1024px) 560px, 92vw"
+    priority
+  />
+</ProductHero>

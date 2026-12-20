@@ -1,0 +1,67 @@
+---
+import { PRODUCT_MENU } from '../data/products';
+
+// Pages that are not in the Products menu.
+const EXTRA_PAGES: Record<string, string> = {
+  '/safecarehub/features': 'Features',
+  '/safecarehub/getting-started': 'Getting started',
+  '/safecarehub/safeguarding-and-data-protection': 'Safeguarding and data protection',
+};
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const trail: Crumb[] = [{ label: 'Home', href: '/' }];
+
+const product = PRODUCT_MENU.find((p) => path === p.href || path.startsWith(p.href + '/'));
+if (product) {
+  trail.push({ label: product.label.replace(/^Smartick /, ''), href: product.href });
+  if (path !== product.href) {
+    let found = false;
+    for (const group of product.groups) {
+      if (group.href === path) {
+        trail.push({ label: group.label });
+        found = true;
+        break;
+      }
+      const item = group.items?.find((i) => i.href === path);
+      if (item) {
+        trail.push({ label: group.label, href: group.href });
+        trail.push({ label: item.label });
+        found = true;
+        break;
+      }
+    }
+    if (!found && EXTRA_PAGES[path]) trail.push({ label: EXTRA_PAGES[path] });
+  }
+}
+---
+
+{trail.length > 1 && (
+  <nav class="bg-white border-b border-gray-100" aria-label="Breadcrumb">
+    <div class="container-custom">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 py-3 text-sm text-gray-500">
+        {trail.map((crumb, i) => {
+          const last = i === trail.length - 1;
+          return (
+            <li class="flex items-center gap-2">
+              {i > 0 && (
+                <svg class="h-3.5 w-3.5 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              )}
+              {last ? (
+                <span class="font-semibold text-navy-dark" aria-current="page">{crumb.label}</span>
+              ) : crumb.href ? (
+                <a href={crumb.href} class="hover:text-navy hover:underline underline-offset-2 transition-colors">{crumb.label}</a>
+              ) : (
+                <span>{crumb.label}</span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </nav>
+)}

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import kioskStart from '../../assets/product/kiosk-start.png';
+import onSiteNow from '../../assets/product/on-site-now.png';
+import visitorPass from '../../assets/product/visitor-pass.png';
+import visitorBook from '../../assets/product/visitor-book-passes.png';
+const pains = [
+  {
+    pain: 'Can you read last week’s visitor book?',
+    detail: 'Handwriting you cannot read, a name left blank, and no record of when someone left.',
+    answer: 'Visitors fill in a short form on the kiosk, and that becomes your visitor book.',
+  },
+  {
+    pain: 'Is that visitor still here?',
+    detail: 'They signed in at ten. Did they sign out?',
+    answer: 'Visitors are counted and listed with everyone else on site, including in a fire drill.',
+    link: { label: 'Fire drills and evacuations', href: '/safecarehub/fire-drills-and-evacuations' },
+  },
+  {
+    pain: 'Who else can a visitor see in the book?',
+    detail: 'An open book shows every name to the next person who signs it.',
+    answer: 'No list of names is shown at the door.',
+  },
+  {
+    pain: 'What if a visitor leaves without signing out?',
+    detail: 'The book still says they are here, days later.',
+    answer: 'With passes, a visitor scans out, a pass stops working at the end of the day, and reception signs out anyone without one.',
+  },
+  {
+    pain: 'What if someone asks to be erased?',
+    detail: 'A name written in a paper book cannot be taken out.',
+    answer: 'They are removed from the visitor book at once, with their pass and their name on past evacuation records.',
+  },
+];
+---
+
+<BaseLayout
+  title="Visitor Management | SafeCareHub"
+  description="Smartick SafeCareHub visitor management: visitors sign in at the kiosk with a short form that becomes your visitor book, and are counted on site and in fire drills."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Visitor Management', url: '/safecarehub/visitor-management' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Visitor Management"
+      title="Know who is in the building, visitors included."
+      body="Visitors sign in at the same tablet as everyone else, and your visitor book writes itself."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+
+
+    <PainPoints
+      label="Your visitor book"
+      title="If a visitor is still in the building tonight, would you know?"
+      intro="A paper visitor book looks like a small job until you need it. Here is what changes."
+      items={pains}
+    />
+
+    <FeatureSection
+      label="At the door"
+      title="A short form on the kiosk."
+      intro="A visitor taps Visitors and fills in a short form. That becomes your visitor book."
+      points={[
+        'No pen and paper at reception.',
+        'The kiosk carries your own logo and colours.',
+        'A member of staff can step in at any time from the Help button.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          variant="tablet"
+          src={kioskStart}
+          alt="The SafeCareHub kiosk start screen with buttons labelled Scan Face, Scan Card, Visitors and Staff: sign someone in."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      id="visitor-passes"
+      tone="tint"
+      reverse
+      label="Visitor passes (optional)"
+      title="A pass to carry, and to scan on the way out."
+      intro="If you want it, reception prints each visitor a bank-card size pass from the visitor book, on your own printer. The visitor scans it at the kiosk when they leave."
+      points={[
+        'The pass carries a QR code and the visitor’s details.',
+        'No list of names is shown at the door, so visitors cannot see who else is in the building.',
+        'A pass stops working when the visitor signs out, or at the end of the day.',
+        'Anyone without a working pass is signed out by reception.',
+        'Reception can print a new pass, or cancel one, from the visitor book.',
+      ]}
+      link={{ label: 'The same passes, in Smartick SafeGate', href: '/safegate/visitor-temporary-pass' }}
+    >
+      <div slot="media" class="space-y-6">
+        <Screenshot
+          src={visitorPass}
+          alt="A printed visitor pass with a QR code, the word Visitor, the visitor's name and organisation, who they are visiting, the time in, and the line Valid today only. A note says to scan the pass at the kiosk when leaving."
+          caption="A visitor pass, ready to print."
+        />
+        <Screenshot
+          src={visitorBook}
+          alt="The visitor book listing a visitor with their organisation, who they are visiting, car registration, in and out times, whether a pass was printed, and buttons to print a new pass or cancel the pass."
+          caption="The visitor book. Reception prints a new pass, or cancels one, from here."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="While they are here"
+      title="Counted, and listed."
+      points={[
+        'Visitors are counted on the dashboard, alongside children and staff.',
+        'The On site now page lists everyone currently in the building, visitors included, and you can print a roll-call.',
+        'In a fire drill or an evacuation, everyone on site is listed straight away.',
+      ]}
+      link={{ label: 'Fire drills and evacuations', href: '/safecarehub/fire-drills-and-evacuations' }}
+    >
+      <div slot="media">
+        <Screenshot
+          src={onSiteNow}
+          alt="The On site now page listing the children, staff and visitors currently in the building, with a button to print a roll-call."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      label="Afterwards"
+      title="Your visitor book, whenever you need it."
+      intro="The visitor book is one of your reports, and you can download it as a spreadsheet. A visitor who asks to be erased is removed from the visitor book at once, with their pass and their name on past evacuation records."
+      link={{ label: 'See Attendance & Reports', href: '/safecarehub/attendance-and-reports' }}
+    />
+
+    <RelatedPages
+      items={[
+        { label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports', text: 'Registers, history, ratios and the visitor book.' },
+        { label: 'Fire Drills and Evacuations', href: '/safecarehub/fire-drills-and-evacuations', text: 'Everyone on site is listed straight away.' },
+        { label: 'Staff Alerts', href: '/safecarehub/staff-alerts', text: 'A Help button on the kiosk alerts your staff.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the visitor sign-in."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

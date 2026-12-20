@@ -1,0 +1,27 @@
+---
+import MenuIcon from '../MenuIcon.astro';
+
+const facts = [
+  { icon: 'pin', title: 'Hosted in the UK', text: 'On Microsoft Azure, UK South.' },
+  { icon: 'link', title: 'Simple for parents', text: 'A link by text or email, with no account or password, for the one thing they need to do.' },
+  { icon: 'clock', title: 'Set-up in about an hour', text: 'Use the door and the register the morning after.' },
+  { icon: 'shield', title: 'Face recognition by consent', text: 'Off by default for children, and always a choice.' },
+];
+---
+
+<section class="relative py-14 overflow-hidden" style="background: linear-gradient(135deg, #070838 0%, #0f1360 50%, #1B1F8A 100%);" aria-label="Key facts">
+  <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(255,255,255,0.10) 1px, transparent 1px); background-size: 26px 26px;" aria-hidden="true"></div>
+  <div class="container-custom relative z-10">
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {facts.map((fact) => (
+        <li class="reveal flex items-start gap-4">
+          <MenuIcon name={fact.icon} />
+          <div>
+            <p class="font-extrabold text-white">{fact.title}</p>
+            <p class="text-navy-100 text-sm mt-1 leading-snug">{fact.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

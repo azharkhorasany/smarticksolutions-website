@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "AI for UK Businesses: Separating Hype From Genuine Opportunity"
 description: "AI is generating enormous amounts of noise. Here's a grounded view of where it actually creates business value — and where the hype outpaces the reality."
 pubDate: 2026-06-05

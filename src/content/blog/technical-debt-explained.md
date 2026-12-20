@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Technical Debt Explained: What It Is and Why It's Costing Your Business"
 description: "Technical debt is one of the most misunderstood concepts in software — and one of the most expensive to ignore. Here's what it means in plain English, and what to do about it."
 pubDate: 2025-07-10

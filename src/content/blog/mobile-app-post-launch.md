@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "What Happens After You Launch a Mobile App: A Guide to Post-Launch Maintenance"
 description: "Launching an app is the beginning, not the end. Here's what ongoing mobile app maintenance actually involves — and why getting it right matters as much as the initial build."
 pubDate: 2026-03-12

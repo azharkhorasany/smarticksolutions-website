@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "How to Choose the Right Tech Stack for Your Software Project"
 description: "The technology choices made at the start of a project shape everything that follows. Here's how to evaluate them clearly — and the questions that actually matter."
 pubDate: 2026-04-09

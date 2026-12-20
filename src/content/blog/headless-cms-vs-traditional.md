@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Headless CMS vs Traditional CMS: Which Is Right for Your Website?"
 description: "Headless CMS platforms are genuinely powerful — but they're not always the right tool. Here's an honest comparison to help you make the right choice for your project."
 pubDate: 2026-05-14

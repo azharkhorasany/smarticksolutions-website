@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import rotaTeam from '../../assets/product/rota-team.png';
+import holidaysCalendar from '../../assets/product/holidays-calendar.png';
+import myHolidays from '../../assets/product/holidays-my-holidays.png';
+import timePerson from '../../assets/product/time-person.png';
+
+const pains = [
+  {
+    pain: 'Does your rota live in a spreadsheet nobody else can see?',
+    detail: 'Staff ask what they are working next week, and the answer is on someone’s computer.',
+    answer: 'Each person’s rota is kept in SafeCareHub, and staff see their own hours on their phone.',
+  },
+  {
+    pain: 'What happens when one day is different from the usual?',
+    detail: 'A training day or a swapped shift gets changed on paper, or just in someone’s head.',
+    answer: 'Change a single date with a note. Back to default undoes it, and you can copy last week’s changes.',
+  },
+  {
+    pain: 'Are you in ratio on Monday, before Monday?',
+    detail: 'You find out when the children arrive and the numbers do not add up.',
+    answer: 'A ratio check against bookings shows the times with too few staff, as a warning, so you can fix the rota first.',
+    link: { label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports' },
+  },
+  {
+    pain: 'Who is covering when everyone wants the same week off?',
+    detail: 'Requests come by text, and the calendar is on the staff-room wall.',
+    answer: 'Staff ask from their phone, managers approve or decline, and a calendar shows the month at a glance.',
+  },
+  {
+    pain: 'Who has not turned up yet?',
+    detail: 'You notice a gap when a room is short, not when it starts.',
+    answer: 'The dashboard lists anyone on today’s rota who has not signed in 15 minutes after their start.',
+  },
+  {
+    pain: 'How long do the payroll figures take?',
+    detail: 'Hours and holidays are pulled together from several places every month.',
+    answer: 'Planned and worked hours, and holidays, come as spreadsheets ready for your payroll.',
+  },
+];
+---
+
+<BaseLayout
+  title="Staff Rotas and Holidays | SafeCareHub"
+  description="Staff rotas and holidays in Smartick SafeCareHub: each person's rota, a team rota with a ratio check against bookings, holidays with UK bank holidays, staff on their phones, and reports for payroll."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Staff Management', url: '/safecarehub/staff-management' },
+    { name: 'Staff Rotas', url: '/safecarehub/staff-rotas' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Staff Management"
+      title="Rotas and holidays your whole team can see."
+      body="Plan each person’s week, check you will be in ratio before the day, and let staff ask for holidays from their phone. It is part of SafeCareHub, switched on by Smartick for your setting."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Staff Management', href: '/safecarehub/staff-management' }}
+    />
+
+    <PainPoints
+      label="Your team’s week"
+      title="Could everyone on your team say, right now, when they are working next week?"
+      intro="Rotas and holidays are daily work for a manager. Here is what changes."
+      items={pains}
+    />
+
+    <FeatureSection
+      label="Each person’s rota"
+      title="Their hours, their breaks, their room."
+      points={[
+        'The hours each person works each weekday, in quarter hours, with their unpaid break and the site and room they work in.',
+        'Changes for single dates, such as a training day or a swapped shift, each with a note.',
+        '“Back to default” undoes a change, and you can copy last week’s changes.',
+        'Staff see their own hours in My rota, on their phone.',
+      ]}
+    />
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="The team rota"
+      title="A site’s week at a glance, with a ratio check."
+      points={[
+        'Everyone who works at the site, with their paid hours for the week.',
+        'Copy last week, and print the rota for the staff room.',
+        'For each room and day, staff planned against the children booked, with the times when there would be too few staff. It is a warning, so you can fix the rota before the day.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={rotaTeam}
+          alt="The staff rota for a week, listing each member of staff with their hours and breaks each day, a warning that fewer staff are planned than children booked on one day, and a ratio check against bookings for each room."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="Holidays"
+      title="Allowances worked out, bank holidays already in."
+      points={[
+        'Each person’s allowance is worked out from their rota (the days they work, times 5.6 weeks), or set by hand.',
+        'You choose your holiday year, carry-over, and whether bank holidays come out of the allowance.',
+        'UK bank holidays for England and Wales, Scotland or Northern Ireland, chosen for each site, are kept up to date from GOV.UK. You add your own closure days.',
+        'Holidays show on the rotas and in the ratio check.',
+      ]}
+    >
+      <div slot="media" class="space-y-6">
+        <Screenshot
+          src={holidaysCalendar}
+          alt="The holidays calendar for one site and month, showing which staff have holiday booked and the bank holidays, with a button to book a holiday."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="On their phones"
+      title="Staff ask. Managers answer."
+      points={[
+        'Staff ask for whole or part days from My holidays, and see their allowance, what is taken or booked, and what is left.',
+        'Managers approve or decline, and the member of staff is told by email or text.',
+        'A holiday calendar shows a site’s month at a glance.',
+      ]}
+    >
+      <div slot="media" class="flex justify-center">
+        <Screenshot
+          variant="phone"
+          src={myHolidays}
+          alt="A member of staff's phone showing their holiday allowance, days taken, booked and left, and a request waiting for an answer."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="On the day, and at month end"
+      title="Expected but not in, and reports for payroll."
+      points={[
+        'Expected but not in: the dashboard lists staff on today’s rota who have not signed in 15 minutes after their start.',
+        'Reports show planned against worked hours (from the kiosk sign-ins), and holidays: allowance, taken, booked and left.',
+        'Each report downloads as a spreadsheet for your payroll.',
+      ]}
+      link={{ label: 'See Attendance & Reports', href: '/safecarehub/attendance-and-reports' }}
+    />
+
+    <FeatureSection
+      id="attendance-credit"
+      tone="tint"
+      reverse
+      label="Add-on: Attendance credit"
+      title="Time owed, kept fair and visible."
+      intro="For settings that want staff to make up time when they arrive late or leave early. It needs Staff Rotas, and Smartick switches it on for the sites that want it."
+      points={[
+        'Each day is checked against the person’s rota using their kiosk sign-ins. Arriving late or leaving early adds minutes to their time to make up, and staying on pays it off.',
+        'Optionally, arriving early or staying late earns credit, up to a limit the manager sets for each person.',
+        'One running balance for each person. Managers see everyone’s, with the history, and staff see their own under My time. Nobody changes their own.',
+        'Optionally the kiosk tells the person as they sign in, for example “Your hours started at 09:00: 12m to make up.”',
+        'Days off, holidays and bank holidays are not counted, and undoing a mistaken sign-in takes off what it added.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={timePerson}
+          alt="A manager's page for one member of staff showing their time to make up, their daily leeway, and a history of changes."
+        />
+      </div>
+    </FeatureSection>
+
+    <RelatedPages
+      items={[
+        { label: 'Staff Management', href: '/safecarehub/staff-management', text: 'Team logins, roles and sign-in at the door.' },
+        { label: 'Staff Alerts', href: '/safecarehub/staff-alerts', text: 'Including an alert when a room is out of ratio.' },
+        { label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports', text: 'Registers, ratios and staff hours.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you how your team would use rotas and holidays."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Preparing Your Business Technology for 2026: A Practical Checklist"
 description: "The end of the year is the right time to assess what your technology is doing for your business — and what it isn't. Here's a structured checklist to work through."
 pubDate: 2025-11-13

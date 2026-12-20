@@ -1,0 +1,16 @@
+---
+/**
+ * A visible reminder that a fact is missing. Every use of this component is a
+ * PLACEHOLDER for the owner to fill in. Remove it, with the text around it,
+ * before the page is published.
+ */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<div class="mt-6 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 px-5 py-4 text-amber-900 text-sm leading-relaxed" role="note">
+  <p class="font-bold">PLACEHOLDER (for owner)</p>
+  <p class="mt-1">{text}</p>
+</div>

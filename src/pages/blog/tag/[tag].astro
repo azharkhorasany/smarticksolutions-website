@@ -11,7 +11,7 @@ export async function getStaticPaths() {
     return tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
   const tagMap = new Map<string, typeof posts>();
 
   for (const post of posts) {
@@ -45,6 +45,7 @@ function formatDate(date: Date) {
 }
 
 const categoryColours: Record<string, string> = {
+  'Safeguarding':          'bg-navy-50 text-navy-700 ring-1 ring-inset ring-navy-200',
   'Software Development':  'bg-navy-50 text-navy-700 ring-1 ring-inset ring-navy-200',
   'Integration Services':  'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200',
   'Mobile Development':    'bg-scarlet-50 text-scarlet-600 ring-1 ring-inset ring-scarlet-200',
@@ -55,7 +56,7 @@ const categoryColours: Record<string, string> = {
 
 <BaseLayout
   title={`Articles tagged "${label}"`}
-  description={`All Smartick Solutions articles tagged with "${label}" — practical insights on software development and technology for UK businesses.`}
+  description={`All Smartick Solutions articles tagged with "${label}" — guidance on sign-in, registers, collections and safeguarding.`}
   breadcrumbs={[
     { name: 'Blog', url: '/blog' },
     { name: label, url: `/blog/tag/${Astro.params.tag}` },
@@ -132,10 +133,10 @@ const categoryColours: Record<string, string> = {
     </section>
 
     <CTABanner
-      title="Want to Work With Us?"
-      subtitle="Reading our thinking is great. Building something together is better."
-      primaryCta={{ label: 'Start a Project', href: '/contact' }}
-      secondaryCta={{ label: 'View Services', href: '/services' }}
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the kiosk, the register and the parent links."
+      primaryCta={{ label: 'Book a demo', href: '/contact?topic=safecarehub' }}
+      secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
     />
   </main>
   <Footer />

@@ -7,7 +7,7 @@ import CTABanner from '../../components/CTABanner.astro';
 import { SITE } from '../../config/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post },
@@ -28,7 +28,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric',
 });
 
-const allPosts = await getCollection('blog');
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const relatedPosts = allPosts
   .filter(p => p.slug !== post.slug && p.data.category === post.data.category)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -239,7 +239,7 @@ const relatedPosts = allPosts
       title="Ready to Put This Into Practice?"
       subtitle="Let's talk about your project and how we can help you get there."
       primaryCta={{ label: 'Get in Touch', href: '/contact' }}
-      secondaryCta={{ label: 'View Services', href: '/services' }}
+      secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
     />
   </main>
   <Footer />

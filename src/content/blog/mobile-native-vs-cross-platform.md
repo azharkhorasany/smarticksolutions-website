@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Native vs Cross-Platform: Choosing the Right Mobile App Approach"
 description: "Should your mobile app be built natively for iOS and Android, or with a cross-platform framework? Here's how to make the right call for your project."
 pubDate: 2025-03-10

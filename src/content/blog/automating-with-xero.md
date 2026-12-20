@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Automate Your Accounting Workflows: Integrating Xero With Your Business Systems"
 description: "Manual data entry between Xero and your other tools is slow, error-prone, and unnecessary. Here's how API integration eliminates it — and what the process actually looks like."
 pubDate: 2025-08-14

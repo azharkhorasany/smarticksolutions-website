@@ -1,0 +1,54 @@
+---
+import MenuIcon from '../MenuIcon.astro';
+
+const reasons = [
+  {
+    icon: 'shield',
+    title: 'Built around safeguarding',
+    text: 'Collections, ratios and fire drills are the heart of it, not an afterthought.',
+  },
+  {
+    icon: 'smile',
+    title: 'Face recognition is a choice',
+    text: 'Off by default for children, on only with a parent’s consent, and erased at once if consent is withdrawn.',
+  },
+  {
+    icon: 'link',
+    title: 'Simple for parents',
+    text: 'A link by text or email for the one thing they need to do. No account, no password.',
+  },
+  {
+    icon: 'pin',
+    title: 'Hosted in the UK',
+    text: 'Your data is hosted in the UK, on Microsoft Azure in UK South.',
+  },
+  {
+    icon: 'clock',
+    title: 'Easy to start',
+    text: 'Use your own tablet, or we can supply one at no separate charge. Set-up takes about an hour.',
+  },
+  {
+    icon: 'users',
+    title: 'A small, dedicated team',
+    text: 'We are a small company that cares about getting this right. Talk to us before you decide.',
+  },
+];
+---
+
+<section class="py-16 md:py-24 bg-white" aria-labelledby="why-heading">
+  <div class="container-custom">
+    <div class="max-w-2xl reveal">
+      <p class="section-label">Why choose Smartick</p>
+      <h2 id="why-heading" class="section-title">Built for children&rsquo;s settings, with care.</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      {reasons.map((reason) => (
+        <div class="card p-7 reveal">
+          <MenuIcon name={reason.icon} />
+          <h3 class="text-lg font-extrabold text-navy-dark mt-4">{reason.title}</h3>
+          <p class="text-gray-600 mt-2 leading-relaxed">{reason.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

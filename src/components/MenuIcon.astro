@@ -1,0 +1,22 @@
+---
+import { MENU_ICONS } from '../data/icons';
+
+interface Props {
+  name?: string;
+  /** 'md' for the desktop menu, 'sm' for the mobile menu. */
+  size?: 'sm' | 'md';
+}
+
+const { name, size = 'md' } = Astro.props;
+const path = name ? MENU_ICONS[name] : undefined;
+const box = size === 'sm' ? 'h-6 w-6' : 'h-7 w-7';
+const glyph = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
+---
+
+{path && (
+  <span class={`flex ${box} flex-shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy`} aria-hidden="true">
+    <svg class={glyph} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d={path} />
+    </svg>
+  </span>
+)}

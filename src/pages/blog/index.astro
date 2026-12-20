@@ -6,13 +6,15 @@ import Hero from '../../components/Hero.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import { getCollection } from 'astro:content';
 
-const allPosts = (await getCollection('blog'))
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const featuredPost = allPosts.find(p => p.data.featured) ?? null;
 const gridPosts    = featuredPost ? allPosts.filter(p => p !== featuredPost) : allPosts;
 
 const categoryColours: Record<string, string> = {
+  'Safeguarding':          'bg-navy-50 text-navy-700 ring-1 ring-inset ring-navy-200',
+  'Data Protection':       'bg-scarlet-50 text-scarlet-600 ring-1 ring-inset ring-scarlet-200',
   'Software Development':  'bg-navy-50 text-navy-700 ring-1 ring-inset ring-navy-200',
   'Integration Services':  'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200',
   'Mobile Development':    'bg-scarlet-50 text-scarlet-600 ring-1 ring-inset ring-scarlet-200',
@@ -31,15 +33,15 @@ function calcReadingTime(post: (typeof allPosts)[number]): number {
 ---
 
 <BaseLayout
-  title="Software Development Blog for UK Businesses"
-  description="Practical insights on bespoke software, API integrations, mobile apps, and technology strategy — written for business owners, not just developers."
+  title="Safeguarding and Sign-In Blog"
+  description="Practical guidance on sign-in, registers, collections and safeguarding for nurseries, children’s clubs and software companies."
   breadcrumbs={[{ name: 'Blog', url: '/blog' }]}
 >
   <Header />
   <main id="main-content">
     <Hero
       title="Insights & Articles"
-      subtitle="Practical guidance on software development, integrations, and technology strategy — written for business owners and decision-makers, not just developers."
+      subtitle="Practical guidance on the door, the register, collections and safeguarding."
       compact
       badge="Blog"
     />
@@ -169,10 +171,10 @@ function calcReadingTime(post: (typeof allPosts)[number]): number {
     )}
 
     <CTABanner
-      title="Want to Work With Us?"
-      subtitle="Reading our thinking is great. Building something together is better."
-      primaryCta={{ label: 'Start a Project', href: '/contact' }}
-      secondaryCta={{ label: 'View Services', href: '/services' }}
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the kiosk, the register and the parent links."
+      primaryCta={{ label: 'Book a demo', href: '/contact?topic=safecarehub' }}
+      secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
     />
   </main>
   <Footer />

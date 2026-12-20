@@ -7,17 +7,17 @@ import { SITE } from '../config/site';
 ---
 
 <BaseLayout
-  title="Contact Us | Get a Free Quote"
-  description="Get in touch with Smartick Solutions. Request a free quote, book a discovery call, or ask a question. UK-based software consultancy."
+  title="Contact Us | Book a Demo"
+  description="Get in touch with Smartick Solutions. Book a SafeCareHub demo, ask about SafeGate, or send us a question."
   breadcrumbs={[{ name: 'Contact', url: '/contact' }]}
 >
   <Header />
   <main id="main-content">
     <Hero
-      title="Start the Conversation"
-      subtitle="Tell us about your project. We'll respond within one working day with an honest assessment and, if it's a fit, next steps."
+      title="Talk to Us"
+      subtitle="Book a demo, ask about SafeCareHub or SafeGate, or tell us about your setting. We'll reply within one working day."
       compact
-      badge="Let's Talk"
+      badge="Contact"
     />
 
     <section class="py-20 bg-white">
@@ -29,17 +29,6 @@ import { SITE } from '../config/site';
             <div>
               <h2 class="font-bold text-navy-dark text-lg mb-5">Contact Details</h2>
               <div class="space-y-4">
-                <a href={`tel:${SITE.phone}`} class="flex items-start gap-3 group">
-                  <div class="w-10 h-10 rounded-lg bg-navy-50 flex items-center justify-center flex-shrink-0 group-hover:bg-scarlet transition-colors">
-                    <svg class="h-5 w-5 text-navy group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p class="text-xs text-gray-400 uppercase tracking-wide">Phone</p>
-                    <p class="text-navy-dark font-semibold">{SITE.phone}</p>
-                  </div>
-                </a>
 
                 <a href={`mailto:${SITE.email}`} class="flex items-start gap-3 group">
                   <div class="w-10 h-10 rounded-lg bg-navy-50 flex items-center justify-center flex-shrink-0 group-hover:bg-scarlet transition-colors">
@@ -73,8 +62,8 @@ import { SITE } from '../config/site';
             </div>
 
             <div class="rounded-xl bg-navy-50 border border-navy-100 p-5">
-              <h3 class="font-bold text-navy-dark text-sm mb-2">Free Discovery Call</h3>
-              <p class="text-gray-500 text-sm">Not sure where to start? Request a free 30-minute call to talk through your project with no obligation.</p>
+              <h3 class="font-bold text-navy-dark text-sm mb-2">See it working</h3>
+              <p class="text-gray-500 text-sm">Ask for a demo and we will show you the kiosk, the register and the parent links.</p>
             </div>
           </div>
 
@@ -148,48 +137,28 @@ import { SITE } from '../config/site';
               </div>
 
               <div>
-                <label for="service" class="block text-sm font-semibold text-gray-700 mb-1.5">Service of Interest</label>
+                <label for="service" class="block text-sm font-semibold text-gray-700 mb-1.5">What are you interested in?</label>
                 <select
                   id="service"
                   name="service"
                   class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition bg-white"
                 >
-                  <option value="">Select a service (optional)</option>
-                  <option>Bespoke Software Development</option>
-                  <option>Software Architecture Consultation</option>
-                  <option>Integration Services</option>
-                  <option>Mobile App Development</option>
-                  <option>Website Development</option>
-                  <option>Support / Retainer</option>
-                  <option>Not sure yet — I'd like to discuss</option>
+                  <option value="">Select one (optional)</option>
+                  <option>SafeCareHub demo</option>
+                  <option>SafeGate (sign-in gate for software)</option>
+                  <option>Something else, or not sure yet</option>
                 </select>
               </div>
 
               <div>
-                <label for="budget" class="block text-sm font-semibold text-gray-700 mb-1.5">Approximate Budget</label>
-                <select
-                  id="budget"
-                  name="budget"
-                  class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition bg-white"
-                >
-                  <option value="">Prefer not to say</option>
-                  <option>Under £2,500</option>
-                  <option>£2,500 – £5,000</option>
-                  <option>£5,000 – £15,000</option>
-                  <option>£15,000 – £50,000</option>
-                  <option>£50,000+</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="message" class="block text-sm font-semibold text-gray-700 mb-1.5">Project Details <span class="text-scarlet">*</span></label>
+                <label for="message" class="block text-sm font-semibold text-gray-700 mb-1.5">Your message <span class="text-scarlet">*</span></label>
                 <textarea
                   id="message"
                   name="message"
                   required
                   rows="5"
                   class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition resize-y"
-                  placeholder="Tell us about your project — what you're trying to achieve, any constraints, and anything else you think is relevant."
+                  placeholder="Tell us about your nursery, club or software, and what you would like to know."
                 ></textarea>
               </div>
 
@@ -227,6 +196,18 @@ import { SITE } from '../config/site';
 <script>
   // Show success message if redirected back with ?success=true
   const params = new URLSearchParams(window.location.search);
+
+  // Preselect the service when arriving from a product page (?topic=safecarehub or ?topic=safegate)
+  const topics: Record<string, string> = {
+    safecarehub: 'SafeCareHub demo',
+    safegate: 'SafeGate (sign-in gate for software)',
+  };
+  const topic = topics[params.get('topic') ?? ''];
+  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+  if (topic && serviceSelect) {
+    serviceSelect.value = topic;
+  }
+
   if (params.get('success') === 'true') {
     const form = document.getElementById('contact-form');
     const success = document.getElementById('success-message');

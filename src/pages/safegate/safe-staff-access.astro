@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import { SAFEGATE_ACCESS_URL } from '../../data/products';
+
+const ways = [
+  { title: 'Face recognition', text: 'Recognise a member of staff from their face, among that customer’s own people only. It is always optional, so it never blocks anyone from signing in.' },
+  { title: 'A QR card or keyfob', text: 'Hold it up to the camera instead. A lost card is cancelled at once.' },
+  { title: 'A colleague', text: 'A member of staff can sign someone in or out for them, so nobody is ever stuck at the gate.' },
+];
+
+const faceFacts = [
+  'Add a person’s face from a photo. SafeGate checks the photo first: one clear face, of a good size. If the face already belongs to someone else, it warns you.',
+  'It looks for a match among that customer’s own people only. The match is strict, so a near-miss comes back as “not recognised” rather than a guess.',
+  'An optional check refuses photos and phone screens.',
+  'Each customer chooses how long a leaver’s face is kept.',
+  'Faces are erased at once on request.',
+];
+---
+
+<BaseLayout
+  title="Safe Staff Access | SafeGate"
+  description="Smartick SafeGate Safe Staff Access: sign staff in and out of your software with their face, a QR card or keyfob, or a colleague's help. Hosted in the UK."
+  breadcrumbs={[
+    { name: 'SafeGate', url: '/safegate' },
+    { name: 'Safe Staff Access', url: '/safegate/safe-staff-access' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Smartick SafeGate · Staff"
+      title="Safe sign-in for your customers' staff."
+      body="Give the staff in your product a sign-in and sign-out that suits them: their face, a QR card or keyfob, or a colleague's help."
+      primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
+      secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
+    />
+
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Three ways in</p>
+          <h2 class="section-title">Nobody is stuck at the gate.</h2>
+          <p class="section-subtitle">Staff can use whichever way suits them, and every way records the same sign-in or sign-out.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          {ways.map((item, i) => (
+            <div class="card p-7 reveal">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy-50 text-navy font-extrabold">{i + 1}</span>
+              <h3 class="text-lg font-extrabold text-navy-dark mt-5">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div class="reveal">
+            <p class="section-label">Face recognition</p>
+            <h2 class="section-title">When a customer wants it.</h2>
+            <p class="section-subtitle">Face recognition is one of the three ways, never the only one.</p>
+          </div>
+          <ul class="space-y-4 reveal">
+            {faceFacts.map((item) => (
+              <li class="flex items-start gap-3 text-gray-700">
+                <svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Fitting it into your product</p>
+          <h2 class="section-title">Kept in step with your staff list.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          <div class="card p-7 reveal">
+            <h3 class="text-lg font-extrabold text-navy-dark">Always in agreement</h3>
+            <p class="text-gray-600 mt-3 leading-relaxed">Changes reach SafeGate as they happen, and a nightly full list keeps both sides in agreement.</p>
+          </div>
+          <div class="card p-7 reveal">
+            <h3 class="text-lg font-extrabold text-navy-dark">Keys for each customer</h3>
+            <p class="text-gray-600 mt-3 leading-relaxed">Each of your customers gets their own keys, and holds only your own ids for each person, never names.</p>
+          </div>
+          <div class="card p-7 reveal">
+            <h3 class="text-lg font-extrabold text-navy-dark">A developer guide</h3>
+            <p class="text-gray-600 mt-3 leading-relaxed">Written for the developers who will connect it. Ask us for access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedPages
+      items={[
+        { label: 'Safe Children Access', href: '/safegate/safe-children-access', text: 'Sign-in for children, with face recognition only by choice.' },
+        { label: 'Safe Visitor Access', href: '/safegate/safe-visitor-access', text: 'Sign-in for visitors.' },
+        { label: 'Custom Kiosk Themes', href: '/safegate/custom-kiosk-themes', text: 'Your logo and colours on the sign-in screen.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want a sign-in gate in your product?"
+      subtitle="Talk to us for access and the developer guide."
+      primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
+      secondaryCta={{ label: 'See SafeCareHub', href: '/safecarehub' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

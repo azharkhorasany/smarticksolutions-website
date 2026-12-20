@@ -1,0 +1,55 @@
+---
+import MenuIcon from '../MenuIcon.astro';
+import { PRODUCT_MENU } from '../../data/products';
+
+// Features that are built.
+const features = [
+  { icon: 'users', label: 'Staff Management', href: '/safecarehub/staff-management', text: 'Team logins with roles, sign-in at the door, live ratios and staff hours.' },
+  { icon: 'calendar', label: 'Staff Rotas', href: '/safecarehub/staff-rotas', text: 'Rotas, holidays on staff phones, a ratio check against bookings and reports for payroll.' },
+  { icon: 'bell', label: 'Staff Alerts', href: '/safecarehub/staff-alerts', text: 'Live in the portal and on staff phones, with discreet wording.' },
+  { icon: 'smile', label: 'Children Management', href: '/safecarehub/children-management', text: 'Who may collect, medical and handover notes, consent and sessions, in one record.' },
+  { icon: 'shield', label: 'Verified Children Collection', href: '/safecarehub/verified-children-collection', text: 'Only the right adult takes a child home. Anyone unexpected is held until a parent says yes.' },
+  { icon: 'id', label: 'Visitor Management', href: '/safecarehub/visitor-management', text: 'A short form on the kiosk that becomes your visitor book, with optional passes.' },
+  { icon: 'fire', label: 'Fire Drills and Evacuations', href: '/safecarehub/fire-drills-and-evacuations', text: 'Start a drill from any phone, tick people off, and keep a printable record.' },
+  { icon: 'link', label: 'Parent Links', href: '/safecarehub/parent-links', text: 'No account, no password. A link by text or email.' },
+  { icon: 'chart', label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports', text: 'A live register, a full history, ratios and reports with spreadsheet downloads.' },
+  { icon: 'document', label: 'Universal Credit Receipts', href: '/safecarehub/uc-receipts', text: 'Proof of payment for parents claiming the childcare element of Universal Credit.' },
+  { icon: 'pin', label: 'School Run', href: '/safecarehub/school-run', text: 'Know who is at the gate, who has been collected and who is not there.' },
+];
+
+const gate = PRODUCT_MENU[1];
+---
+
+<section class="py-16 md:py-24 bg-white" aria-labelledby="features-heading">
+  <div class="container-custom">
+    <div class="max-w-2xl reveal">
+      <p class="section-label">What SafeCareHub does</p>
+      <h2 id="features-heading" class="section-title">Everything for your door, register and collections.</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      {features.map((item) => (
+        <a href={item.href} class="card p-7 reveal block group">
+          <MenuIcon name={item.icon} />
+          <h3 class="text-lg font-extrabold text-navy-dark mt-4 group-hover:text-scarlet transition-colors">{item.label}</h3>
+          <p class="text-gray-600 mt-2 leading-relaxed">{item.text}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-navy-50 border border-navy-100 p-8 reveal">
+      <p class="section-label">For software companies</p>
+      <h3 class="text-xl font-extrabold text-navy-dark">Smartick SafeGate</h3>
+      <p class="text-gray-600 mt-2 leading-relaxed max-w-2xl">The sign-in and sign-out gate inside SafeCareHub, also offered for your own product.</p>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {gate.groups.flatMap((group) => group.items ?? []).map((item) => (
+          <li>
+            <a href={item.href} class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-navy-200 bg-white text-navy-800 text-sm font-medium hover:border-navy hover:bg-navy hover:text-white transition-colors">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

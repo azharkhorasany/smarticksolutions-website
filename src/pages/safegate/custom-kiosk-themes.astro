@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SAFEGATE_ACCESS_URL } from '../../data/products';
+
+import kioskStart from '../../assets/product/kiosk-start.png';
+import kioskSignedIn from '../../assets/product/kiosk-signed-in.png';
+import kioskReasons from '../../assets/product/kiosk-reasons.png';
+import kioskDesign from '../../assets/product/setup-kiosk-design.png';
+import setupKiosks from '../../assets/product/setup-kiosks.png';
+
+const looks = [
+  { title: 'Your logo and colours', text: 'The sign-in screen carries the logo and colours you choose.' },
+  { title: 'Four themes', text: 'Start from one of four themes, then make it your own.' },
+  { title: 'A background picture', text: 'Add your own background picture.' },
+  { title: 'A corner picture', text: 'Add a picture beside the clock.' },
+  { title: 'Your choice of font', text: 'Pick the font that suits you.' },
+];
+---
+
+<BaseLayout
+  title="Custom Kiosk Themes | SafeGate"
+  description="Smartick SafeGate custom kiosk themes: your logo, colours, four themes, a background picture, a corner picture and your choice of font on the sign-in screen, with a live preview."
+  breadcrumbs={[
+    { name: 'SafeGate', url: '/safegate' },
+    { name: 'Custom Kiosk Themes', url: '/safegate/custom-kiosk-themes' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Smartick SafeGate · Sign In Kiosks"
+      title="A sign-in screen that looks like yours."
+      body="Your logo and your colours, on a tablet that anyone can use. See your changes live as you make them."
+      primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
+      secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
+    >
+      <Screenshot
+        slot="media"
+        variant="tablet"
+        src={kioskStart}
+        alt="A sign-in screen on a tablet, with large buttons labelled Scan Face, Scan Card, Visitors and Staff: sign someone in."
+        sizes="(min-width: 1024px) 560px, 92vw"
+      />
+    </ProductHero>
+
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Your own look</p>
+          <h2 class="section-title">Make it yours.</h2>
+          <p class="section-subtitle">A live preview shows each change as you make it.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          {looks.map((item) => (
+            <div class="card p-7 reveal">
+              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="max-w-4xl mx-auto mt-12 reveal">
+          <Screenshot
+            src={kioskDesign}
+            alt="The kiosk design page, with colour settings on the left and, on the right, a live preview of the kiosk start screen showing the logo, the clock and the buttons Scan Face, Visitors and Staff: sign someone in."
+            caption="Set-up: kiosk design, with a live preview."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="reveal">
+            <p class="section-label">Easy to use</p>
+            <h2 class="section-title">Big tiles, one step.</h2>
+            <ul class="mt-6 space-y-3 text-gray-700">
+              <li><strong class="text-navy-dark">One step.</strong> Sign-in and sign-out are recorded straight away, with a short &ldquo;Not you? Undo&rdquo;.</li>
+              <li><strong class="text-navy-dark">Easy to see and press.</strong> Big tiles sized to the screen, and a Help button that alerts your staff.</li>
+              <li><strong class="text-navy-dark">Reasons.</strong> Sign-out reasons, so you know why someone is leaving.</li>
+              <li><strong class="text-navy-dark">Looks after itself.</strong> It sits on an Android tablet and updates itself. Use your own tablet, or we can supply one at no separate charge. If the internet goes down it says so clearly.</li>
+            </ul>
+          </div>
+          <div class="reveal grid grid-cols-2 gap-4">
+            <Screenshot
+              variant="tablet"
+              src={kioskSignedIn}
+              alt="The sign-in screen confirming a sign-in with a friendly message, a button for the next person, and a Not you? Undo button."
+            />
+            <Screenshot
+              variant="tablet"
+              src={kioskReasons}
+              alt="The sign-in screen asking why someone is signing out, with choices for an outing, a break or going home."
+            />
+            <div class="col-span-2">
+              <Screenshot
+                src={setupKiosks}
+                alt="The Kiosks set-up page, showing how many kiosk tablets are in use, buttons to add a kiosk tablet or ask for more, and a paired tablet with options for a new pairing code, revoke or remove."
+                caption="Set-up: kiosks. Each tablet is paired with a code."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedPages
+      items={[
+        { label: 'Safe Staff Access', href: '/safegate/safe-staff-access', text: 'Sign-in for staff.' },
+        { label: 'Safe Children Access', href: '/safegate/safe-children-access', text: 'Sign-in for children.' },
+        { label: 'Safe Visitor Access', href: '/safegate/safe-visitor-access', text: 'Sign-in for visitors.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want a sign-in gate in your product?"
+      subtitle="Talk to us for access and the developer guide."
+      primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
+      secondaryCta={{ label: 'See SafeCareHub', href: '/safecarehub' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

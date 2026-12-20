@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog'))
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
@@ -18,7 +18,7 @@ const categoryColours: Record<string, string> = {
       <div>
         <p class="section-label">Insights</p>
         <h2 class="section-title">From the Blog</h2>
-        <p class="section-subtitle">Practical insights on software development, technology strategy, and digital transformation.</p>
+        <p class="section-subtitle">Practical guidance on the door, the register, collections and safeguarding.</p>
       </div>
       <a href="/blog" class="btn-secondary flex-shrink-0">
         All Articles

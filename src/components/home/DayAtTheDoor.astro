@@ -1,0 +1,85 @@
+---
+import Screenshot from '../Screenshot.astro';
+
+import kioskStart from '../../assets/product/kiosk-start.png';
+import heldCollection from '../../assets/product/alerts-held-collection.png';
+import parentApproval from '../../assets/product/parent-approval.png';
+import evacuation from '../../assets/product/evacuation-roll-call.png';
+import dailyRegister from '../../assets/product/reports-daily-register.png';
+
+const steps = [
+  {
+    time: 'Morning',
+    title: 'Everyone signs in at the door.',
+    text: 'Children, staff and visitors sign in on a tablet in one step. The adult bringing a child signs the child in.',
+    link: { label: 'The kiosk and visitors', href: '/safecarehub/visitor-management' },
+    image: kioskStart,
+    variant: 'tablet' as const,
+    alt: 'The SafeCareHub sign-in screen with buttons labelled Scan Face, Scan Card, Visitors and Staff: sign someone in.',
+  },
+  {
+    time: 'Home time',
+    title: 'Someone unexpected comes to collect.',
+    text: 'They are not on the child’s list, so the collection is held. Staff are alerted and make the final decision.',
+    link: { label: 'Verified collection', href: '/safecarehub/verified-children-collection' },
+    image: heldCollection,
+    variant: 'screen' as const,
+    alt: 'The staff alerts page showing a held collection, with buttons to release the child or not release them.',
+  },
+  {
+    time: 'A moment later',
+    title: 'The parent is asked from their phone.',
+    text: '“Were you expecting them?” No account and no password. Just a link by text or email.',
+    link: { label: 'Parent links', href: '/safecarehub/parent-links' },
+    image: parentApproval,
+    variant: 'phone' as const,
+    alt: 'A parent’s phone asking whether they were expecting the person who has come to collect their child, with yes and no buttons.',
+  },
+  {
+    time: 'Any time',
+    title: 'A fire drill, or the real thing.',
+    text: 'Anyone on staff starts it from a phone. Everyone on site is listed, and people are ticked off at the assembly points.',
+    link: { label: 'Fire drills and evacuations', href: '/safecarehub/fire-drills-and-evacuations' },
+    image: evacuation,
+    variant: 'phone' as const,
+    alt: 'A phone showing a fire drill in progress with a list of people still missing and a green Here button next to each name.',
+  },
+  {
+    time: 'End of day',
+    title: 'The register is already done.',
+    text: 'Who came, when, and who collected each child. Download it as a spreadsheet whenever you need it.',
+    link: { label: 'Attendance and reports', href: '/safecarehub/attendance-and-reports' },
+    image: dailyRegister,
+    variant: 'screen' as const,
+    alt: 'The daily register report showing who attended, their times in and out, who collected each child, and a button to download a spreadsheet.',
+  },
+];
+---
+
+<section class="py-16 md:py-24 bg-navy-50" aria-labelledby="day-heading">
+  <div class="container-custom">
+    <div class="max-w-2xl reveal">
+      <p class="section-label">A day with SafeCareHub</p>
+      <h2 id="day-heading" class="section-title">See how a day at the door runs.</h2>
+    </div>
+
+    <ol class="mt-14 space-y-16 md:space-y-24">
+      {steps.map((step, i) => (
+        <li class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class={`reveal ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+            <p class="text-sm font-bold uppercase tracking-wider text-scarlet">{step.time}</p>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-navy-dark mt-3" style="letter-spacing: -0.02em;">{step.title}</h3>
+            <p class="text-gray-600 text-lg mt-4 leading-relaxed">{step.text}</p>
+            <a href={step.link.href} class="inline-flex items-center gap-1.5 mt-6 font-bold text-sm text-navy hover:text-scarlet transition-colors">
+              {step.link.label}
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+          </div>
+          <div class={`reveal ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+            <Screenshot src={step.image} variant={step.variant} alt={step.alt} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+interface Item {
+  /** The problem, in the words a manager would use. */
+  pain: string;
+  /** What it is like on the day. */
+  detail: string;
+  /** What changes with the product. */
+  answer: string;
+  link?: { label: string; href: string };
+}
+
+interface Props {
+  label: string;
+  title: string;
+  intro?: string;
+  items: Item[];
+  tone?: 'white' | 'tint';
+}
+
+const { label, title, intro, items, tone = 'tint' } = Astro.props;
+---
+
+<section class={`py-16 md:py-24 ${tone === 'tint' ? 'bg-navy-50' : 'bg-white'}`}>
+  <div class="container-custom">
+    <div class="reveal">
+      <p class="section-label">{label}</p>
+      <h2 class="section-title">{title}</h2>
+      {intro && <p class="section-subtitle">{intro}</p>}
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+      {items.map((item) => (
+        <article class="card p-7 reveal flex flex-col">
+          <h3 class="text-lg font-extrabold text-navy-dark leading-snug">{item.pain}</h3>
+          <p class="text-gray-600 mt-3 leading-relaxed">{item.detail}</p>
+          <div class="mt-5 pt-5 border-t border-gray-100 flex-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-scarlet">With SafeCareHub</p>
+            <p class="text-gray-800 mt-2 leading-relaxed">{item.answer}</p>
+          </div>
+          {item.link && (
+            <a href={item.link.href} class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-navy hover:text-scarlet transition-colors">
+              {item.link.label} &rarr;
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

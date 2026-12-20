@@ -1,0 +1,65 @@
+---
+interface Props {
+  id?: string;
+  label: string;
+  title: string;
+  intro?: string;
+  points?: string[];
+  reverse?: boolean;
+  tone?: 'white' | 'tint' | 'dark';
+  link?: { label: string; href: string };
+}
+
+const { id, label, title, intro, points = [], reverse = false, tone = 'white', link } = Astro.props;
+const hasMedia = Astro.slots.has('media');
+
+const bg = {
+  white: 'bg-white',
+  tint: 'bg-navy-50',
+  dark: '',
+}[tone];
+const dark = tone === 'dark';
+---
+
+<section
+  id={id}
+  class={`py-16 md:py-24 scroll-mt-32 ${bg}`}
+  style={dark ? 'background: linear-gradient(135deg, #070838 0%, #0f1360 60%, #131663 100%);' : undefined}
+>
+  <div class="container-custom">
+    <div class={`grid grid-cols-1 gap-12 lg:gap-16 items-center ${hasMedia ? 'lg:grid-cols-2' : ''}`}>
+      <div class={`reveal ${reverse && hasMedia ? 'lg:order-2' : ''}`}>
+        <p class="section-label">{label}</p>
+        <h2 class={`section-title ${dark ? '!text-white' : ''}`}>{title}</h2>
+        {intro && <p class={`mt-4 text-lg leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{intro}</p>}
+        {points.length > 0 && (
+          <ul class="mt-6 space-y-3">
+            {points.map((point) => (
+              <li class={`flex items-start gap-3 ${dark ? 'text-gray-200' : 'text-gray-700'}`}>
+                <svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <slot />
+        {link && (
+          <a href={link.href} class={`inline-flex items-center gap-1.5 mt-7 font-bold text-sm ${dark ? 'text-white hover:text-gray-200' : 'text-navy hover:text-scarlet'} transition-colors`}>
+            {link.label}
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        )}
+      </div>
+
+      {hasMedia && (
+        <div class={`reveal ${reverse ? 'lg:order-1' : ''}`}>
+          <slot name="media" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

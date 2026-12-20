@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SITE } from '../../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import receiptsWorkspace from '../../assets/product/receipts-workspace.png';
+import receiptsPayments from '../../assets/product/receipts-payments.png';
+import parentReceipts from '../../assets/product/parent-receipts.png';
+
+const steps = [
+  {
+    title: 'Upload your bank statement',
+    text: 'A CSV or Excel file. There are ready-made layouts for common UK banks.',
+  },
+  {
+    title: 'Payments find their family',
+    text: 'Each payment is matched to a family by its payment reference. The same statement twice counts nothing twice.',
+  },
+  {
+    title: 'Check each family’s period',
+    text: 'Every family shows as ready to send, underpaid, overpaid or nothing yet.',
+  },
+  {
+    title: 'Send the receipts',
+    text: 'Each parent gets a PDF by email, to upload to their Universal Credit journal. If a child has no register entries in the period, staff are warned before the receipt is sent.',
+  },
+];
+
+const onReceipt = [
+  'Your setting and its registration details',
+  'The parent and the children',
+  'The dates covered',
+  'The amounts and the dates they were paid',
+  'The days attended, taken from your register',
+  'A receipt number',
+];
+
+const extras = [
+  'The most a family is charged per period, for large families. You choose the amount, or none.',
+  'Your own receipt design, or ours with your logo.',
+  'A shared workspace for your staff.',
+  'Reports.',
+  'Receipts you have sent are kept as financial records, for the number of years you choose.',
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Smartick SafeCareHub UC Receipts add-on',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description:
+    'An add-on to Smartick SafeCareHub that makes childcare payment receipts for Universal Credit from a setting’s bank statement.',
+  url: `${SITE.url}/safecarehub/uc-receipts`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+const pains = [
+  {
+    pain: 'How long does matching the bank statement take?',
+    detail: 'Line by line, once a month, with a pen or a spreadsheet.',
+    answer: 'Upload the statement and each payment is matched to a family by its payment reference.',
+  },
+  {
+    pain: 'Who has underpaid, and have you noticed?',
+    detail: 'You find out when the parent asks for a receipt.',
+    answer: 'Every family shows as ready to send, underpaid, overpaid or nothing yet.',
+  },
+  {
+    pain: 'Do the days on the receipt match your register?',
+    detail: 'Days attended are typed in from memory.',
+    answer: 'Days attended come straight from your register, and you are warned if a child has none.',
+  },
+  {
+    pain: 'How many parents chase you for a receipt?',
+    detail: 'Each request is another email to write.',
+    answer: 'Each receipt is emailed as a PDF, and parents can download it from their link for 12 months.',
+  },
+  {
+    pain: 'Was that desk payment counted twice?',
+    detail: 'Paid at reception, then again on the bank statement.',
+    answer: 'Anything that might be the same money waits for your staff to confirm, so it is never counted twice.',
+  },
+];
+---
+
+<BaseLayout
+  title="UC Receipts: Universal Credit Childcare Receipts"
+  description="Smartick SafeCareHub UC Receipts makes proof of childcare payments for parents claiming Universal Credit. Upload your bank statement and send receipts in a few minutes a month."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'UC Receipts', url: '/safecarehub/uc-receipts' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Add-on to Smartick SafeCareHub"
+      title="UC Receipts: proof of payment in a few minutes a month."
+      body="For parents claiming the childcare element of Universal Credit. Upload your bank statement, and UC Receipts matches the payments to families and makes the receipts."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Back to SafeCareHub', href: '/safecarehub' }}
+    >
+      <Screenshot
+        slot="media"
+        src={receiptsWorkspace}
+        alt="The UC Receipts workspace listing each family with the amount expected, the amount paid, and a status such as underpaid, no payment yet or ready to send."
+        priority
+      />
+    </ProductHero>
+
+
+    <PainPoints
+      label="Universal Credit receipts"
+      title="How many hours does your monthly Universal Credit paperwork take?"
+      intro="Parents claiming the childcare element need proof of what they paid. Here is what changes."
+      items={pains}
+    />
+
+    <!-- How it works -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">How it works</p>
+          <h2 class="section-title">From bank statement to receipt.</h2>
+        </div>
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          {steps.map((step, i) => (
+            <li class="card p-7 reveal">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white font-extrabold">{i + 1}</span>
+              <h3 class="text-lg font-extrabold text-navy-dark mt-5">{step.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- What is on a receipt -->
+    <FeatureSection
+      tone="tint"
+      label="The receipt"
+      title="The details Universal Credit asks for."
+      intro="Each receipt is a PDF with the information parents need to show their childcare costs."
+      points={onReceipt}
+    >
+      <p class="mt-6 text-gray-600 leading-relaxed">
+        Paid at the desk? The receipt is made straight away. The next bank statement confirms the payment by itself. If a payment might be the same money as one recorded at the desk, it waits for your staff to confirm, so it is never counted twice.
+      </p>
+      <div slot="media">
+        <Screenshot
+          src={receiptsPayments}
+          alt="The UC Receipts page showing the latest bank statement upload, each family's period with the amount expected and paid, and a button to send all receipts that are ready."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- For parents -->
+    <FeatureSection
+      reverse
+      label="For parents"
+      title="Their receipts, whenever they need them."
+      intro="Each receipt is emailed to the parent. They can also download it from their link for 12 months."
+    >
+      <div slot="media" class="flex justify-center">
+        <Screenshot
+          variant="phone"
+          src={parentReceipts}
+          alt="A parent's phone showing their receipts for the childcare they paid for, with a link to download each one."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- Extras + good to know -->
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-7 reveal">
+            <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">Also included</h3>
+            <ul class="mt-4 space-y-2 text-gray-600">
+              {extras.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="card p-7 reveal">
+            <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">Your bank file stays private</h3>
+            <p class="text-gray-600 mt-4 leading-relaxed">The bank statement file itself is never kept.</p>
+          </div>
+          <div class="card p-7 reveal">
+            <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">Good to know</h3>
+            <p class="text-gray-600 mt-4 leading-relaxed">UC Receipts is an add-on to Smartick SafeCareHub. It is our own product. It is not a government service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner
+      title="Give those spreadsheets a rest."
+      subtitle="Book a demo and we will show you UC Receipts, and the rest of SafeCareHub, working together."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'School Run add-on', href: '/safecarehub/school-run' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

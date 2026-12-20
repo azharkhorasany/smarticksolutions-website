@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import phoneAlerts from '../../assets/product/phone-alerts.png';
+import heldCollection from '../../assets/product/alerts-held-collection.png';
+import kioskHelp from '../../assets/product/kiosk-help.png';
+const pains = [
+  {
+    pain: 'Who sees a held collection?',
+    detail: 'The adult is standing there and the member of staff is in another room.',
+    answer: 'A held collection raises an alert, live in the portal and on staff phones.',
+    link: { label: 'Verified children collection', href: '/safecarehub/verified-children-collection' },
+  },
+  {
+    pain: 'What if someone on a do-not-release list turns up?',
+    detail: 'The difference between a minute and ten minutes matters.',
+    answer: 'It is an urgent alert, also sent by text, and a name close to one on the list holds the child for staff to check.',
+  },
+  {
+    pain: 'Would you know a room has gone out of ratio?',
+    detail: 'Nobody is watching the numbers.',
+    answer: 'You are alerted, along with a child who has not been collected yet.',
+  },
+  {
+    pain: 'What shows on a lock screen?',
+    detail: 'A phone on a desk should not tell the room who is being held.',
+    answer: 'Alerts say the kind of alert and the site, never a child’s name.',
+  },
+  {
+    pain: 'What if someone at the door needs help?',
+    detail: 'They wait, and nobody knows.',
+    answer: 'The Help button on the kiosk alerts your staff and tells the person someone is coming.',
+  },
+];
+---
+
+<BaseLayout
+  title="Staff Alerts | SafeCareHub"
+  description="Smartick SafeCareHub staff alerts: live in the portal and as notifications on staff phones, with discreet wording that never shows a child's name."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Staff Management', url: '/safecarehub/staff-management' },
+    { name: 'Staff Alerts', url: '/safecarehub/staff-alerts' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Staff Management"
+      title="The right person knows straight away."
+      body="Alerts appear live in the portal, and as notifications on staff phones, iPhones included. They are kept discreet."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+
+
+    <PainPoints
+      label="Alerts"
+      title="Who finds out first when something goes wrong at your door?"
+      intro="Most incidents are small at the start. Here is what changes when the right person knows straight away."
+      items={pains}
+    />
+
+    <FeatureSection
+      label="What triggers an alert"
+      title="Things that need someone."
+      points={[
+        'A child held at the door, because the person collecting is not on their list.',
+        'A child who has not been collected yet.',
+        'A room that is out of ratio.',
+        'Someone on a child’s do-not-release list turning up. This is an urgent alert.',
+        'A name that is close to one on a do-not-release list. The child is held for staff to check, urgently.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={heldCollection}
+          alt="The staff alerts page showing a held collection, with buttons to release the child or not release them."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="On staff phones"
+      title="Alerts where your team is."
+      points={[
+        'Each member of staff can turn on notifications for their own phone, and send themselves a test alert.',
+        'Urgent alerts also go by text.',
+        'An alert says the kind of alert and the site. It never shows a child’s name on a lock screen.',
+        'Screen readers announce new alerts in the portal, in the same discreet wording.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          variant="phone"
+          src={phoneAlerts}
+          alt="The phone alerts page, where a member of staff turns on notifications for their phone and can send themselves a test alert."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="Help at the door"
+      title="A Help button on the kiosk."
+      intro="Anyone at the door can ask for help. It alerts your staff, and the screen tells the person that a member of staff is coming."
+    >
+      <div slot="media">
+        <Screenshot
+          variant="tablet"
+          src={kioskHelp}
+          alt="The kiosk showing the message 'A member of staff is coming. Please wait here. If nobody comes, ask at reception.' with an OK button."
+        />
+      </div>
+    </FeatureSection>
+
+    <RelatedPages
+      items={[
+        { label: 'Verified Children Collection', href: '/safecarehub/verified-children-collection', text: 'How a held collection is dealt with.' },
+        { label: 'Staff Management', href: '/safecarehub/staff-management', text: 'Team logins, roles and sign-in at the door.' },
+        { label: 'Fire Drills and Evacuations', href: '/safecarehub/fire-drills-and-evacuations', text: 'Staff phones are alerted when a drill starts.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the alerts, live."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

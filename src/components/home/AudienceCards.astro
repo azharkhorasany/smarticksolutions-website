@@ -1,0 +1,42 @@
+---
+import { SAFECAREHUB_DEMO_URL, SAFEGATE_ACCESS_URL } from '../../data/products';
+
+const cards = [
+  {
+    who: 'I run a nursery, club or after-school care',
+    product: 'Smartick SafeCareHub',
+    text: 'Runs your door, your register and your collections. Only the right adult takes a child home, and parents stay in the loop by text or email.',
+    primary: { label: 'Explore SafeCareHub', href: '/safecarehub' },
+    secondary: { label: 'Book a demo', href: SAFECAREHUB_DEMO_URL },
+  },
+  {
+    who: 'I build software',
+    product: 'Smartick SafeGate',
+    text: 'A sign-in and sign-out gate for your own product and customers: face recognition, a QR card or keyfob, or a member of staff.',
+    primary: { label: 'Explore SafeGate', href: '/safegate' },
+    secondary: { label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL },
+  },
+];
+---
+
+<section class="py-16 md:py-24 bg-white" aria-labelledby="audience-heading">
+  <div class="container-custom">
+    <div class="max-w-2xl reveal">
+      <p class="section-label">Our products</p>
+      <h2 id="audience-heading" class="section-title">Which one is for you?</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+      {cards.map((card) => (
+        <div class="card p-8 md:p-10 reveal flex flex-col">
+          <p class="text-sm font-bold uppercase tracking-wider text-scarlet">{card.who}</p>
+          <h3 class="text-2xl font-extrabold text-navy-dark mt-3">{card.product}</h3>
+          <p class="text-gray-600 mt-4 leading-relaxed flex-1">{card.text}</p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href={card.primary.href} class="btn-primary">{card.primary.label}</a>
+            <a href={card.secondary.href} class="btn-secondary">{card.secondary.label}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import parentMenu from '../../assets/product/parent-menu.png';
+import parentApproval from '../../assets/product/parent-approval.png';
+import parentAbsence from '../../assets/product/parent-absence.png';
+---
+
+<BaseLayout
+  title="Parent Links | SafeCareHub"
+  description="Smartick SafeCareHub parent links: no account, no password. Parents get a link by text or email to report an absence, approve a collection or give consent."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Parent Links', url: '/safecarehub/parent-links' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Parent Links"
+      title="Just a link. No account. No password."
+      body="Parents get a link by text or email for the one thing they need to do today. It carries your logo and colours."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+
+
+    <FeatureSection
+      label="What parents can do"
+      title="From their link, parents can:"
+      points={[
+        'Report an absence.',
+        'Say that someone else is collecting today.',
+        'Approve a collection.',
+        'Set the collection password.',
+        'Give or withdraw consent for face recognition.',
+        'See what you hold about their child.',
+        'With the add-ons: ask for school-run changes, and download UC receipts.',
+      ]}
+    >
+      <p class="mt-6 text-gray-600 leading-relaxed">
+        A collection question stays open for 30 minutes. The day&rsquo;s link ends at midnight.
+      </p>
+      <div slot="media" class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
+        <Screenshot
+          variant="phone"
+          src={parentMenu}
+          alt="A parent's phone showing a link with choices for each child: someone else is collecting today, report an absence, the collection password, face recognition, and what we hold about your child."
+        />
+        <Screenshot
+          variant="phone"
+          src={parentApproval}
+          alt="A parent's phone asking whether they were expecting the person who has come to collect their child, with yes and no buttons."
+        />
+        <Screenshot
+          variant="phone"
+          src={parentAbsence}
+          alt="A parent's phone with a form to report that their child is absent, with a choice of ill, holiday or something else."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="Messages to parents"
+      title="Kept in the loop, your way."
+      points={[
+        'A text or email when a child arrives or is collected, if you want it.',
+        'You edit the wording of every message.',
+        'Urgent things go by text. Routine ones go by email, to keep your costs down.',
+        'Your logo and colours are on every link.',
+      ]}
+    />
+
+    <RelatedPages
+      items={[
+        { label: 'Verified Children Collection', href: '/safecarehub/verified-children-collection', text: 'How a parent approves an unexpected collection.' },
+        { label: 'School Run', href: '/safecarehub/school-run', text: 'Parents can ask for school-run changes from their link.' },
+        { label: 'Universal Credit Receipts', href: '/safecarehub/uc-receipts', text: 'Parents can download their receipts from their link.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you what a parent sees."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

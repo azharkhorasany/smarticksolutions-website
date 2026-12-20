@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import evacuation from '../../assets/product/evacuation-roll-call.png';
+import onSiteNow from '../../assets/product/on-site-now.png';
+const pains = [
+  {
+    pain: 'Who is actually in the building?',
+    detail: 'The register is at the front desk, the visitor book is somewhere else, and the staff list is in someone’s head.',
+    answer: 'One list of everyone on site, children, staff and visitors, from any phone.',
+  },
+  {
+    pain: 'Who has already been ticked off?',
+    detail: 'Staff at different assembly points cannot tell what the others have done.',
+    answer: 'Several staff tick people off at once, and anyone missing stays at the top.',
+  },
+  {
+    pain: 'What if there is no signal at the assembly point?',
+    detail: 'A list that needs the internet is no use when the internet is not there.',
+    answer: 'It keeps working without a signal, and nothing is lost when it reconnects.',
+  },
+  {
+    pain: 'What if someone signs in during an evacuation?',
+    detail: 'A tablet still welcoming people in is the last thing you want.',
+    answer: 'The tablets stop signing people in or out and tell everyone to go to the assembly point.',
+  },
+  {
+    pain: 'Could you show an inspector your last drill?',
+    detail: 'Finding last term’s sheet means digging through a folder.',
+    answer: 'Every drill is recorded and printable.',
+  },
+];
+---
+
+<BaseLayout
+  title="Fire Drills and Evacuations | SafeCareHub"
+  description="Smartick SafeCareHub fire drills and evacuations: start one from any phone, see everyone on site, tick people off at assembly points and keep a printable record."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Fire Drills and Evacuations', url: '/safecarehub/fire-drills-and-evacuations' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Fire Drills and Evacuations"
+      title="Ready for a fire drill, or the real thing."
+      body="Any member of staff can start a drill or a real evacuation, from the portal or from a phone."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
+    />
+
+
+    <PainPoints
+      label="Your next fire drill"
+      title="If the alarm went now, could you say in a minute who is in the building?"
+      intro="A drill is only as good as the list you grab. Here is what changes."
+      items={pains}
+    />
+
+    <FeatureSection
+      label="When it starts"
+      title="Everyone on site, listed straight away."
+      points={[
+        'Everyone on site is listed straight away: children, staff and visitors.',
+        'Staff phones are alerted. A real evacuation is also sent to staff by text.',
+        'The tablets stop signing people in or out, and show “Go to your assembly point now”.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          variant="phone"
+          src={evacuation}
+          alt="A phone showing a fire drill in progress with a list of people still missing and a green Here button next to each name."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="At the assembly point"
+      title="Tick people off as they arrive."
+      points={[
+        'Several staff can tick people off at different assembly points at the same time.',
+        'Anyone missing stays at the top of the list.',
+        'It keeps working without a signal. Ticks made without signal are kept on the phone and sent later, never lost silently.',
+        'If two phones disagree, the latest tap counts, and the record keeps every tick.',
+        'Names leave the phone when the member of staff signs out.',
+      ]}
+    />
+
+    <FeatureSection
+      label="Afterwards"
+      title="A record for every drill."
+      intro="A printable record of every drill is kept, ready for inspections."
+    />
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="Any day"
+      title="A printable roll-call, any time."
+      intro="You do not need a drill to see who is in. The On site now page is refreshed every 15 seconds, and you can print a roll-call whenever you need one."
+      link={{ label: 'See Attendance & Reports', href: '/safecarehub/attendance-and-reports' }}
+    >
+      <div slot="media">
+        <Screenshot
+          src={onSiteNow}
+          alt="The On site now page listing the children, staff and visitors currently in the building, with a button to print a roll-call."
+        />
+      </div>
+    </FeatureSection>
+
+    <RelatedPages
+      items={[
+        { label: 'Visitor Management', href: '/safecarehub/visitor-management', text: 'Visitors are counted and listed too.' },
+        { label: 'Staff Alerts', href: '/safecarehub/staff-alerts', text: 'Alerts on staff phones.' },
+        { label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports', text: 'Know who is in, and prove it.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will run you through a fire drill."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

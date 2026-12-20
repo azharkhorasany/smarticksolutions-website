@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SITE } from '../../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import schoolRunPlan from '../../assets/product/school-run-plan.png';
+import schoolRunGate from '../../assets/product/school-run-gate.png';
+import parentSchoolRun from '../../assets/product/parent-school-run.png';
+import runSheet from '../../assets/product/school-run-run-sheet.png';
+
+const doesList = [
+  {
+    title: 'Pick the schools',
+    text: 'Choose from the official list of schools in England. Add their finish times, meeting points and closed days.',
+  },
+  {
+    title: 'Know each child’s days',
+    text: 'Each child has a school and the days they are collected.',
+  },
+  {
+    title: 'Parents ask for changes',
+    text: 'From their link, up to a cut-off time.',
+  },
+  {
+    title: 'Staff given schools each day',
+    text: 'You are warned if a group has no DBS-checked adult, or is out of the walking ratio.',
+  },
+  {
+    title: 'A list for the gate',
+    text: 'The day’s list is on a staff phone, and it works without a signal. If a tap cannot be recorded, it is kept and explained, never lost.',
+  },
+  {
+    title: 'If a child is not there',
+    text: 'Staff tap “Not there”. Your manager is alerted and the parent is told straight away. When the child is found, the parent is texted that they are safe.',
+  },
+  {
+    title: 'Printed run sheets',
+    text: 'Each sheet shows the manager’s phone number and each child’s class (their room).',
+  },
+];
+
+const steps = [
+  { title: 'Plan the day', text: 'Give staff their schools. SafeCareHub checks the group is covered and in ratio.' },
+  { title: 'At the gate', text: 'Staff tick children off as they are collected, on their phone.' },
+  { title: 'Arrive at the club', text: 'Arriving at the club signs the children in on your register.' },
+  { title: 'Look back', text: 'Reports for each day and each school.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Smartick SafeCareHub School Run add-on',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Android',
+  description:
+    'An add-on to Smartick SafeCareHub for clubs whose staff walk children from local schools to the club.',
+  url: `${SITE.url}/safecarehub/school-run`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+const pains = [
+  {
+    pain: 'Is your gate list on paper?',
+    detail: 'Loose sheets, a change nobody told the staff about, and a gate in the rain.',
+    answer: 'The day’s list is on a staff phone and works without a signal.',
+  },
+  {
+    pain: 'What happens when a child is not at the gate?',
+    detail: 'Someone has to decide what to do, and who to tell.',
+    answer: 'Staff tap “Not there”, your manager is alerted and the parent is told straight away.',
+  },
+  {
+    pain: 'Does every group have a DBS-checked adult?',
+    detail: 'You find out at the gate.',
+    answer: 'You are warned in advance, and if a group is out of the walking ratio.',
+    link: { label: 'Staff management', href: '/safecarehub/staff-management' },
+  },
+  {
+    pain: 'Do parents phone to change the days?',
+    detail: 'Calls come in while staff are trying to leave.',
+    answer: 'Parents ask for a change from their link, up to a cut-off time.',
+    link: { label: 'Parent links', href: '/safecarehub/parent-links' },
+  },
+  {
+    pain: 'Who signs the children in at the club?',
+    detail: 'The register becomes a second job once everyone is inside.',
+    answer: 'Arriving at the club signs the children in on your register.',
+  },
+];
+---
+
+<BaseLayout
+  title="School Run Add-On for After-School Clubs"
+  description="Smartick SafeCareHub School Run helps clubs that walk children from local schools: a list for the gate, warnings about staffing, alerts if a child is not there, and automatic sign-in at the club."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'School Run', url: '/safecarehub/school-run' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Add-on to Smartick SafeCareHub"
+      title="School Run: from the school gate to your door, safely."
+      body="For clubs whose staff walk children from local schools to the club. Know who is at the gate, who has been collected and who is not there."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Back to SafeCareHub', href: '/safecarehub' }}
+    >
+      <div slot="media" class="flex justify-center">
+        <Screenshot
+          variant="phone"
+          src={schoolRunGate}
+          alt="A staff phone showing a school-run group at the school gate: one child marked as collected, one marked as not there, and a button for leaving school."
+          priority
+        />
+      </div>
+    </ProductHero>
+
+
+    <PainPoints
+      label="The walk back from school"
+      title="Do you know where every child is on the walk back from school?"
+      intro="Collecting children from several schools is hard to run from paper. Here is what changes."
+      items={pains}
+    />
+
+    <!-- What it does -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">What it does</p>
+          <h2 class="section-title">Take the stress out of the walk back.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          {doesList.map((item) => (
+            <div class="card p-7 reveal">
+              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- A school-run day -->
+    <FeatureSection
+      tone="tint"
+      label="A school-run day"
+      title="Plan it, walk it, sign them in."
+    >
+      <ol class="mt-8 space-y-5">
+        {steps.map((step, i) => (
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-navy text-white font-extrabold text-sm">{i + 1}</span>
+            <div>
+              <p class="font-bold text-navy-dark">{step.title}</p>
+              <p class="text-gray-600 mt-1 leading-relaxed">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div slot="media">
+        <Screenshot
+          src={schoolRunPlan}
+          alt="The school run plan, showing groups of children by school, the staff given to each group, and a warning on a group with no DBS-checked adult."
+        />
+        <Screenshot
+          class="mt-6"
+          src={runSheet}
+          alt="A printed run sheet for one school, showing the manager's phone number, the staff, and a table of children with their class, collection time and boxes for collected or not there."
+          caption="A printed run sheet, with the manager's phone and each child's class."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- For parents -->
+    <FeatureSection
+      reverse
+      label="For parents"
+      title="Changes from a link, not a phone call."
+      intro="Parents see the school-run days for their child and can ask for a change from the link they already use, up to a cut-off time. The setting answers each request."
+    >
+      <div slot="media" class="flex justify-center">
+        <Screenshot
+          variant="phone"
+          src={parentSchoolRun}
+          alt="A parent's phone listing school-run days, with buttons to say not this day or another time, and a request waiting for the setting to answer."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- Part of SafeCareHub -->
+    <section class="py-16 md:py-20 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-xl mx-auto">
+          <div class="card p-7 reveal">
+            <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">Part of SafeCareHub</h3>
+            <p class="text-gray-600 mt-3 leading-relaxed">School Run is an add-on to Smartick SafeCareHub. We switch it on for the sites that need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner
+      title="Walk children back with confidence."
+      subtitle="Book a demo and we will show you School Run, and the rest of SafeCareHub, working together."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'UC Receipts add-on', href: '/safecarehub/uc-receipts' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

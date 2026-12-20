@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Before You Build: Why Software Architecture Consultation Could Be the Best Investment You Make"
 description: "Skipping architecture planning is one of the most expensive mistakes a growing business can make. Here's what a software architecture consultation actually involves — and how it can save you from rebuilding from scratch."
 pubDate: 2026-08-14

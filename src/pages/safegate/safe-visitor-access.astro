@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SAFEGATE_ACCESS_URL } from '../../data/products';
+
+import kioskStart from '../../assets/product/kiosk-start.png';
+import visitorBook from '../../assets/product/visitor-book-passes.png';
+
+const checks = [
+  'A visitor taps Visitors on the sign-in screen and fills in a short form. It becomes the visitor book.',
+  'Optionally, reception prints a bank-card size pass, which the visitor scans at the kiosk to leave.',
+  'Visitors are counted alongside everyone else who is on site.',
+  'In a fire drill or an evacuation, everyone on site is listed, visitors included.',
+  'A member of staff can step in at any time from the Help button.',
+];
+
+const connection = [
+  {
+    title: 'At the gate',
+    text: 'Visitors tap Visitors and fill in a short form: name, organisation, who they are visiting and car registration. Their sign-in and sign-out times are recorded.',
+  },
+  {
+    title: 'Your system reads the visitor book',
+    text: 'Through the developer connection, your system can read the visitor book by site and dates: name, organisation, who they visited, car registration, in and out times, and whether a pass was printed and still works.',
+  },
+  {
+    title: 'Sign out a visitor who left',
+    text: 'Your system can sign out a visitor who left without using the gate.',
+  },
+  {
+    title: 'A report to download',
+    text: 'The visitor book can also be downloaded as a spreadsheet report. A visitor who asks to be erased is removed from the visitor book at once, with their pass.',
+  },
+];
+---
+
+<BaseLayout
+  title="Safe Visitor Access | SafeGate"
+  description="Smartick SafeGate Safe Visitor Access: visitors sign in with a short form that becomes your visitor book, and are counted with everyone else on site."
+  breadcrumbs={[
+    { name: 'SafeGate', url: '/safegate' },
+    { name: 'Safe Visitor Access', url: '/safegate/safe-visitor-access' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Smartick SafeGate · Visitors"
+      title="Safe sign-in for visitors."
+      body="Visitors sign in with a short form, and the visitor book writes itself."
+      primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
+      secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
+    />
+
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div class="reveal">
+            <p class="section-label">At the gate</p>
+            <h2 class="section-title">Simple for the visitor, clear for you.</h2>
+            <ul class="mt-6 space-y-3">
+              {checks.map((item) => (
+                <li class="flex items-start gap-3 text-gray-700">
+                  <svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="reveal space-y-6">
+            <Screenshot
+              variant="tablet"
+              src={kioskStart}
+              alt="The sign-in screen with buttons labelled Scan Face, Scan Card, Visitors and Staff: sign someone in."
+              caption="The sign-in screen in Smartick SafeCareHub."
+            />
+            <Screenshot
+              src={visitorBook}
+              alt="The visitor book listing a visitor with their organisation, who they are visiting, car registration, in and out times, whether a pass was printed, and buttons to print a new pass or cancel the pass."
+              caption="The visitor book, with passes."
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Fitting it into your product</p>
+          <h2 class="section-title">Visitors sign in at the gate. Your system reads the book.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          {connection.map((item) => (
+            <div class="card p-7 reveal">
+              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <RelatedPages
+      items={[
+        { label: 'Visitor Temporary Pass', href: '/safegate/visitor-temporary-pass', text: 'A bank-card size pass, scanned at the kiosk on the way out.' },
+        { label: 'Safe Staff Access', href: '/safegate/safe-staff-access', text: 'Sign-in for staff.' },
+        { label: 'Visitor management in SafeCareHub', href: '/safecarehub/visitor-management', text: 'Visitors, as part of running a nursery or club.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want a sign-in gate in your product?"
+      subtitle="Talk to us for access and the developer guide."
+      primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
+      secondaryCta={{ label: 'See SafeCareHub', href: '/safecarehub' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

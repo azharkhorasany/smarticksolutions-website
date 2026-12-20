@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "The Hidden Costs of Bad Software: What Poor Technology Is Really Costing Your Business"
 description: "Bad software rarely shows up as a line item on a budget. Its costs are distributed, invisible, and easy to normalise — until you measure them."
 pubDate: 2025-12-11

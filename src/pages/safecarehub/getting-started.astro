@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import sitesRooms from '../../assets/product/setup-sites-rooms.png';
+import setupKiosks from '../../assets/product/setup-kiosks.png';
+
+const journey = [
+  {
+    title: 'Choose with Smartick',
+    text: 'We talk it through with you: the plan, any add-ons, how many sites, and how many kiosk tablets. You can use your own tablets, or we can supply them at no separate charge.',
+  },
+  {
+    title: 'We open your account',
+    text: 'We open your account with one site, ready for you to rename. We switch on what you have chosen, set how many kiosk tablets you have, and invite the owner to the portal.',
+  },
+  {
+    title: 'Set up, in about an hour',
+    text: 'Add your business details, sites and rooms, your team, and what parents can do. Pair each tablet yourself, in a couple of minutes, by typing in a code from the portal. Then add your people, one by one or from a spreadsheet, which shows a preview of every row before anything changes.',
+  },
+  {
+    title: 'Tell parents and staff',
+    text: 'We give you consent forms, a leaflet and a poster for the door.',
+  },
+  {
+    title: 'Start using it',
+    text: 'You can use the door and the register the morning after set-up. Face recognition starts for each person once their consent is recorded. Until then they use a QR card or a member of staff.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do we need a tablet for the door?',
+    a: 'Yes. You can use your own tablet, or we can supply one at no separate charge. You pair it yourself, in a couple of minutes, with a code from the portal. If you need more tablets later, you can ask for them from the portal.',
+  },
+  {
+    q: 'Do we have to pair the tablet again if we switch it off?',
+    a: 'No. You pair each tablet once. Switching it off does not unpair it.',
+  },
+  {
+    q: 'How long does set-up take?',
+    a: 'About an hour for the set-up itself, plus the time it takes to add your people. You can add them one by one or from a spreadsheet, which shows a preview of every row before anything changes.',
+  },
+  {
+    q: 'Do parents need an account or a password?',
+    a: 'No. Parents get a link by text or email for the one thing they need to do, with no account and no password.',
+  },
+  {
+    q: 'Do we have to use face recognition?',
+    a: 'No. It is a choice. For children it is off by default and switches on only with a parent’s consent.',
+  },
+  {
+    q: 'What happens if the internet goes down?',
+    a: 'The kiosk says so clearly, so you can use your paper register until it is back.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Getting Started with SafeCareHub"
+  description="From your first conversation to your first morning: how Smartick SafeCareHub is chosen, set up and started. Use your own tablet or have us supply one, and set-up takes about an hour."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Getting started', url: '/safecarehub/getting-started' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Getting started"
+      title="From first chat to first morning."
+      body="Smartick SafeCareHub is easy to start. Use your own tablet or have us supply one, and set-up itself takes about an hour."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Back to SafeCareHub', href: '/safecarehub' }}
+    />
+
+
+    <!-- Journey -->
+    <FeatureSection
+      label="The journey"
+      title="Five steps to your first morning."
+    >
+      <ol class="mt-8 space-y-6">
+        {journey.map((step, i) => (
+          <li class="flex gap-4">
+            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-navy text-white font-extrabold">{i + 1}</span>
+            <div>
+              <p class="font-bold text-navy-dark text-lg">{step.title}</p>
+              <p class="text-gray-600 mt-1 leading-relaxed">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div slot="media">
+        <Screenshot
+          src={sitesRooms}
+          alt="The set-up page for sites and rooms, where you add each site, its rooms, the ages in them and the number of children per adult."
+          caption="Set-up: sites and rooms."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- Pairing -->
+    <FeatureSection
+      reverse
+      label="Your tablets"
+      title="Pair each tablet yourself, in minutes."
+      intro="Open Smartick SafeCareHub on the tablet and type in the pairing code shown in the portal. You pair each tablet once, and switching it off does not unpair it."
+      points={[
+        'Use your own tablet, or we can supply one at no separate charge.',
+        'Need more tablets later? Ask for them from the portal.',
+        'If a tablet is lost or stolen, you can revoke it at once from the portal.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={setupKiosks}
+          alt="The Kiosks set-up page, showing how many kiosk tablets are in use, buttons to add a kiosk tablet or ask for more, and a paired tablet with options for a new pairing code, revoke or remove."
+          caption="Set-up: kiosks."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- FAQ -->
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-3xl mx-auto">
+          <div class="reveal text-center">
+            <p class="section-label-center">Common questions</p>
+            <h2 class="section-title">Before you start.</h2>
+          </div>
+          <div class="mt-10 space-y-3">
+            {faqs.map((item) => (
+              <details class="group card px-6 py-5 reveal">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-dark">
+                  {item.q}
+                  <svg class="h-5 w-5 flex-shrink-0 text-scarlet transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                </summary>
+                <p class="mt-3 text-gray-600 leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner
+      title="Ready to talk?"
+      subtitle="Tell us about your setting and we will talk you through the plan, the add-ons and the tablets."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'See the features', href: '/safecarehub/features' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -2,20 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
-import ServicesSection from '../components/ServicesSection.astro';
-import WhyChooseUs from '../components/WhyChooseUs.astro';
-import PortfolioSection from '../components/PortfolioSection.astro';
-import Testimonials from '../components/Testimonials.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import CTABanner from '../components/CTABanner.astro';
-import ProcessSection from '../components/ProcessSection.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import AudienceCards from '../components/home/AudienceCards.astro';
+import DayAtTheDoor from '../components/home/DayAtTheDoor.astro';
+import TrustStrip from '../components/home/TrustStrip.astro';
+import FeatureGrid from '../components/home/FeatureGrid.astro';
+import Sectors from '../components/home/Sectors.astro';
+import WhyChooseProducts from '../components/home/WhyChooseProducts.astro';
 import { SITE } from '../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../data/products';
 ---
 
 <BaseLayout
-  title="Bespoke Software Development for UK Businesses"
-  description="UK software consultancy building bespoke software, mobile apps, websites, and API integrations. Fixed-price projects, no hidden costs."
+  title="Safe Sign-In and Collection for Children's Settings"
+  description="Smartick SafeCareHub runs a nursery or club's door, register and collections. Smartick SafeGate is a sign-in and sign-out gate for software companies."
 >
   <!-- JSON-LD: WebSite -->
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -27,31 +29,33 @@ import { SITE } from '../config/site';
     "inLanguage": "en-GB",
   })} />
 
-  <!-- JSON-LD: Local Business -->
+  <!-- JSON-LD: Organisation -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
     "name": SITE.name,
     "url": SITE.url,
-    "telephone": SITE.phone,
     "email": SITE.email,
     "address": { "@type": "PostalAddress", "addressCountry": "GB" },
     "sameAs": [SITE.linkedin],
-    "priceRange": "££",
-    "openingHours": "Mo-Fr 09:00-17:00",
-    "serviceArea": { "@type": "Country", "name": "United Kingdom" },
   })} />
 
   <Header />
   <main id="main-content">
-    <Hero />
-    <ServicesSection />
-    <ProcessSection />
-    <WhyChooseUs />
-    <PortfolioSection preview />
-    <Testimonials />
+    <HomeHero />
+    <AudienceCards />
+    <DayAtTheDoor />
+    <TrustStrip />
+    <FeatureGrid />
+    <Sectors />
+    <WhyChooseProducts />
     <BlogPreview />
-    <CTABanner />
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the kiosk, the register and the parent links."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
+    />
   </main>
   <Footer />
 </BaseLayout>

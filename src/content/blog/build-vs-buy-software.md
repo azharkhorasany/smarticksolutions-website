@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Build vs Buy: How to Make the Right Software Decision for Your Business"
 description: "Should you buy off-the-shelf software or commission something bespoke? The answer depends on factors most businesses don't think to measure. Here's how to evaluate it properly."
 pubDate: 2025-10-09

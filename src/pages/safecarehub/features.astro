@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import { SITE } from '../../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+const areas = [
+  {
+    title: 'Your team',
+    items: [
+      { label: 'Staff Management', href: '/safecarehub/staff-management', text: 'Team logins with roles you can shape yourself, sign-in at the door, live ratios and staff hours.' },
+      { label: 'Staff Rotas', href: '/safecarehub/staff-rotas', text: 'Each person’s rota, a team rota with a ratio check, holidays on their phones, and reports for payroll.' },
+      { label: 'Staff Alerts', href: '/safecarehub/staff-alerts', text: 'Live in the portal and on staff phones, with discreet wording.' },
+    ],
+  },
+  {
+    title: 'Your children',
+    items: [
+      { label: 'Children Management', href: '/safecarehub/children-management', text: 'Who may collect, medical and handover notes, consent and sessions, in one record.' },
+      { label: 'Verified Children Collection', href: '/safecarehub/verified-children-collection', text: 'Only the right adult takes a child home. Anyone unexpected is held until a parent says yes.' },
+      { label: 'Parent Links', href: '/safecarehub/parent-links', text: 'No account, no password. A link by text or email for the one thing a parent needs to do.' },
+    ],
+  },
+  {
+    title: 'Your door and your building',
+    items: [
+      { label: 'Visitor Management', href: '/safecarehub/visitor-management', text: 'A short form on the kiosk that becomes your visitor book.' },
+      { label: 'Fire Drills and Evacuations', href: '/safecarehub/fire-drills-and-evacuations', text: 'Start a drill from any phone, tick people off, and keep a printable record.' },
+      { label: 'Attendance & Reports', href: '/safecarehub/attendance-and-reports', text: 'A live register, a full history, ratios and reports with spreadsheet downloads.' },
+    ],
+  },
+  {
+    title: 'Add-ons and more',
+    items: [
+      { label: 'School Run', href: '/safecarehub/school-run', text: 'Know who is at the gate, who has been collected and who is not there.' },
+      { label: 'Universal Credit Receipts', href: '/safecarehub/uc-receipts', text: 'Proof of payment for parents claiming the childcare element of Universal Credit.' },
+      { label: 'Attendance credit', href: '/safecarehub/staff-rotas#attendance-credit', text: 'Time owed by staff who arrive late or leave early, kept fair and visible. Needs Staff Rotas.' },
+    ],
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Smartick SafeCareHub',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Android',
+  description:
+    'Features of Smartick SafeCareHub: sign-in kiosk, verified collection, staff alerts, parent links, live registers, ratios, reports and fire drills.',
+  url: `${SITE.url}/safecarehub/features`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<BaseLayout
+  title="SafeCareHub Features: Kiosk, Register, Safe Collection"
+  description="Everything Smartick SafeCareHub does: staff and children management, verified collection, visitor sign-in, fire drills, parent links, registers and reports, and the School Run and UC Receipts add-ons."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Features', url: '/safecarehub/features' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Smartick SafeCareHub"
+      title="Everything SafeCareHub does."
+      body="Smartick SafeCareHub runs your door, your register and your collections. Pick a feature to see it in plain words."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Back to overview', href: '/safecarehub' }}
+    />
+
+
+    {areas.map((area, i) => (
+      <section class={`py-16 md:py-20 ${i % 2 === 0 ? 'bg-white' : 'bg-navy-50'}`}>
+        <div class="container-custom">
+          <div class="max-w-2xl reveal">
+            <h2 class="section-title">{area.title}</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+            {area.items.map((item) => (
+              <a href={item.href} class="card p-7 reveal block group">
+                <h3 class="text-lg font-extrabold text-navy-dark group-hover:text-scarlet transition-colors">{item.label}</h3>
+                <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+                <span class="inline-flex items-center gap-1.5 mt-5 font-bold text-sm text-navy group-hover:text-scarlet transition-colors">
+                  Read more
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <FeatureSection
+      id="kiosk"
+      tone="white"
+      label="The kiosk"
+      title="A tablet at the door that anyone can use."
+      intro="Three ways in, so nobody is ever stuck at the door. The start screen says &ldquo;Please select an option&rdquo; and has four big buttons: Scan Face, Scan Card, Visitors, and Staff: sign someone in."
+      points={[
+        'Face recognition, only with consent.',
+        'A QR card or keyfob.',
+        'A member of staff.',
+      ]}
+    >
+      <ul class="mt-6 space-y-3 text-gray-700">
+        <li><strong class="text-navy-dark">One step.</strong> Sign-in and sign-out are recorded straight away, with a short &ldquo;Not you? Undo&rdquo;.</li>
+        <li><strong class="text-navy-dark">Children, staff and visitors.</strong> The adult bringing or collecting a child signs the child in or out.</li>
+        <li><strong class="text-navy-dark">Your own look.</strong> Your logo, colours, four themes, a background picture, a corner picture beside the clock and your choice of font, with a live preview as you change things.</li>
+        <li><strong class="text-navy-dark">Looks after itself.</strong> It installs as an app on an Android tablet, stays paired when it is switched off, and updates itself. Use your own tablet, or we can supply one at no separate charge. If the internet goes down it says so clearly, so you can use your paper register.</li>
+      </ul>
+      <p class="mt-6 text-gray-600 leading-relaxed">
+        Face recognition is a choice, never a requirement. <a href="/safecarehub/safeguarding-and-data-protection" class="text-navy font-semibold underline hover:text-scarlet">Read how we handle consent and data</a>.
+      </p>
+    </FeatureSection>
+
+    <section id="other-systems" class="py-16 md:py-20 bg-navy-50 scroll-mt-32">
+      <div class="container-custom">
+        <div class="max-w-3xl reveal">
+          <p class="section-label">Works beside other systems</p>
+          <h2 class="section-title">Keep the system you already use.</h2>
+          <p class="text-gray-600 text-lg mt-5 leading-relaxed">
+            If you already use a nursery or school management system, you can use SafeCareHub as your door and your verified-collection system alongside it.
+          </p>
+          <p class="text-gray-600 mt-4 leading-relaxed">There are a few ways to connect the two:</p>
+          <ul class="mt-3 space-y-2 text-gray-700">
+            <li class="flex items-start gap-3"><svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>Spreadsheet import, with a preview of every row before anything changes.</li>
+            <li class="flex items-start gap-3"><svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>An automatic people-list connection, so your children and staff stay in step.</li>
+            <li class="flex items-start gap-3"><svg class="h-5 w-5 text-scarlet mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>For settings with developers: a developer connection, and instant notifications sent to your own systems.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you the kiosk, the register and the parent links."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

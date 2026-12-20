@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SITE } from '../../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import kioskStart from '../../assets/product/kiosk-start.png';
+import heldCollection from '../../assets/product/alerts-held-collection.png';
+import parentApproval from '../../assets/product/parent-approval.png';
+import onSiteNow from '../../assets/product/on-site-now.png';
+import dashboard from '../../assets/product/dashboard.png';
+import schoolRunGate from '../../assets/product/school-run-gate.png';
+import receiptsWorkspace from '../../assets/product/receipts-workspace.png';
+import timePerson from '../../assets/product/time-person.png';
+
+const places = [
+  {
+    title: 'The kiosk',
+    text: 'A tablet at your door. Children, staff and visitors sign in and out in one step. The adult bringing or collecting a child signs the child in or out. Use your own tablet, or we can supply one.',
+  },
+  {
+    title: 'The portal',
+    text: 'A website for your team, on a computer or a phone. See who is in, deal with alerts, run reports and change your settings. It carries your own logo and colours.',
+  },
+  {
+    title: 'Parent links',
+    text: 'No account. No password. Parents get a link by text or email for the one thing they need to do today.',
+  },
+];
+
+const benefits = [
+  {
+    title: 'Parents kept in the loop',
+    text: 'A text or email when a child arrives or is collected, if you want it. Parents report absences and name who is collecting, from their phone.',
+    href: '/safecarehub/parent-links',
+  },
+  {
+    title: 'Ready for a fire drill or an inspection',
+    text: 'Start a drill from any phone. Everyone on site is listed, and a printable record of each drill is kept.',
+    href: '/safecarehub/fire-drills-and-evacuations',
+  },
+  {
+    title: 'Your own look',
+    text: 'Your logo and colours, on the kiosk and on every parent link.',
+    href: '/safecarehub/features#kiosk',
+  },
+  {
+    title: 'Easy to start',
+    text: 'Use your own tablet, or we can supply one at no separate charge. Set-up takes about an hour, and you can use the door and the register the morning after.',
+    href: '/safecarehub/getting-started',
+  },
+];
+
+const pains = [
+  {
+    pain: 'Does the paper register miss someone?',
+    detail: 'Names are written late, or not at all. The list you grab in a fire drill is only as good as the last person who filled it in.',
+    answer: 'Everyone signs in and out at the door, and On site now shows who is in, with a printable roll-call.',
+    link: { label: 'The live register', href: '/safecarehub/attendance-and-reports' },
+  },
+  {
+    pain: 'What if the collector changes at the last minute?',
+    detail: 'A parent rings at five to say a neighbour is picking up today. Did the message reach whoever is on the door?',
+    answer: 'Parents say who is collecting today from their link, before that person arrives.',
+    link: { label: 'Parent links', href: '/safecarehub/parent-links' },
+  },
+  {
+    pain: 'Do collections depend on who happens to know the family?',
+    detail: 'The regular member of staff is on a break, and someone new is at the door facing an adult they have never met.',
+    answer: 'Each child has a list of who may collect. Anyone unexpected is held, and staff make the final decision.',
+    link: { label: 'Verified collection', href: '/safecarehub/verified-children-collection' },
+  },
+  {
+    pain: 'What if someone knows the password but should not be collecting?',
+    detail: 'A password can be passed on, and you may not know that a family does not want that person to collect.',
+    answer: 'With the right setting on, the password alone is not enough: the parents are asked first, and staff release or refuse.',
+    link: { label: 'Do-not-release list', href: '/safecarehub/verified-children-collection' },
+  },
+  {
+    pain: 'Do your staff hear about problems in time?',
+    detail: 'A held collection, a help request or an evacuation sits unnoticed because nobody was looking at the screen.',
+    answer: 'Alerts appear live in the portal and on staff phones, never showing a child’s name.',
+    link: { label: 'Staff alerts', href: '/safecarehub/staff-alerts' },
+  },
+  {
+    pain: 'How long do your Universal Credit receipts take?',
+    detail: 'Matching payments to families, working out the days attended and writing each receipt by hand eats an afternoon every month.',
+    answer: 'Upload your bank statement and the receipts are made in a few minutes a month.',
+    link: { label: 'UC Receipts', href: '/safecarehub/uc-receipts' },
+  },
+  {
+    pain: 'How slow is adding families, and do records double up?',
+    detail: 'Typing in every child and parent by hand takes time, and a family already on the system can end up on it twice.',
+    answer: 'Upload a spreadsheet. The import shows every row before anything changes, and warns you about every possible duplicate.',
+    link: { label: 'Children management', href: '/safecarehub/children-management' },
+  },
+];
+
+const collectionPoints = [
+  'Each child has a list of who may collect.',
+  'Someone who is not on the list needs the child’s collection password or a one-time code from a parent. If your setting to ask a parent first is on, even the right password is held until the parents say yes.',
+  'Anything unexpected is held. Staff are alerted, and the parent is asked from their phone: “Were you expecting them?”',
+  'Staff make the final decision.',
+  'Every release, refusal and answer is recorded.',
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Smartick SafeCareHub',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Android',
+  description:
+    'Sign-in kiosk, live register and verified collection for nurseries, clubs and wraparound care in the UK.',
+  url: `${SITE.url}/safecarehub`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<BaseLayout
+  title="SafeCareHub: Nursery Sign-In and Safe Collection"
+  description="Smartick SafeCareHub runs your door, your register and your collections. Safer collections, a live register and parent links by text or email."
+  breadcrumbs={[{ name: 'SafeCareHub', url: '/safecarehub' }]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Smartick SafeCareHub"
+      title="Know who is in the building. Know who takes each child home."
+      body="Smartick SafeCareHub runs your door, your register and your collections. Parents stay in the loop by text or email."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'See what it does', href: '/safecarehub/features' }}
+      note="For nurseries, after-school and holiday clubs, tuition centres and wraparound care."
+    >
+      <Screenshot
+        slot="media"
+        variant="tablet"
+        src={kioskStart}
+        alt="The SafeCareHub sign-in screen on a tablet, with large buttons labelled Scan Face, Scan Card, Visitors and Staff: sign someone in."
+        sizes="(min-width: 1024px) 560px, 92vw"
+        priority
+      />
+    </ProductHero>
+
+
+    <PainPoints
+      label="Your day, today"
+      title="How confident are you about who is in your building, and who is collecting your children?"
+      intro="Nurseries and out-of-school clubs tell us the same things. Here is what changes with SafeCareHub."
+      items={pains}
+    />
+
+    <!-- Three places -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">How you use it</p>
+          <h2 class="section-title">One system, three places you use it.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          {places.map((place, i) => (
+            <div class="card p-7 reveal">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy-50 text-navy font-extrabold">{i + 1}</span>
+              <h3 class="text-xl font-extrabold text-navy-dark mt-5">{place.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{place.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">What it does for you</p>
+          <h2 class="section-title">Less paperwork. More peace of mind.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          {benefits.map((item) => (
+            <a href={item.href} class="card p-7 block reveal group">
+              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+              <span class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-navy group-hover:text-scarlet transition-colors">
+                Find out more
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified collection -->
+    <FeatureSection
+      tone="dark"
+      label="Verified collection"
+      title="Only the right adult takes a child home."
+      intro="This is the part that matters most when a child goes home. It works the same way every time, whoever is on shift."
+      points={collectionPoints}
+      link={{ label: 'How verified collection works', href: '/safecarehub/verified-children-collection' }}
+    >
+      <div slot="media" class="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr] gap-6 items-center">
+        <Screenshot
+          src={heldCollection}
+          alt="The staff alerts page showing a held collection: someone who is not on the list has tried to collect a child, with buttons for staff to release the child or not release them."
+          sizes="(min-width: 1024px) 340px, 92vw"
+        />
+        <Screenshot
+          variant="phone"
+          src={parentApproval}
+          alt="A parent's phone asking: were you expecting this person? With a green button to say yes and a red button to say no."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- Live register -->
+    <FeatureSection
+      label="Your register"
+      title="A live register that is always up to date."
+      intro="Every sign-in and sign-out is recorded the moment it happens. No paper to lose, no list to copy out."
+      points={[
+        'Your dashboard shows children, staff and visitors in, your ratio, and what needs attention.',
+        '“On site now” refreshes every 15 seconds, with a printable roll-call.',
+        'Live staff-to-child ratios for each room, with an alert if you are out of ratio.',
+        'Daily registers, attendance, staff hours and visitor book, with spreadsheet downloads.',
+      ]}
+      link={{ label: 'See registers and reports', href: '/safecarehub/attendance-and-reports' }}
+    >
+      <div slot="media" class="space-y-6">
+        <Screenshot
+          src={dashboard}
+          alt="The SafeCareHub dashboard showing today's totals for children, staff and visitors in, the staff-to-child ratio, and items that need attention."
+        />
+        <Screenshot
+          src={onSiteNow}
+          alt="The On site now page listing the children, staff and visitors currently in the building, with a button to print a roll-call."
+        />
+      </div>
+    </FeatureSection>
+
+    <!-- Face recognition teaser -->
+    <section class="py-16 md:py-20 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-3xl mx-auto text-center reveal">
+          <p class="section-label-center">Face recognition</p>
+          <h2 class="section-title">A choice, never a requirement.</h2>
+          <p class="text-gray-600 text-lg mt-5 leading-relaxed">
+            Face recognition is off by default for children. It switches on only with a parent&rsquo;s consent, and any parent can withdraw it at any time. Without it, everyone signs in with a QR card or keyfob, or through a member of staff, and is treated the same in every other way.
+          </p>
+          <a href="/safecarehub/safeguarding-and-data-protection" class="btn-secondary mt-8">How we look after children&rsquo;s data</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add-ons -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Add-ons</p>
+          <h2 class="section-title">Switch on more when you need it.</h2>
+          <p class="section-subtitle">Add-ons are extra parts of the same product, switched on for the sites that need them.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
+          <a href="/safecarehub/school-run" class="card overflow-hidden block reveal group">
+            <div class="bg-navy-50 p-6 flex justify-center">
+              <Screenshot
+                variant="phone"
+                src={schoolRunGate}
+                alt="A staff phone showing a school-run group at the school gate, with children marked as collected or not there."
+              />
+            </div>
+            <div class="p-7">
+              <h3 class="text-xl font-extrabold text-navy-dark">School Run</h3>
+              <p class="text-gray-600 mt-2 leading-relaxed">For clubs whose staff walk children from local schools. Know who is at the gate, who is there and who is not.</p>
+              <span class="inline-flex items-center gap-1 mt-4 text-sm font-bold text-navy group-hover:text-scarlet transition-colors">See School Run &rarr;</span>
+            </div>
+          </a>
+          <a href="/safecarehub/uc-receipts" class="card overflow-hidden block reveal group">
+            <div class="bg-navy-50 p-6">
+              <Screenshot
+                src={receiptsWorkspace}
+                alt="The UC Receipts workspace listing each family with what they owe, what they have paid and whether their receipt is ready to send."
+              />
+            </div>
+            <div class="p-7">
+              <h3 class="text-xl font-extrabold text-navy-dark">UC Receipts</h3>
+              <p class="text-gray-600 mt-2 leading-relaxed">Proof of childcare payments for parents claiming Universal Credit. Made from your bank statement in a few minutes a month.</p>
+              <span class="inline-flex items-center gap-1 mt-4 text-sm font-bold text-navy group-hover:text-scarlet transition-colors">See UC Receipts &rarr;</span>
+            </div>
+          </a>
+          <a href="/safecarehub/staff-rotas#attendance-credit" class="card overflow-hidden block reveal group">
+            <div class="bg-navy-50 p-6">
+              <Screenshot
+                src={timePerson}
+                alt="A manager's page for one member of staff showing their time to make up, their daily leeway and a history of changes."
+              />
+            </div>
+            <div class="p-7">
+              <h3 class="text-xl font-extrabold text-navy-dark">Attendance credit</h3>
+              <p class="text-gray-600 mt-2 leading-relaxed">Time owed by staff who arrive late or leave early, kept fair and visible. Needs Staff Rotas.</p>
+              <span class="inline-flex items-center gap-1 mt-4 text-sm font-bold text-navy group-hover:text-scarlet transition-colors">See Attendance credit &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works beside -->
+    <section class="py-16 md:py-20 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-3xl mx-auto text-center reveal">
+          <p class="section-label-center">Works beside your other systems</p>
+          <h2 class="section-title">Already use a nursery or school system?</h2>
+          <p class="text-gray-600 text-lg mt-4 leading-relaxed">
+            SafeCareHub can be your door and your verified-collection system alongside it. You do not have to swap anything out.
+          </p>
+          <a href="/safecarehub/features#other-systems" class="inline-flex items-center gap-1 mt-6 text-sm font-bold text-navy hover:text-scarlet transition-colors">See how it connects &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner
+      title="See SafeCareHub at your door."
+      subtitle="Book a demo and we will walk you through the kiosk, the register and the parent links. Tell us about your setting and we will talk you through the plan, the add-ons and the tablets."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Safeguarding and data', href: '/safecarehub/safeguarding-and-data-protection' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

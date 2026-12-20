@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import { SITE } from '../../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import consentCard from '../../assets/product/person-page-child.png';
+import facesWithoutConsent from '../../assets/product/reports-faces-without-consent.png';
+
+const faceChoices = [
+  {
+    title: 'A choice, never required',
+    text: 'For children, face recognition is off by default. It switches on only with a parent’s consent, given on a paper form or from their link.',
+  },
+  {
+    title: 'Parents can withdraw',
+    text: 'Any parent can withdraw consent at any time. The face data is erased at once.',
+  },
+  {
+    title: 'A child’s objection wins',
+    text: 'If a child objects, that is recorded and it always wins. The face data is erased at once.',
+  },
+  {
+    title: 'A list of faces without consent',
+    text: 'Owners and admins can see anyone who has a face but no consent in force, so you can record the consent or delete the face.',
+  },
+  {
+    title: 'Erased when asked',
+    text: 'A visitor who asks to be erased is removed from the visitor book at once, with their pass and their name on past evacuation records. An erased child’s name is removed from past evacuation records too.',
+  },
+  {
+    title: 'Nobody is treated differently',
+    text: 'Without face recognition, people sign in with a QR card or keyfob, or through a member of staff. In every other way they are treated exactly the same.',
+  },
+];
+
+const protections = [
+  {
+    title: 'Photos',
+    text: 'Photos are not kept unless your setting chooses to keep them. Pictures taken at the door are never kept.',
+  },
+  {
+    title: 'Kept apart',
+    text: 'Face recognition is done by Smartick SafeGate, our sign-in and sign-out gate. It is kept apart from everything else and holds no names.',
+  },
+  {
+    title: 'Hosted in the UK',
+    text: 'Your data is hosted in the UK, on Microsoft Azure in UK South.',
+  },
+  {
+    title: 'You choose how long',
+    text: 'You decide how long your setting keeps its data.',
+  },
+  {
+    title: 'The right people see the right things',
+    text: 'Team logins have roles, and each person sees only their own sites. Signing in needs a password plus a one-time code.',
+  },
+  {
+    title: 'Discreet alerts',
+    text: 'A staff alert says the kind of alert and the site. It never shows a child’s name on a lock screen.',
+  },
+];
+
+const pack = [
+  'A data protection impact assessment',
+  'Consent forms',
+  'A leaflet for parents, with a part to read together with the child',
+  'Wording for your privacy notice',
+  'A data processing agreement',
+];
+
+const faqs = [
+  {
+    q: 'Do children have to use face recognition?',
+    a: 'No. For children it is off by default and switches on only with a parent’s consent. Anyone who does not use it signs in with a QR card or keyfob, or through a member of staff.',
+  },
+  {
+    q: 'What if a parent changes their mind?',
+    a: 'Any parent can withdraw consent at any time, and the face data is erased at once.',
+  },
+  {
+    q: 'What if the child does not want it?',
+    a: 'A child’s own objection is recorded and always wins. The face data is erased at once.',
+  },
+  {
+    q: 'Do you keep photos of the children?',
+    a: 'Not unless your setting chooses to. Pictures taken at the door are never kept.',
+  },
+  {
+    q: 'Where is our data stored?',
+    a: 'In the UK. It is hosted on Microsoft Azure in UK South.',
+  },
+  {
+    q: 'Can staff see a child’s name on a locked phone?',
+    a: 'No. Alerts say the kind of alert and the site, never a child’s name.',
+  },
+  {
+    q: 'How do we find people who have a face but no consent?',
+    a: 'A Faces without consent list shows owners and admins anyone with a face but no consent in force. You can then record the consent, or delete the face.',
+  },
+  {
+    q: 'What happens when someone asks to be erased?',
+    a: 'A visitor who asks is erased from the visitor book at once, with their pass and their name on past evacuation records. An erased child’s name is removed from past evacuation records too.',
+  },
+  {
+    q: 'What help do we get with data protection?',
+    a: 'A data protection pack to help you: a data protection impact assessment, consent forms, a leaflet for parents, wording for your privacy notice and a data processing agreement.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Safeguarding and Children's Data | SafeCareHub"
+  description="How Smartick SafeCareHub treats children's data and faces: face recognition is a choice, parents can withdraw, photos are not kept unless you choose, and data is hosted in the UK."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Safeguarding and data protection', url: '/safecarehub/safeguarding-and-data-protection' },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Safeguarding and data protection"
+      title="Children's data, handled with care."
+      body="Smartick SafeCareHub gives you choice and control. Face recognition is a choice, parents stay in charge, and your data is hosted in the UK."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Back to SafeCareHub', href: '/safecarehub' }}
+    />
+
+
+    <!-- Face recognition: choice and control -->
+    <FeatureSection
+      tone="white"
+      label="Face recognition"
+      title="Choice and control, for everyone."
+      intro="We know parents can be wary of face recognition, and that is fair. So we built it around choice and control, not around scanning every child."
+    >
+      <div slot="media">
+        <Screenshot
+          src={consentCard}
+          alt="A child's record in SafeCareHub showing that face recognition is off, that consent has not been recorded, and that the child signs in with a card or with staff instead."
+          caption="A child's record. Face recognition is off until a parent gives consent."
+        />
+        <Screenshot
+          class="mt-6"
+          src={facesWithoutConsent}
+          alt="The Faces without consent report, which lists anyone with a face enrolled but no consent in force. Here it says nobody: every face enrolled has consent in force."
+          caption="The Faces without consent list, with nobody to check."
+        />
+      </div>
+    </FeatureSection>
+
+    <section class="pb-16 md:pb-24 bg-white">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {faceChoices.map((item) => (
+            <div class="card p-7 reveal">
+              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- How data is looked after -->
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">How data is looked after</p>
+          <h2 class="section-title">What happens to the data.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+          {protections.map((item) => (
+            <div class="card p-7 reveal">
+              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-8 text-gray-600 max-w-3xl reveal">
+          Face recognition is done by <a href="/safegate" class="text-navy font-semibold underline hover:text-scarlet">Smartick SafeGate</a>, the sign-in gate inside SafeCareHub.
+        </p>
+      </div>
+    </section>
+
+    <!-- Data protection pack -->
+    <FeatureSection
+      label="A data protection pack to help you"
+      title="Help with the paperwork."
+      intro="Using face recognition with children means thinking about data protection. So we give you a pack to help you do it."
+      points={pack}
+    >
+      <p class="mt-6 text-gray-600 leading-relaxed">
+        The pack helps you explain to parents what you do and why. Your setting stays responsible for its own data protection decisions, so we suggest you read it with your own adviser.
+      </p>
+      <!-- PLACEHOLDER (for owner): the pack documents are drafts being checked by a solicitor. Do not add "approved" or "compliant" wording. -->
+      <div slot="media" class="card p-8 bg-white">
+        <p class="font-bold text-navy-dark text-sm uppercase tracking-wide">In your pack</p>
+        <ul class="mt-5 space-y-4">
+          {pack.map((item) => (
+            <li class="flex items-start gap-3 text-gray-700">
+              <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy" aria-hidden="true">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              </span>
+              <span class="pt-1">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </FeatureSection>
+
+    <!-- FAQ -->
+    <section class="py-16 md:py-24 bg-navy-50">
+      <div class="container-custom">
+        <div class="max-w-3xl mx-auto">
+          <div class="reveal text-center">
+            <p class="section-label-center">Questions we are often asked</p>
+            <h2 class="section-title">Straight answers.</h2>
+          </div>
+          <div class="mt-10 space-y-3">
+            {faqs.map((item) => (
+              <details class="group card px-6 py-5 reveal">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-dark">
+                  {item.q}
+                  <svg class="h-5 w-5 flex-shrink-0 text-scarlet transition-transform group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                </summary>
+                <p class="mt-3 text-gray-600 leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTABanner
+      title="Questions about children's data?"
+      subtitle="Ask us anything. We are happy to talk it through before you decide."
+      primaryCta={{ label: 'Talk to us', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

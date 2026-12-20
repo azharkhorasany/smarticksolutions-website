@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 
-const lastUpdated = '22 June 2026';
+const lastUpdated = '16 December 2026';
 ---
 
 <BaseLayout
@@ -33,10 +33,13 @@ const lastUpdated = '22 June 2026';
 
           <h2>Who We Are</h2>
           <p>
-            Smartick Solutions Ltd is a software consultancy registered in England and Wales. We build bespoke software, mobile apps, websites, and API integrations for UK businesses.
+            Smartick Solutions Ltd is a software company registered in England and Wales. We make and run two products: Smartick SafeCareHub, a safeguarding platform for nurseries and children’s clubs, and Smartick SafeGate, a sign-in and sign-out gate for software companies.
           </p>
           <p>
             When this policy refers to "we", "us", or "our", it means Smartick Solutions Ltd. You can contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+          <p>
+            This policy has two parts. The first sections cover our website and our business dealings with you. The section <a href="#our-products">Our Products</a> explains how we handle personal data when a nursery, club or software company uses SafeCareHub or SafeGate.
           </p>
 
           <h2>What Personal Data We Collect</h2>
@@ -52,8 +55,8 @@ const lastUpdated = '22 June 2026';
           <p>We use personal data you provide for the following purposes:</p>
           <ul>
             <li>Responding to your enquiry or message.</li>
-            <li>Discussing, scoping, and delivering services you have requested.</li>
-            <li>Communicating with you as part of an ongoing client relationship.</li>
+            <li>Discussing, setting up and supporting the products you have asked about.</li>
+            <li>Communicating with you as part of an ongoing customer relationship.</li>
           </ul>
           <p>We process this data on the basis of <strong>legitimate interests</strong> (responding to business enquiries) and, where a contract exists, <strong>contract performance</strong>.</p>
           <p>We do not use your personal data for unsolicited marketing. We will not add you to a mailing list without your explicit consent.</p>
@@ -61,8 +64,8 @@ const lastUpdated = '22 June 2026';
           <h2>How Long We Retain Your Data</h2>
           <p>We retain personal data for as long as reasonably necessary for the purpose it was collected:</p>
           <ul>
-            <li>Contact form enquiries that do not result in a project are retained for up to 12 months, then deleted.</li>
-            <li>Data relating to client projects is retained for the duration of the engagement and up to 6 years after completion, in compliance with our legal and accounting obligations.</li>
+            <li>Contact form enquiries that do not lead to a subscription are retained for up to 12 months, then deleted.</li>
+            <li>Business records about customers and past client work are retained for the length of the relationship and up to 6 years after it ends, in compliance with our legal and accounting obligations.</li>
           </ul>
 
           <h2>Who We Share Your Data With</h2>
@@ -73,6 +76,72 @@ const lastUpdated = '22 June 2026';
             <li><strong>Google Fonts</strong> — our website loads fonts from Google's CDN, which involves a connection to Google's servers. No personal data is transmitted beyond your IP address as part of the standard HTTP request.</li>
           </ul>
 
+          <h2 id="our-products">Our Products (SafeCareHub and SafeGate)</h2>
+          <!--
+            DRAFT (for owner and solicitor): everything in this section is a draft for review.
+            Items marked PLACEHOLDER need your confirmation. Do not publish with a PLACEHOLDER left in.
+          -->
+          <h3>Our role: processor, not controller</h3>
+          <p>
+            When a nursery, club or other setting uses Smartick SafeCareHub, that setting decides what personal data is collected about its children, parents, carers, staff and visitors, and why. That makes the setting the <strong>controller</strong> of that data. We act as its <strong>processor</strong>: we handle the data on the setting's behalf and on its instructions, under a data processing agreement.
+          </p>
+          <p>
+            For SafeGate, the roles for each use are set out in the customer's order form and data processing agreement.
+          </p>
+          <p>
+            This means that if you are a parent, carer, member of staff or visitor at a setting that uses our products, your setting is the right place to start with any question about your data or your rights. If you ask us directly, we will pass your request to the setting, or help you find who to contact.
+          </p>
+
+          <h3>What the products process</h3>
+          <p>Depending on how a setting uses the products, the data can include:</p>
+          <ul>
+            <li>Names, contact details, and relationships between children and their parents, carers and emergency contacts.</li>
+            <li>Sign-in and sign-out records, registers, collection records, absence notes, and visitor book entries and passes.</li>
+            <li>Details of team members, including their roles and the sites they can see.</li>
+            <li>Photos, only where the setting chooses to keep them.</li>
+            <li>Face recognition data, only for people who have chosen to use it (see below).</li>
+          </ul>
+
+          <h3>Face recognition data</h3>
+          <p>
+            Face recognition data is biometric data, which UK data protection law treats as special category data. In our products, face recognition is always a choice. For children it is off by default and is switched on only with a parent's consent. Any parent can withdraw consent at any time, and a child's objection is recorded and always wins. When consent is withdrawn or a child objects, the face data is erased at once. Pictures taken at the door are never kept.
+          </p>
+          <p>
+            Anyone who does not use face recognition can sign in with a QR card or keyfob, or a member of staff, and is treated in the same way in every other respect.
+          </p>
+
+          <h3>Where data is hosted</h3>
+          <p>
+            Product data is hosted in the UK, on Microsoft Azure in UK South.
+          </p>
+
+          <h3>Our sub-processors</h3>
+          <p>To run the products we use the following providers, who process data on our behalf:</p>
+          <ul>
+            <li><strong>Microsoft Azure</strong> — hosts the products and their data.</li>
+            <li><strong>Twilio</strong> — sends text messages, for example links to parents and one-time codes.</li>
+            <li><strong>Resend</strong> — sends emails, for example links to parents and one-time codes.</li>
+          </ul>
+          <p>
+            Twilio and Resend are not UK-only services, so some data used to send a message, such as a name, a phone number or an email address, may be processed outside the UK. Where that happens, we rely on the safeguards that UK data protection law requires for transfers outside the UK.
+          </p>
+          <!-- PLACEHOLDER (owner/solicitor): confirm the exact transfer mechanism for Twilio and Resend (e.g. UK Addendum / IDTA / UK-US data bridge) and whether any other sub-processors are used, then update this list. -->
+
+          <h3>How long data is kept</h3>
+          <p>
+            Each setting decides how long it keeps its data. When a setting stops using the products, we keep its data for 14 days in case it decides to come back. After that the data is permanently deleted.
+          </p>
+
+          <h3>Erasing individual records</h3>
+          <p>
+            When a visitor asks to be erased, they are removed from the visitor book at once, together with their pass and their name on past evacuation records. When a child’s record is erased, their name is also removed from past evacuation records.
+          </p>
+
+          <h3>Security</h3>
+          <p>
+            Team logins have roles, and each person sees only their own sites. Signing in needs a password plus a one-time code. Staff alerts say the kind of alert and the site, and never show a child's name on a lock screen.
+          </p>
+
           <h2>Your Rights</h2>
           <p>Under UK GDPR, you have the following rights in relation to your personal data:</p>
           <ul>
@@ -82,6 +151,7 @@ const lastUpdated = '22 June 2026';
             <li><strong>Right to restrict processing</strong> — you can ask us to limit how we use your data in certain circumstances.</li>
             <li><strong>Right to object</strong> — you can object to processing based on legitimate interests.</li>
           </ul>
+          <p>These rights apply to the personal data we hold as controller (for example, your website enquiry). For data held in SafeCareHub or SafeGate, please contact the setting that uses the product, as explained in <a href="#our-products">Our Products</a>.</p>
           <p>To exercise any of these rights, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We will respond within 30 days.</p>
           <p>If you believe we have not handled your data correctly, you have the right to lodge a complaint with the <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">Information Commissioner's Office (ICO)</a>.</p>
 

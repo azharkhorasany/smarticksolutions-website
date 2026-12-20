@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import FeatureSection from '../../components/FeatureSection.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
+
+import heldCollection from '../../assets/product/alerts-held-collection.png';
+import alertsRelease from '../../assets/product/alerts-release.png';
+import parentApproval from '../../assets/product/parent-approval.png';
+import history from '../../assets/product/history.png';
+import possibleMatch from '../../assets/product/alerts-possible-do-not-release.png';
+
+const pains = [
+  {
+    pain: 'What if the collector changes at the last minute?',
+    detail: 'A parent rings at five to say a neighbour is collecting today. The message has to reach whoever is on the door, before the neighbour does.',
+    answer: 'Parents say who is collecting today from their link, before that person arrives.',
+  },
+  {
+    pain: 'What if an adult you do not know turns up?',
+    detail: 'They know the child’s name and say a parent sent them. The person who knows the family is not on shift.',
+    answer: 'They are held, the parent is asked from their phone, and staff make the final decision.',
+  },
+  {
+    pain: 'What if someone knows the password who should not?',
+    detail: 'A password can be passed around, and a family may not have told you that someone is not allowed to collect.',
+    answer: 'With the right setting on, the password alone is not enough: the parents are asked first, and staff release or refuse.',
+  },
+  {
+    pain: 'What if someone you have been told must never collect turns up?',
+    detail: 'The family has told you, but is every member of staff, on every shift, going to remember the name?',
+    answer: 'Put them on the do-not-release list and the child is never released to them, and a name close to theirs is held for staff to check.',
+  },
+];
+
+const steps = [
+  'Each child has a list of who may collect, and their main contacts.',
+  'Someone who is not on the list needs the child’s collection password or a one-time code from a parent. If your setting to ask a parent first is on, even the right password is held until the parents say yes. Three wrong tries lock the password.',
+  'Anything unexpected is held. Staff are alerted and the parents are asked from their phone: “Were you expecting them?”',
+  'Staff make the final decision.',
+  'Every release, refusal and parent’s answer is recorded.',
+];
+---
+
+<BaseLayout
+  title="Verified Children Collection | SafeCareHub"
+  description="Smartick SafeCareHub verified collection: only the right adult takes a child home. Anyone unexpected is held until a parent says yes, and every release is recorded."
+  breadcrumbs={[
+    { name: 'SafeCareHub', url: '/safecarehub' },
+    { name: 'Children Management', url: '/safecarehub/children-management' },
+    { name: 'Verified Children Collection', url: '/safecarehub/verified-children-collection' },
+  ]}
+>
+  <Header />
+  <main id="main-content">
+    <Breadcrumbs />
+
+    <ProductHero
+      eyebrow="Children Management"
+      title="Only the right adult takes a child home."
+      body="It works the same way every time, whoever is on shift. Anyone who is not on a child's list is held until a parent says yes."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Children Management', href: '/safecarehub/children-management' }}
+    />
+
+
+    <section class="py-16 md:py-24 bg-white">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Home time</p>
+          <h2 class="section-title">A Tuesday at 5:25.</h2>
+          <p class="section-subtitle">An example, not a real customer.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+          <div class="card p-7 reveal">
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Without it</p>
+            <p class="text-gray-700 mt-3 leading-relaxed">
+              Three adults arrive within a minute. One is new to you. They say a parent sent them, and they know the child’s name. The member of staff who knows the family is on their break. You make the best call you can, and hope.
+            </p>
+          </div>
+          <div class="card p-7 reveal" style="border-color: rgba(232,0,29,0.25);">
+            <p class="text-xs font-bold uppercase tracking-wider text-scarlet">With SafeCareHub</p>
+            <p class="text-gray-700 mt-3 leading-relaxed">
+              The new adult is not on the child’s list, so the collection is held. Staff are alerted, and the parent gets a question on their phone: “Were you expecting them?” Staff make the final call with the child’s notes in front of them, and the whole thing is recorded.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <PainPoints
+      label="Who collects"
+      title="Would your newest member of staff know who is allowed to take a child home?"
+      items={pains}
+    />
+
+    <FeatureSection
+      tone="dark"
+      label="How it works"
+      title="Five steps, every time."
+    >
+      <ol class="mt-6 space-y-4">
+        {steps.map((step, i) => (
+          <li class="flex gap-3 text-gray-200">
+            <span class="text-scarlet font-extrabold">{i + 1}.</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <div slot="media" class="space-y-6">
+        <Screenshot
+          src={heldCollection}
+          alt="The staff alerts page showing a held collection, with buttons to release the child or not release them."
+        />
+        <Screenshot
+          src={alertsRelease}
+          alt="A confirmation box for releasing a child, showing a medical note for staff and asking which parent agreed and who is collecting."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="Parents in the loop"
+      title="Asked from their phone."
+      intro="When someone unexpected comes to collect, the parent gets a question on their phone. They do not need an app or an account."
+      points={[
+        'A collection question stays open for 30 minutes.',
+        'Parents can also say in advance that someone else is collecting today, and set the child’s collection password.',
+      ]}
+      link={{ label: 'See Parent Links', href: '/safecarehub/parent-links' }}
+    >
+      <div slot="media">
+        <Screenshot
+          variant="phone"
+          src={parentApproval}
+          alt="A parent's phone asking whether they were expecting the person who has come to collect their child, with yes and no buttons."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      tone="tint"
+      reverse
+      label="Looking after the details"
+      title="Plus the things staff need at the door."
+      points={[
+        'A do-not-release list for each child, with an urgent alert if someone on it turns up. A child is never released to a person on that list, however the sign-out is attempted.',
+        'A name that is only close to one on the list (a letter or two different, the names the other way round, a short form) is held for staff to check, urgently.',
+        'Carers who have left are no longer accepted as collectors.',
+        'Medical and handover notes shown to staff at the moment of release.',
+        'A late collection alert.',
+      ]}
+    >
+      <div slot="media">
+        <Screenshot
+          src={possibleMatch}
+          alt="The staff alerts page showing an urgent held collection: the name given is close to a name on the child's do-not-release list, with a warning to check who they are before releasing, and buttons for I'm dealing with it, Release and Do not release."
+          caption="A name close to one on the do-not-release list is held for staff to check."
+        />
+      </div>
+    </FeatureSection>
+
+    <FeatureSection
+      label="A record you can rely on"
+      title="Every collection is recorded."
+      intro="Every sign-in and sign-out is kept, with how it happened and who collected, along with every release, refusal and parent's answer."
+      link={{ label: 'See Attendance & Reports', href: '/safecarehub/attendance-and-reports' }}
+    >
+      <div slot="media">
+        <Screenshot
+          src={history}
+          alt="The attendance history page, listing each sign-in and sign-out with how it happened, who collected, and any corrections."
+        />
+      </div>
+    </FeatureSection>
+
+    <RelatedPages
+      items={[
+        { label: 'Staff Alerts', href: '/safecarehub/staff-alerts', text: 'How staff are told when a collection is held.' },
+        { label: 'Parent Links', href: '/safecarehub/parent-links', text: 'No account, no password.' },
+        { label: 'Verified collection in your own software', href: '/safegate/verified-children-collection', text: 'The collection check, as part of Smartick SafeGate.' },
+      ]}
+    />
+
+    <CTABanner
+      title="Want to see it working?"
+      subtitle="Book a demo and we will show you a collection being held and released."
+      primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
+      secondaryCta={{ label: 'Getting started', href: '/safecarehub/getting-started' }}
+    />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config/site';
 import '../styles/global.css';
+import BackToTop from '../components/BackToTop.astro';
 
 interface BreadcrumbItem {
   name: string;
@@ -101,7 +102,6 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
       "name": SITE.name,
       "url": SITE.url,
       "logo": `${SITE.url}/logo.png`,
-      "telephone": SITE.phone,
       "email": SITE.email,
       "sameAs": [SITE.linkedin],
       "address": {
@@ -115,6 +115,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
 
   <body class="flex flex-col min-h-screen">
     <slot />
+    <BackToTop />
 
     <!-- Scroll reveal -->
     <script>
