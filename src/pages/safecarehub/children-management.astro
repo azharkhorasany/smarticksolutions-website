@@ -8,11 +8,42 @@ import ProductHero from '../../components/ProductHero.astro';
 import FeatureSection from '../../components/FeatureSection.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
 import { SAFECAREHUB_DEMO_URL } from '../../data/products';
 
 import consentCard from '../../assets/product/person-page-child.png';
 import parentAbsence from '../../assets/product/parent-absence.png';
 import sitesRooms from '../../assets/product/setup-sites-rooms.png';
+const pains = [
+  {
+    pain: 'Do staff know who may collect each child?',
+    detail: 'The list is in a folder, or in the head of the person who knows the family.',
+    answer: 'Each child has a list of who may collect, and their main contacts, in one record.',
+    link: { label: 'Verified collection', href: '/safecarehub/verified-children-collection' },
+  },
+  {
+    pain: 'Are the medical and handover notes there when they matter?',
+    detail: 'A note on the wall is no help to the member of staff at the door.',
+    answer: 'Medical and handover notes are shown to staff at the moment of release.',
+  },
+  {
+    pain: 'Do you know which children have consent for face recognition?',
+    detail: 'Forms get lost, and a parent’s change of mind has to reach everyone.',
+    answer: 'Each record shows whether face recognition is on and whether consent is recorded. It is off for children until a parent consents.',
+    link: { label: 'How we handle consent', href: '/safecarehub/safeguarding-and-data-protection' },
+  },
+  {
+    pain: 'Do you know who should be in today?',
+    detail: 'The register shows who came, not who was booked.',
+    answer: 'Booked sessions show absences, late arrivals and unexpected arrivals, and parents can report an absence from their link.',
+    link: { label: 'Parent links', href: '/safecarehub/parent-links' },
+  },
+  {
+    pain: 'How long does it take to get every child in?',
+    detail: 'Typing in each child and family by hand, and hoping nobody is entered twice.',
+    answer: 'Upload a spreadsheet and it is previewed before anything changes, with a warning about every possible duplicate.',
+  },
+];
 ---
 
 <BaseLayout
@@ -35,6 +66,13 @@ import sitesRooms from '../../assets/product/setup-sites-rooms.png';
       secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
     />
 
+
+    <PainPoints
+      label="Your children"
+      title="If a child needed something from you in the next minute, could any member of staff find it?"
+      intro="Who may collect, who must not, and what staff need to know are rarely in one place. Here is what changes."
+      items={pains}
+    />
 
     <FeatureSection
       label="The child's record"

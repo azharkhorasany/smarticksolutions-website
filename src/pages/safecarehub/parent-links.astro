@@ -8,11 +8,40 @@ import ProductHero from '../../components/ProductHero.astro';
 import FeatureSection from '../../components/FeatureSection.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
 import { SAFECAREHUB_DEMO_URL } from '../../data/products';
 
 import parentMenu from '../../assets/product/parent-menu.png';
 import parentApproval from '../../assets/product/parent-approval.png';
 import parentAbsence from '../../assets/product/parent-absence.png';
+const pains = [
+  {
+    pain: 'What happens when a parent rings to say someone else is collecting?',
+    detail: 'The message has to reach whoever is on the door, before the neighbour does.',
+    answer: 'Parents report an absence, or say who is collecting today, from their link.',
+  },
+  {
+    pain: 'Do parents have yet another account to forget?',
+    detail: 'Passwords get lost, and parents give up before they have said what you needed to know.',
+    answer: 'There is no account and no password. A link by text or email, for the one thing they need to do today.',
+  },
+  {
+    pain: 'What if you need a parent’s yes, right now?',
+    detail: 'An unexpected adult is at the door, and you are trying to reach a parent by phone.',
+    answer: 'The parent gets a link and answers yes or no from their phone. The question stays open for 30 minutes.',
+    link: { label: 'Verified collection', href: '/safecarehub/verified-children-collection' },
+  },
+  {
+    pain: 'Do parents know what you hold about their child?',
+    detail: 'Consent for face recognition is something you have to ask for, record and be able to change.',
+    answer: 'Parents can give or withdraw consent, and see what you hold about their child, from their link.',
+  },
+  {
+    pain: 'Do your messages sound like you?',
+    detail: 'Generic notifications make parents wonder who they are from.',
+    answer: 'Your logo and colours are on every link, and you edit the wording of every message.',
+  },
+];
 ---
 
 <BaseLayout
@@ -35,6 +64,13 @@ import parentAbsence from '../../assets/product/parent-absence.png';
       secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
     />
 
+
+    <PainPoints
+      label="Parents"
+      title="How many of your phone calls each day are from parents?"
+      intro="Parents need to tell you things, and you need to ask them things. Here is what changes."
+      items={pains}
+    />
 
     <FeatureSection
       label="What parents can do"

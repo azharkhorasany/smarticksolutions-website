@@ -7,6 +7,7 @@ import CTABanner from '../../components/CTABanner.astro';
 import ProductHero from '../../components/ProductHero.astro';
 import FeatureSection from '../../components/FeatureSection.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
 import { SITE } from '../../config/site';
 import { SAFECAREHUB_DEMO_URL } from '../../data/products';
 
@@ -123,6 +124,33 @@ const schema = {
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 };
+const pains = [
+  {
+    pain: 'Does my child have to use it?',
+    detail: 'A parent who feels pushed will say no to everything.',
+    answer: 'No. For children it is off by default and switches on only with a parent’s consent. Anyone who does not use it signs in with a QR card or keyfob, or through a member of staff.',
+  },
+  {
+    pain: 'What if I change my mind, or my child does not want it?',
+    detail: 'A promise to “look into it” is not an answer.',
+    answer: 'Any parent can withdraw consent at any time, and a child’s own objection always wins. The face data is erased at once.',
+  },
+  {
+    pain: 'Where does the data live, and who can see it?',
+    detail: '“In the cloud” does not tell a parent anything.',
+    answer: 'In the UK, on Microsoft Azure in UK South. Each person on your team sees only their own sites, and alerts never show a child’s name on a lock screen.',
+  },
+  {
+    pain: 'Are you keeping photos of the children?',
+    detail: 'This is the question parents ask first.',
+    answer: 'Not unless your setting chooses to. Pictures taken at the door are never kept.',
+  },
+  {
+    pain: 'Can you show you have thought about data protection?',
+    detail: 'Parents and inspectors may ask for paperwork you have not got.',
+    answer: 'You get a data protection pack: an impact assessment, consent forms, a leaflet for parents, wording for your privacy notice and a data processing agreement.',
+  },
+];
 ---
 
 <BaseLayout
@@ -147,6 +175,13 @@ const schema = {
       secondaryCta={{ label: 'Back to SafeCareHub', href: '/safecarehub' }}
     />
 
+
+    <PainPoints
+      label="Parents’ questions"
+      title="What will you say when a parent asks what happens to their child’s face and data?"
+      intro="Parents can be wary, and that is fair. Here is what you can tell them."
+      items={pains}
+    />
 
     <!-- Face recognition: choice and control -->
     <FeatureSection

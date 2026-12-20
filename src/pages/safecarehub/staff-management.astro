@@ -8,6 +8,7 @@ import ProductHero from '../../components/ProductHero.astro';
 import FeatureSection from '../../components/FeatureSection.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
 import Screenshot from '../../components/Screenshot.astro';
+import PainPoints from '../../components/PainPoints.astro';
 import { SAFECAREHUB_DEMO_URL } from '../../data/products';
 
 import sitesRooms from '../../assets/product/setup-sites-rooms.png';
@@ -16,6 +17,33 @@ import roles from '../../assets/product/setup-roles.png';
 import portalLoginRoles from '../../assets/product/setup-portal-login-roles.png';
 import changeSigninEmail from '../../assets/product/setup-change-signin-email.png';
 import importPreview from '../../assets/product/people-import-preview.png';
+const pains = [
+  {
+    pain: 'Does everyone share one login?',
+    detail: 'It is quick, until something goes wrong and nobody knows who did it.',
+    answer: 'Everyone gets their own login, with a role that decides what they can do, and every change to a role is recorded.',
+  },
+  {
+    pain: 'Can a room leader do more than they should?',
+    detail: 'Either they cannot correct the register, or they can delete people.',
+    answer: 'Make your own roles, for example a Room leader who can correct the register but cannot delete people. Smartick switches this on for your setting.',
+  },
+  {
+    pain: 'What if a login’s email changes hands?',
+    detail: 'A leaver’s address keeps working long after they have gone.',
+    answer: 'A new sign-in email is confirmed by a link, the person is signed out everywhere, and the old address is told.',
+  },
+  {
+    pain: 'Can a site manager see every site?',
+    detail: 'On a shared system they often can.',
+    answer: 'Each person sees only their own sites, and signing in needs a password plus a one-time code.',
+  },
+  {
+    pain: 'How long does it take to add the whole team?',
+    detail: 'One person at a time, retyping what is already in a spreadsheet.',
+    answer: 'Import a spreadsheet and preview every row before anything changes.',
+  },
+];
 ---
 
 <BaseLayout
@@ -38,6 +66,13 @@ import importPreview from '../../assets/product/people-import-preview.png';
       secondaryCta={{ label: 'All features', href: '/safecarehub/features' }}
     />
 
+
+    <PainPoints
+      label="Your team"
+      title="Does everyone on your team see exactly what they should, and nothing more?"
+      intro="Setting up a team safely takes more than a shared password. Here is what changes."
+      items={pains}
+    />
 
     <FeatureSection
       label="Access"
