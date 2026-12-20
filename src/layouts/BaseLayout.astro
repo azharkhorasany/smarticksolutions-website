@@ -15,6 +15,9 @@ interface Props {
   article?: boolean;
   pubDate?: Date;
   breadcrumbs?: BreadcrumbItem[];
+  /** Leave the site name off the end of the title (long article titles). */
+  noSuffix?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -24,9 +27,11 @@ const {
   article = false,
   pubDate,
   breadcrumbs,
+  noSuffix = false,
+  noindex = false,
 } = Astro.props;
 
-const pageTitle = `${title} | ${SITE.titleSuffix}`;
+const pageTitle = noSuffix || title.includes(SITE.titleSuffix) ? title : `${title} | ${SITE.titleSuffix}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 
@@ -61,6 +66,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />
