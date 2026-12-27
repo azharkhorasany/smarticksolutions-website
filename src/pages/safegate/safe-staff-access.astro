@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -24,8 +25,8 @@ const faceFacts = [
 ---
 
 <BaseLayout
-  title="Safe Staff Access | SafeGate"
-  description="Smartick SafeGate Safe Staff Access: sign staff in and out of your software with their face, a QR card or keyfob, or a colleague's help. Hosted in the UK."
+  title="Staff Sign-In API | SafeGate"
+  description="Add staff sign-in to your platform with SafeGate: kiosk, face recognition, QR card or keyfob, and sign-in events by webhook."
   breadcrumbs={[
     { name: 'SafeGate', url: '/safegate' },
     { name: 'Safe Staff Access', url: '/safegate/safe-staff-access' },
@@ -37,7 +38,7 @@ const faceFacts = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Staff"
-      title="Safe sign-in for your customers' staff."
+      title="Staff sign-in for your platform, already built."
       body="Give the staff in your product a sign-in and sign-out that suits them: their face, a QR card or keyfob, or a colleague's help."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
@@ -104,6 +105,8 @@ const faceFacts = [
         </div>
       </div>
     </section>
+
+    <WhyItMatters page="gateStaff" />
 
     <RelatedPages
       items={[

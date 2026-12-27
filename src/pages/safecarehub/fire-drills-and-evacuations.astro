@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -43,8 +44,8 @@ const pains = [
 ---
 
 <BaseLayout
-  title="Fire Drill Roll-Call | SafeCareHub"
-  description="SafeCareHub fire drills and evacuations: start one from any phone, see everyone on site, tick people off at assembly points, keep a printable record."
+  title="Nursery Fire Evacuation Register"
+  description="Digital fire evacuation roll-call for nurseries and clubs: everyone on site listed, assembly point ticks and a printable drill record."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Fire Drills and Evacuations', url: '/safecarehub/fire-drills-and-evacuations' },
@@ -123,6 +124,8 @@ const pains = [
         />
       </div>
     </FeatureSection>
+
+    <WhyItMatters page="fire" />
 
     <RelatedPages
       items={[

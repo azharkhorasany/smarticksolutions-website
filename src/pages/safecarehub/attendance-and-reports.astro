@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -46,8 +47,8 @@ const pains = [
 ---
 
 <BaseLayout
-  title="Attendance & Reports | SafeCareHub"
-  description="SafeCareHub attendance and reports: a live register, full sign-in history, booked sessions, live ratios and reports with spreadsheet downloads."
+  title="EYFS Digital Register | SafeCareHub"
+  description="A digital register for UK nurseries and clubs: live attendance, sign-in history, ratios by room and reports ready for inspection."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Attendance & Reports', url: '/safecarehub/attendance-and-reports' },
@@ -139,6 +140,8 @@ const pains = [
         />
       </div>
     </FeatureSection>
+
+    <WhyItMatters page="attendance" />
 
     <RelatedPages
       items={[

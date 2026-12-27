@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -154,8 +155,8 @@ const pains = [
 ---
 
 <BaseLayout
-  title="Children's Data and Safeguarding"
-  description="How SafeCareHub treats children's data and faces: face recognition is a choice, parents can withdraw, and data is hosted in the UK."
+  title="Nursery Data Protection and UK GDPR"
+  description="How SafeCareHub handles children’s data: consent-first face recognition, a real alternative, and UK hosting on Microsoft Azure."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Safeguarding and data protection', url: '/safecarehub/safeguarding-and-data-protection' },
@@ -287,6 +288,8 @@ const pains = [
         </div>
       </div>
     </section>
+
+    <WhyItMatters page="dataProtection" />
 
     <CTABanner
       title="Questions about children's data?"

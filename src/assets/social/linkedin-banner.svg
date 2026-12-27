@@ -21,9 +21,9 @@
   <!-- Text sits right of the logo that LinkedIn overlaps on the lower left -->
   <line x1="310" y1="40" x2="334" y2="40" stroke="#E8001D" stroke-width="2.5" stroke-linecap="round"/>
   <text x="344" y="45" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#E8001D" letter-spacing="2.5">SAFECAREHUB  ·  SAFEGATE</text>
-  <text x="310" y="90" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="-0.6">Know who is in the building.</text>
-  <text x="310" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="-0.6">Know who takes each child home.</text>
-  <text x="310" y="160" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#FFFFFF" fill-opacity="0.7">Sign-in, registers and safe collection for nurseries and clubs.  smarticksolutions.co.uk</text>
+  <text x="310" y="90" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="-0.6">UK safeguarding software,</text>
+  <text x="310" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="-0.6">from the nursery door to your platform.</text>
+  <text x="310" y="160" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#FFFFFF" fill-opacity="0.7">SafeCareHub for childcare. SafeGate for software companies.  smarticksolutions.co.uk</text>
 
   <!-- Right: a simple door-and-tick motif -->
   <g opacity="0.9" transform="translate(960 38)">

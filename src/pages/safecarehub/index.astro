@@ -1,4 +1,5 @@
 ---
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
@@ -125,8 +126,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="SafeCareHub: Nursery Sign-In Software"
-  description="Smartick SafeCareHub runs your door, your register and your collections. Safer collections, a live register and parent links by text or email."
+  title="Nursery Safeguarding Software UK"
+  description="Nursery safeguarding software for UK settings: EYFS digital register, live ratios, verified collection, fire drill records and UC receipts."
   breadcrumbs={[{ name: 'SafeCareHub', url: '/safecarehub' }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -137,8 +138,8 @@ const schema = {
 
     <ProductHero
       eyebrow="Smartick SafeCareHub"
-      title="Sign-in, register and safe collection for nurseries and clubs."
-      body="Smartick SafeCareHub runs your door, your register and your collections. Parents stay in the loop by text or email."
+      title="Nursery safeguarding software that keeps you ready for inspection."
+      body="Smartick SafeCareHub brings your digital register, staff ratios, verified collection, visitor book and fire drills into one place, so records are made as the day happens and admin takes less of yours."
       primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
       secondaryCta={{ label: 'See what it does', href: '/safecarehub/features' }}
       note="For nurseries, after-school and holiday clubs, tuition centres and wraparound care."
@@ -160,6 +161,8 @@ const schema = {
       intro="Nurseries and out-of-school clubs tell us the same things. Here is what changes with SafeCareHub."
       items={pains}
     />
+
+    <WhyItMatters page="overview" />
 
     <!-- Three places -->
     <section class="py-16 md:py-24 bg-white">

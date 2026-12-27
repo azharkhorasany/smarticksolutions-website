@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -52,8 +53,8 @@ const pains = [
 ---
 
 <BaseLayout
-  title="Staff Rotas and Holidays | SafeCareHub"
-  description="Staff rotas and holidays in SafeCareHub: team rota with a ratio check against bookings, holidays with UK bank holidays, and reports for payroll."
+  title="Nursery Staff Rota Software"
+  description="Nursery staff rotas and holidays with a ratio check against bookings, UK bank holidays and reports for payroll."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Staff Management', url: '/safecarehub/staff-management' },
@@ -180,6 +181,8 @@ const pains = [
         />
       </div>
     </FeatureSection>
+
+    <WhyItMatters page="rotas" />
 
     <RelatedPages
       items={[

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -46,8 +47,8 @@ const pains = [
 ---
 
 <BaseLayout
-  title="Visitor Management | SafeCareHub"
-  description="SafeCareHub visitor management: a short kiosk form becomes your visitor book, and visitors are counted on site and in fire drills."
+  title="Nursery Visitor Management System"
+  description="A digital visitor book for UK nurseries and clubs: kiosk sign-in, visitor passes, and visitors counted in fire drills."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Visitor Management', url: '/safecarehub/visitor-management' },
@@ -147,6 +148,8 @@ const pains = [
       intro="The visitor book is one of your reports, and you can download it as a spreadsheet. A visitor who asks to be erased is removed from the visitor book at once, with their pass and their name on past evacuation records."
       link={{ label: 'See Attendance & Reports', href: '/safecarehub/attendance-and-reports' }}
     />
+
+    <WhyItMatters page="visitors" />
 
     <RelatedPages
       items={[

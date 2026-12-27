@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -40,8 +41,8 @@ const connection = [
 ---
 
 <BaseLayout
-  title="Verified Children Collection | SafeGate"
-  description="SafeGate verified collection: only the right adult takes a child home. Anyone unexpected is held until a parent says yes."
+  title="Child Collection API | SafeGate"
+  description="Add verified child collection to your childcare platform: collector lists, holds, parent approval and webhooks, with SafeGate."
   breadcrumbs={[
     { name: 'SafeGate', url: '/safegate' },
     { name: 'Verified Children Collection', url: '/safegate/verified-children-collection' },
@@ -53,7 +54,7 @@ const connection = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Children"
-      title="Verified collection, at the gate."
+      title="Verified child collection, ready for your platform."
       body="Make sure only the right adult takes a child home. The check works the same way every time, whoever is on shift."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
@@ -127,6 +128,8 @@ const connection = [
         </p>
       </div>
     </section>
+
+    <WhyItMatters page="gateCollection" />
 
     <RelatedPages
       items={[

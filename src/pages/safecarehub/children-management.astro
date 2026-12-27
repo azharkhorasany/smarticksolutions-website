@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -140,6 +141,8 @@ const pains = [
       intro="For children, face recognition is off by default. It switches on only with a parent's consent, and any parent can withdraw it. A child's own objection always wins."
       link={{ label: 'Read how we handle consent and data', href: '/safecarehub/safeguarding-and-data-protection' }}
     />
+
+    <WhyItMatters page="children" />
 
     <RelatedPages
       items={[

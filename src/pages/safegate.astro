@@ -1,4 +1,5 @@
 ---
+import PainPoints from '../components/PainPoints.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
@@ -7,6 +8,29 @@ import CTABanner from '../components/CTABanner.astro';
 import ProductHero from '../components/ProductHero.astro';
 import { SITE } from '../config/site';
 import { SAFEGATE_ACCESS_URL, PRODUCT_MENU } from '../data/products';
+
+const buildPains = [
+  {
+    pain: 'Who builds and maintains the kiosk?',
+    detail: 'Device pairing, camera handling, lost connections and updates are a product of their own.',
+    answer: 'The kiosk is ours. Your customers pair a tablet with a code, and it updates itself.',
+  },
+  {
+    pain: 'Do you want to hold the biometric risk?',
+    detail: 'Face data is special category data under UK GDPR, with consent, erasure and security duties.',
+    answer: 'Face recognition is optional, kept apart, holds no names and is erased on request. You and your customers still have your own UK GDPR duties.',
+  },
+  {
+    pain: 'What happens when face recognition is not an option?',
+    detail: 'Some people will not consent, and a camera has bad days. Nobody can be left outside.',
+    answer: 'QR cards, keyfobs and staff sign-in are built in alongside faces.',
+  },
+  {
+    pain: 'Will an integration break under you?',
+    detail: 'A supplier that changes its API without warning costs you an unplanned sprint.',
+    answer: 'Endpoints are versioned, with at least 14 days’ notice of any change that would break an integration.',
+  },
+];
 
 const ways = [
   {
@@ -96,8 +120,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="SafeGate: Sign-In Gate for Software"
-  description="SafeGate is a sign-in and sign-out gate for software companies: face recognition, QR card or keyfob, and staff sign-in. Hosted in the UK."
+  title="White-Label Sign-In and Visitor API"
+  description="SafeGate adds a white-label sign-in kiosk, visitor management and QR or face access to your software, connected by API and webhooks. UK hosted."
   breadcrumbs={[{ name: 'SafeGate', url: '/safegate' }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -108,11 +132,11 @@ const schema = {
 
     <ProductHero
       eyebrow="Smartick SafeGate"
-      title="A sign-in and sign-out gate, for your software."
-      body="Let people sign in and out of your product the way that suits them: with their face, a QR card or keyfob, or with the help of a member of staff. Smartick SafeGate is the gate that already runs inside Smartick SafeCareHub, and we also offer it on its own to software companies."
+      title="Add door and kiosk sign-in to your platform, without building it."
+      body="Smartick SafeGate is a white-label sign-in gate for software companies: a branded tablet kiosk, visitor management, QR cards and optional face recognition, connected to your product by API and webhooks."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'See the three ways in', href: '#what-it-does' }}
-      note="For developers and product owners of software for schools, gyms, offices, visitor management and similar."
+      note="For CTOs and product managers of software for schools, gyms, offices, childcare and workplaces."
     >
       <!-- How the gate works (illustrative) -->
       <div slot="media" class="rounded-2xl border border-white/15 bg-white/5 p-6 md:p-8 backdrop-blur" role="img" aria-label="Diagram: someone arrives at the gate in your product. SafeGate lets them in by face recognition, a QR card or keyfob, or a member of staff. The sign-in or sign-out is then recorded against your own id for that person.">
@@ -142,6 +166,15 @@ const schema = {
         </div>
       </div>
     </ProductHero>
+
+    <PainPoints
+      tone="white"
+      label="Build or integrate"
+      title="How many months would sign-in hardware take off your roadmap?"
+      intro="A door screen looks like a small feature. Then come devices, cameras, fallbacks, consent and support."
+      items={buildPains}
+      answerLabel="With SafeGate"
+    />
 
     <!-- Three ways in -->
     <section id="what-it-does" class="py-16 md:py-24 bg-white scroll-mt-24">

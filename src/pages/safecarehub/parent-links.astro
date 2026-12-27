@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -119,6 +120,8 @@ const pains = [
         'Your logo and colours are on every link.',
       ]}
     />
+
+    <WhyItMatters page="parents" />
 
     <RelatedPages
       items={[

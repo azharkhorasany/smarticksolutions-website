@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -50,8 +51,8 @@ const steps = [
 ---
 
 <BaseLayout
-  title="Safe Child Collection | SafeCareHub"
-  description="SafeCareHub verified collection: only the right adult takes a child home. Anyone unexpected is held until a parent says yes, and every release is recorded."
+  title="Verified Child Collection System"
+  description="Verified child collection for UK nurseries and clubs: named collectors, holds, parent approval and a record of every release."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Children Management', url: '/safecarehub/children-management' },
@@ -180,6 +181,8 @@ const steps = [
         />
       </div>
     </FeatureSection>
+
+    <WhyItMatters page="collection" />
 
     <RelatedPages
       items={[

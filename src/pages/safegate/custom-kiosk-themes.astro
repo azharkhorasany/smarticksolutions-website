@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -25,8 +26,8 @@ const looks = [
 ---
 
 <BaseLayout
-  title="Custom Kiosk Themes | SafeGate"
-  description="SafeGate custom kiosk themes: your logo, colours, four themes, background picture and font on the sign-in screen, with a live preview."
+  title="White-Label Kiosk Branding | SafeGate"
+  description="White-label sign-in kiosk: each customer’s logo, colours, theme, pictures and font on a tablet, with a live preview."
   breadcrumbs={[
     { name: 'SafeGate', url: '/safegate' },
     { name: 'Custom Kiosk Themes', url: '/safegate/custom-kiosk-themes' },
@@ -38,7 +39,7 @@ const looks = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Sign In Kiosks"
-      title="A sign-in screen that looks like yours."
+      title="A white-label kiosk that looks like your customer’s own."
       body="Your logo and your colours, on a tablet that anyone can use. See your changes live as you make them."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
@@ -112,6 +113,8 @@ const looks = [
         </div>
       </div>
     </section>
+
+    <WhyItMatters page="gateThemes" />
 
     <RelatedPages
       items={[

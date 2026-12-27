@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -30,7 +31,7 @@ const settings = [
 ---
 
 <BaseLayout
-  title="Safe Children Access | SafeGate"
+  title="Child Sign-In Gate | SafeGate"
   description="SafeGate Safe Children Access: children sign in and out with a QR card, keyfob or staff. Face recognition is off by default and needs consent."
   breadcrumbs={[
     { name: 'SafeGate', url: '/safegate' },
@@ -43,7 +44,7 @@ const settings = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Children"
-      title="Safe sign-in for children."
+      title="Safeguarding-ready child sign-in for your platform."
       body="Let children sign in and out the way that suits them and their families. Face recognition is a choice, never a requirement."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
@@ -117,6 +118,8 @@ const settings = [
         </div>
       </div>
     </section>
+
+    <WhyItMatters page="gateChildren" />
 
     <RelatedPages
       items={[

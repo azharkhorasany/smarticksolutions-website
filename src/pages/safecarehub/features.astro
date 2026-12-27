@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -58,8 +59,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="SafeCareHub Features and Add-Ons"
-  description="Everything SafeCareHub does: staff and children management, verified collection, visitor sign-in, fire drills, parent links, registers and add-ons."
+  title="Childcare Management System Features"
+  description="Everything SafeCareHub does for UK nurseries and clubs: EYFS digital register, verified collection, visitors, fire drills, rotas and receipts."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Features', url: '/safecarehub/features' },
@@ -142,6 +143,8 @@ const schema = {
         </div>
       </div>
     </section>
+
+    <WhyItMatters page="features" />
 
     <CTABanner
       title="Want to see it working?"

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -42,7 +43,7 @@ const connection = [
 ---
 
 <BaseLayout
-  title="Visitor Temporary Pass | SafeGate"
+  title="QR Visitor Pass System | SafeGate"
   description="SafeGate visitor passes: a bank-card size pass printed at reception, scanned at the kiosk on the way out, valid until sign-out or the end of the day."
   breadcrumbs={[
     { name: 'SafeGate', url: '/safegate' },
@@ -55,7 +56,7 @@ const connection = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Visitors"
-      title="Visitor temporary pass."
+      title="QR visitor passes your customers can print at reception."
       body="An optional bank-card size pass for each visitor. Reception prints it from the visitor book, and the visitor scans it at the kiosk to leave."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
@@ -140,6 +141,8 @@ const connection = [
         </div>
       </div>
     </section>
+
+    <WhyItMatters page="gatePass" />
 
     <RelatedPages
       items={[

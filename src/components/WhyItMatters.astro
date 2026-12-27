@@ -1,0 +1,36 @@
+---
+import { CONTEXT, SOURCES } from '../data/context';
+
+interface Props {
+  /** Key in CONTEXT (usually the page's own slug). */
+  page: keyof typeof CONTEXT;
+  tone?: 'white' | 'tint';
+}
+
+const { page, tone = 'white' } = Astro.props;
+const { label, title, intro, items, source } = CONTEXT[page];
+const link = source ? SOURCES[source] : undefined;
+---
+
+<section class={`py-16 md:py-24 ${tone === 'tint' ? 'bg-navy-50' : 'bg-white'}`}>
+  <div class="container-custom">
+    <div class="reveal">
+      <p class="section-label">{label}</p>
+      <h2 class="section-title">{title}</h2>
+      {intro && <p class="section-subtitle max-w-none">{intro}</p>}
+    </div>
+    <div class={`grid grid-cols-1 gap-6 mt-12 ${items.length % 3 === 0 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
+      {items.map((item) => (
+        <div class="card p-7 reveal">
+          <h3 class="text-lg font-extrabold text-navy-dark leading-snug">{item.heading}</h3>
+          <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
+        </div>
+      ))}
+    </div>
+    {link && (
+      <p class="mt-8 text-sm text-gray-500 reveal">
+        Source: <a href={link.href} class="underline text-navy hover:text-scarlet" rel="noopener" target="_blank">{link.label}</a>
+      </p>
+    )}
+  </div>
+</section>

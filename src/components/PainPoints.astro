@@ -15,9 +15,10 @@ interface Props {
   intro?: string;
   items: Item[];
   tone?: 'white' | 'tint';
+  answerLabel?: string;
 }
 
-const { label, title, intro, items, tone = 'tint' } = Astro.props;
+const { label, title, intro, items, tone = 'tint', answerLabel = 'With SafeCareHub' } = Astro.props;
 ---
 
 <section class={`py-16 md:py-24 ${tone === 'tint' ? 'bg-navy-50' : 'bg-white'}`}>
@@ -33,7 +34,7 @@ const { label, title, intro, items, tone = 'tint' } = Astro.props;
           <h3 class="text-lg font-extrabold text-navy-dark leading-snug">{item.pain}</h3>
           <p class="text-gray-600 mt-3 leading-relaxed">{item.detail}</p>
           <div class="mt-5 pt-5 border-t border-gray-100 flex-1">
-            <p class="text-xs font-bold uppercase tracking-wider text-scarlet">With SafeCareHub</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-scarlet">{answerLabel}</p>
             <p class="text-gray-800 mt-2 leading-relaxed">{item.answer}</p>
           </div>
           {item.link && (
