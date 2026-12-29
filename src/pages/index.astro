@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import CTABanner from '../components/CTABanner.astro';
+import Testimonial from '../components/Testimonial.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import AudienceCards from '../components/home/AudienceCards.astro';
 import DayAtTheDoor from '../components/home/DayAtTheDoor.astro';
@@ -17,7 +18,7 @@ import { SAFECAREHUB_DEMO_URL } from '../data/products';
 
 <BaseLayout
   title="Safeguarding and Sign-In Software UK"
-  description="UK safeguarding software: SafeCareHub for nurseries and childcare settings, and SafeGate, a white-label sign-in and visitor API for software companies."
+  description="UK safeguarding software: SafeCareHub for nurseries, clubs and childcare centres, and SafeGate, a white-label sign-in and visitor API for software companies."
 >
   <!-- JSON-LD: WebSite -->
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -50,6 +51,8 @@ import { SAFECAREHUB_DEMO_URL } from '../data/products';
     <Sectors />
     <WhyChooseProducts />
     <BlogPreview />
+    <Testimonial />
+
     <CTABanner
       title="Want to see it working?"
       subtitle="Book a demo and we will show you the kiosk, the register and the parent links."

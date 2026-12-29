@@ -28,7 +28,7 @@ interface Context {
 const context = {
   overview: {
     label: 'Ofsted inspection readiness',
-    title: 'Nursery safeguarding software for UK settings, built around the EYFS.',
+    title: 'Safeguarding software for UK childcare settings, with the EYFS in mind.',
     intro: 'For early years settings in England, the EYFS sets out what you must do at the door. SafeCareHub helps you do it, and keeps the record as you go.',
     items: [
       { heading: 'EYFS digital register', text: 'Paragraph 3.104 asks for a daily record of the children cared for, their hours of attendance and each child’s key person. Sign-ins at the door build the attendance record as the day happens.' },
@@ -117,7 +117,7 @@ const context = {
   },
   rotas: {
     label: 'Ratios and admin relief',
-    title: 'Nursery staff rotas that check ratios before the day.',
+    title: 'Staff rotas that check ratios before the day.',
     intro: 'Finding out at 8 am that a room is short is the expensive way. A rota checked against bookings shows it in advance.',
     items: [
       { heading: 'Plan for ratios', text: 'The EYFS sets staff-to-child ratios by age. The team rota shows the times when a room would have too few staff for the children booked.' },
@@ -201,7 +201,7 @@ const context = {
     title: 'Child sign-in with safeguarding already designed in.',
     intro: 'Adding children to a platform raises the bar on consent, access and records.',
     items: [
-      { heading: 'Built for early years rules', text: 'The gate is the one used by our nursery product, designed around the EYFS duties on attendance and collection.' },
+      { heading: 'Built for early years rules', text: 'The gate is the one used by our childcare product, designed around the EYFS duties on attendance and collection.' },
       { heading: 'Consent-first biometrics', text: 'Face recognition for children is off by default and needs a parent’s consent, with a card or staff as the alternative.' },
       { heading: 'Your records stay in step', text: 'Sign-in and sign-out events flow to your platform, so your register matches the door.' },
     ],

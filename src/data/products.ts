@@ -31,7 +31,7 @@ export const PRODUCT_MENU: MenuProduct[] = [
   {
     label: 'Smartick SafeCareHub',
     href: '/safecarehub',
-    description: 'Your door, register and collections, for nurseries and clubs.',
+    description: 'Your door, register and collections, for childcare settings.',
     groups: [
       {
         icon: 'users',

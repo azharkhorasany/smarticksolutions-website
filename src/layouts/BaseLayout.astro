@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 import BackToTop from '../components/BackToTop.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
@@ -61,7 +62,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
 
     <!-- Security headers (via meta where HTTP headers unavailable on GitHub Pages) -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; form-action https://api.web3forms.com 'self'; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; form-action https://api.web3forms.com 'self'; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self';" />
 
     <!-- Primary SEO -->
     <title>{pageTitle}</title>
@@ -87,15 +88,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo.png" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Show scroll-reveal content when JavaScript is off -->
     <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>

@@ -12,6 +12,7 @@ import RelatedPages from '../../components/RelatedPages.astro';
 import Screenshot from '../../components/Screenshot.astro';
 import { SAFECAREHUB_DEMO_URL } from '../../data/products';
 
+import rotaPerson from '../../assets/product/rota-person.png';
 import rotaTeam from '../../assets/product/rota-team.png';
 import holidaysCalendar from '../../assets/product/holidays-calendar.png';
 import myHolidays from '../../assets/product/holidays-my-holidays.png';
@@ -53,8 +54,8 @@ const pains = [
 ---
 
 <BaseLayout
-  title="Nursery Staff Rota Software"
-  description="Nursery staff rotas and holidays with a ratio check against bookings, UK bank holidays and reports for payroll."
+  title="Childcare Staff Rota Software"
+  description="Staff rotas and holidays for nurseries and clubs, with a ratio check against bookings, UK bank holidays and reports for payroll."
   breadcrumbs={[
     { name: 'SafeCareHub', url: '/safecarehub' },
     { name: 'Staff Management', url: '/safecarehub/staff-management' },
@@ -71,7 +72,14 @@ const pains = [
       body="Plan each person’s week, check you will be in ratio before the day, and let staff ask for holidays from their phone. It is part of SafeCareHub, switched on by Smartick for your setting."
       primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
       secondaryCta={{ label: 'Staff Management', href: '/safecarehub/staff-management' }}
-    />
+    >
+      <Screenshot
+        slot="media"
+        src={rotaPerson}
+        alt="One person’s default rota, showing their hours, break, paid time and site for each day of the week."
+        priority
+      />
+    </ProductHero>
 
     <PainPoints
       label="Your team’s week"

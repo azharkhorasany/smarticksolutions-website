@@ -1,0 +1,24 @@
+---
+import { testimonials } from '../data/testimonials';
+
+// One customer quote, shown without the company name (we do not name customers).
+const { quote, name, role, initials } = testimonials.find((t) => t.name === 'Amjad Khan')!;
+---
+
+<section class="py-16 md:py-24 bg-navy-50" aria-label="What a customer says">
+  <div class="container-custom">
+    <figure class="max-w-3xl mx-auto text-center reveal">
+      <p class="section-label-center">From a customer</p>
+      <blockquote class="mt-6 text-xl md:text-2xl leading-relaxed text-navy-dark text-balance">
+        <p>&ldquo;{quote}&rdquo;</p>
+      </blockquote>
+      <figcaption class="mt-8 flex items-center justify-center gap-3 text-left">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" aria-hidden="true">{initials}</span>
+        <span>
+          <span class="block font-bold text-navy-dark">{name}</span>
+          <span class="block text-sm text-gray-600">{role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

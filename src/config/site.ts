@@ -3,7 +3,7 @@ export const SITE = {
   titleSuffix: "Smartick Solutions",
   tagline: "Smart Technology. Real Results.",
   description:
-    "Smartick Solutions makes SafeCareHub, a safeguarding platform for nurseries and children's clubs, and SafeGate, a sign-in and sign-out gate for software companies. Hosted in the UK.",
+    "Smartick Solutions makes SafeCareHub, a safeguarding platform for childcare centres, nurseries, clubs and tuition centres, and SafeGate, a sign-in and sign-out gate for software companies. Hosted in the UK.",
   url: "https://smarticksolutions.co.uk",
   email: "hello@smarticksolutions.co.uk",
   linkedin: "https://www.linkedin.com/company/smartick-solutions-ltd",

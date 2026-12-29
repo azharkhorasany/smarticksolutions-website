@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import CTABanner from '../../components/CTABanner.astro';
+import Testimonial from '../../components/Testimonial.astro';
 import ProductHero from '../../components/ProductHero.astro';
 import FeatureSection from '../../components/FeatureSection.astro';
 import Screenshot from '../../components/Screenshot.astro';
@@ -119,15 +120,15 @@ const schema = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Android',
   description:
-    'Sign-in kiosk, live register and verified collection for nurseries, clubs and wraparound care in the UK.',
+    'Sign-in kiosk, live register and verified collection for childcare centres, nurseries, clubs and tuition centres in the UK.',
   url: `${SITE.url}/safecarehub`,
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
 };
 ---
 
 <BaseLayout
-  title="Nursery Safeguarding Software UK"
-  description="Nursery safeguarding software for UK settings: EYFS digital register, live ratios, verified collection, fire drill records and UC receipts."
+  title="Childcare Safeguarding Software UK"
+  description="Safeguarding software for UK nurseries, clubs and childcare centres: digital register, live ratios, verified collection and fire drill records."
   breadcrumbs={[{ name: 'SafeCareHub', url: '/safecarehub' }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -138,11 +139,11 @@ const schema = {
 
     <ProductHero
       eyebrow="Smartick SafeCareHub"
-      title="Nursery safeguarding software that keeps you ready for inspection."
+      title="Childcare safeguarding software that keeps you ready for inspection."
       body="Smartick SafeCareHub brings your digital register, staff ratios, verified collection, visitor book and fire drills into one place, so records are made as the day happens and admin takes less of yours."
       primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
       secondaryCta={{ label: 'See what it does', href: '/safecarehub/features' }}
-      note="For nurseries, after-school and holiday clubs, tuition centres and wraparound care."
+      note="For childcare centres, nurseries, after-school and holiday clubs, tuition centres and wraparound care."
     >
       <Screenshot
         slot="media"
@@ -158,7 +159,7 @@ const schema = {
     <PainPoints
       label="Your day, today"
       title="How confident are you about who is in your building, and who is collecting your children?"
-      intro="Nurseries and out-of-school clubs tell us the same things. Here is what changes with SafeCareHub."
+      intro="Childcare settings tell us the same things. Here is what changes with SafeCareHub."
       items={pains}
     />
 
@@ -330,7 +331,7 @@ const schema = {
       <div class="container-custom">
         <div class="max-w-3xl mx-auto text-center reveal">
           <p class="section-label-center">Works beside your other systems</p>
-          <h2 class="section-title">Already use a nursery or school system?</h2>
+          <h2 class="section-title">Already use a childcare or school system?</h2>
           <p class="text-gray-600 text-lg mt-4 leading-relaxed">
             SafeCareHub can be your door and your verified-collection system alongside it. You do not have to swap anything out.
           </p>
@@ -338,6 +339,8 @@ const schema = {
         </div>
       </div>
     </section>
+
+    <Testimonial />
 
     <CTABanner
       title="See SafeCareHub at your door."
