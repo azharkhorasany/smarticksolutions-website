@@ -27,6 +27,22 @@ On phones, show each question and let the reader tap to see the detail and answe
 
 Expected saving: about 1.5 to 3 screens on each page that has the cards. One component to change.
 
+## Step 1 result (29 December 2026)
+
+Done on this computer. Phone screens before and after:
+
+| Page | Before | After |
+|---|---|---|
+| SafeCareHub | 20.0 | 17.3 |
+| Safeguarding and data protection | 14.3 | 12.7 |
+| SafeGate | 14.2 | 12.8 |
+| Staff rotas | 14.2 | 12.2 |
+| Verified collection | 13.1 | 11.6 |
+| Staff management | 13.0 | 11.5 |
+| School run | 11.3 | 10.0 |
+
+Desktop is unchanged. The home page has no question cards, so it is still about 18.5 screens. The targets are not met yet, so steps 2 and 3 are still worth doing.
+
 ## Step 2: tighten the home page
 
 | Section | Phone screens now | Proposal |
@@ -47,7 +63,7 @@ Expected saving: about 1.5 to 3 screens on each page that has the cards. One com
 
 ## Decisions for you
 
-1. **Step 1:** go ahead? It changes no wording.
+1. **Step 1:** done. It added only the button labels "See what changes" and "Show less".
 2. **Steps 2 and 3:** these remove or merge text. I would show you the before and after wording first.
 3. **Search:** the SafeCareHub text section was written partly for search. Shortening it is a small risk, so I would keep the headings and search terms.
 
