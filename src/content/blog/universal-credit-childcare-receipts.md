@@ -5,7 +5,6 @@ pubDate: 2026-12-29
 author: "Smartick Solutions"
 category: "Funding and Payments"
 tags: ["Universal Credit","receipts","childcare costs","nurseries"]
-draft: true
 ---
 
 Parents who get help with childcare through Universal Credit need proof from you. A receipt with something missing comes back to your office.

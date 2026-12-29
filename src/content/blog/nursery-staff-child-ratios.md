@@ -5,7 +5,6 @@ pubDate: 2026-12-29
 author: "Smartick Solutions"
 category: "Safeguarding"
 tags: ["ratios","nurseries","EYFS"]
-draft: true
 ---
 
 Ratios are easy to quote and harder to keep to. Children arrive late, staff take breaks, and someone turns three on a Tuesday.

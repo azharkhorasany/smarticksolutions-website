@@ -5,7 +5,6 @@ pubDate: 2026-12-29
 author: "Smartick Solutions"
 category: "Safeguarding"
 tags: ["attendance","registers","nurseries","EYFS"]
-draft: true
 ---
 
 A register answers two questions: who is here now, and who was here on a given day. A good one answers both quickly.
