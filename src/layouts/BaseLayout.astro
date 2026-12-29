@@ -2,6 +2,7 @@
 import { SITE } from '../config/site';
 import '../styles/global.css';
 import BackToTop from '../components/BackToTop.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 
 interface BreadcrumbItem {
   name: string;
@@ -129,6 +130,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
     >Skip to content</a>
     <slot />
     <BackToTop />
+    <ImageLightbox />
 
     <!-- Scroll reveal -->
     <script>

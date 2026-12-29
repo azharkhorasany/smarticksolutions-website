@@ -1,0 +1,70 @@
+---
+// Full-screen view for screenshots. Included once in BaseLayout.
+// Any link with data-zoom="screen|tablet|phone" opens here; without JavaScript it opens the picture itself.
+---
+
+<dialog id="lightbox" aria-label="Enlarged picture">
+  <div class="flex justify-end gap-2 p-3">
+    <button id="lightbox-size" type="button" class="rounded-lg border border-white/40 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"></button>
+    <button id="lightbox-close" type="button" class="rounded-lg bg-white px-4 py-2 text-sm font-bold text-navy-950">Close</button>
+  </div>
+  <div id="lightbox-area">
+    <img id="lightbox-img" alt="" />
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: rgba(5, 6, 40, 0.96);
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  #lightbox-area { flex: 1; display: flex; overflow: auto; padding: 0 12px 12px; }
+  /* margin: auto centres the picture and still lets every edge be scrolled to */
+  #lightbox-img { flex: none; margin: auto; height: auto; border-radius: 8px; cursor: zoom-in; }
+  #lightbox-img[data-size='fit'] { max-width: 100%; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); }
+  #lightbox-img[data-size='large'] { width: 1100px; max-width: none; cursor: zoom-out; }
+  #lightbox-img[data-size='phone'] { width: min(430px, 100%); cursor: default; }
+  :global(html:has(#lightbox[open])) { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement;
+  const img = document.getElementById('lightbox-img') as HTMLImageElement;
+  const area = document.getElementById('lightbox-area') as HTMLElement;
+  const sizeBtn = document.getElementById('lightbox-size') as HTMLButtonElement;
+
+  const setSize = (size: 'fit' | 'large' | 'phone') => {
+    img.dataset.size = size;
+    sizeBtn.hidden = size === 'phone';
+    sizeBtn.textContent = size === 'large' ? 'Fit to screen' : 'Zoom in';
+    area.scrollTo(0, 0);
+  };
+  const toggle = () => {
+    if (img.dataset.size !== 'phone') setSize(img.dataset.size === 'fit' ? 'large' : 'fit');
+  };
+
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-zoom]');
+    // Leave "open in new tab" clicks alone
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || !dialog.showModal) return;
+    e.preventDefault();
+    img.src = link.href;
+    img.alt = link.querySelector('img')?.alt ?? '';
+    // Small screens open zoomed in, as a fitted picture would be no bigger than on the page
+    const small = window.matchMedia('(max-width: 1023px)').matches;
+    dialog.showModal();
+    setSize(link.dataset.zoom === 'phone' ? 'phone' : small ? 'large' : 'fit');
+  });
+
+  sizeBtn.addEventListener('click', toggle);
+  img.addEventListener('click', toggle);
+  document.getElementById('lightbox-close')?.addEventListener('click', () => dialog.close());
+  area.addEventListener('click', (e) => e.target === area && dialog.close());
+  dialog.addEventListener('close', () => img.removeAttribute('src'));
+</script>
