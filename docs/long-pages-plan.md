@@ -29,7 +29,7 @@ Expected saving: about 1.5 to 3 screens on each page that has the cards. One com
 
 ## Step 1 result (29 December 2026)
 
-Done on this computer. Phone screens before and after:
+Published on 29 December 2026. Phone screens before and after:
 
 | Page | Before | After |
 |---|---|---|
@@ -45,7 +45,7 @@ Desktop is unchanged. The home page has no question cards, so it is still about 
 
 ## Steps 2 and 3 result (29 December 2026)
 
-Done on this computer. Waiting for approval, not published.
+Approved and published on 29 December 2026.
 
 | Page | At the start | Now, phone | Now, desktop |
 |---|---|---|---|
@@ -106,14 +106,14 @@ Shorter EYFS card text (headings unchanged; also affects desktop):
 ## Decisions for you
 
 1. **Step 1:** done. It added only the button labels "See what changes" and "Show less".
-2. **Steps 2 and 3:** done. Approve the changes listed above before they are published.
+2. **Steps 2 and 3:** done. Approved and published.
 3. **Search:** the SafeCareHub text section was written partly for search. Shortening it is a small risk, so I would keep the headings and search terms.
 
 Suggested order: step 1 first, then measure again and see whether steps 2 and 3 are still needed.
 
 ## Wording: childcare settings, not only nurseries
 
-Status: reworded on 29 December 2026, waiting for approval. Not published.
+Status: reworded and published on 29 December 2026.
 
 The product serves childcare centres, nurseries, out-of-school clubs and tuition centres. The general term is now "childcare settings", with the types named where there is room. "Nursery" stays in lists, in search descriptions, and where EYFS facts apply.
 
