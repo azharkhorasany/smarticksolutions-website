@@ -96,6 +96,9 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
       rel="stylesheet"
     />
 
+    <!-- Show scroll-reveal content when JavaScript is off -->
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+
     <!-- JSON-LD: Breadcrumbs -->
     {breadcrumbSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -120,6 +123,10 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
   </head>
 
   <body class="flex flex-col min-h-screen">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-navy-950 focus:shadow-navy-lg"
+    >Skip to content</a>
     <slot />
     <BackToTop />
 

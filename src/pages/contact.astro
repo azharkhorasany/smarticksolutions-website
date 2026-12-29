@@ -37,7 +37,7 @@ import { SITE } from '../config/site';
                     </svg>
                   </div>
                   <div>
-                    <p class="text-xs text-gray-400 uppercase tracking-wide">Email</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wide">Email</p>
                     <p class="text-navy-dark font-semibold break-all">{SITE.email}</p>
                   </div>
                 </a>
@@ -49,7 +49,7 @@ import { SITE } from '../config/site';
                     </svg>
                   </div>
                   <div>
-                    <p class="text-xs text-gray-400 uppercase tracking-wide">LinkedIn</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wide">LinkedIn</p>
                     <p class="text-navy-dark font-semibold">Smartick Solutions Ltd</p>
                   </div>
                 </a>
@@ -58,12 +58,12 @@ import { SITE } from '../config/site';
 
             <div class="rounded-xl bg-gray-50 border border-gray-100 p-5">
               <h3 class="font-bold text-navy-dark text-sm mb-2">Response Time</h3>
-              <p class="text-gray-500 text-sm">We respond to all enquiries within <strong class="text-navy-dark">one working day</strong>, usually sooner.</p>
+              <p class="text-gray-600 text-sm">We respond to all enquiries within <strong class="text-navy-dark">one working day</strong>, usually sooner.</p>
             </div>
 
             <div class="rounded-xl bg-navy-50 border border-navy-100 p-5">
               <h3 class="font-bold text-navy-dark text-sm mb-2">See it working</h3>
-              <p class="text-gray-500 text-sm">Ask for a demo and we will show you the kiosk, the register and the parent links.</p>
+              <p class="text-gray-600 text-sm">Ask for a demo and we will show you the kiosk, the register and the parent links.</p>
             </div>
           </div>
 
@@ -95,6 +95,7 @@ import { SITE } from '../config/site';
                     type="text"
                     id="name"
                     name="name"
+                    autocomplete="name"
                     required
                     class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition"
                     placeholder="Your name"
@@ -106,6 +107,7 @@ import { SITE } from '../config/site';
                     type="text"
                     id="company"
                     name="company"
+                    autocomplete="organization"
                     class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition"
                     placeholder="Your company (optional)"
                   />
@@ -119,6 +121,7 @@ import { SITE } from '../config/site';
                     type="email"
                     id="email"
                     name="email"
+                    autocomplete="email"
                     required
                     class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition"
                     placeholder="you@company.com"
@@ -130,6 +133,7 @@ import { SITE } from '../config/site';
                     type="tel"
                     id="phone"
                     name="phone"
+                    autocomplete="tel"
                     class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition"
                     placeholder="07xxx xxxxxx (optional)"
                   />
@@ -172,7 +176,7 @@ import { SITE } from '../config/site';
                 </svg>
               </button>
 
-              <p class="text-xs text-gray-400">
+              <p class="text-xs text-gray-500">
                 By submitting this form you agree to us contacting you about your enquiry. We never share your details with third parties.
               </p>
             </form>

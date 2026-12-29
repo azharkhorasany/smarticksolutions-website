@@ -34,7 +34,7 @@
     @apply inline-flex items-center gap-2 text-white px-7 py-3.5 rounded-lg font-bold
            active:scale-[0.98] transition-all duration-200
            focus-visible:ring-2 focus-visible:ring-scarlet-400;
-    background: linear-gradient(135deg, #c90019 0%, #E8001D 60%, #f5152e 100%);
+    background: linear-gradient(135deg, #c90019 0%, #d4001b 50%, #E8001D 100%);
     box-shadow: 0 2px 12px rgba(232, 0, 29, 0.35);
   }
   .btn-primary:hover {
@@ -71,7 +71,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: #E8001D;
+    color: #c90019;
     font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -91,7 +91,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
-    color: #E8001D;
+    color: #c90019;
     font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -118,7 +118,7 @@
   }
 
   .section-subtitle {
-    @apply text-lg text-gray-500 mt-4 max-w-2xl leading-relaxed;
+    @apply text-lg text-gray-600 mt-4 max-w-2xl leading-relaxed;
   }
 
   /* ── Badges ───────────────────────────────────────────── */
@@ -159,4 +159,24 @@
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

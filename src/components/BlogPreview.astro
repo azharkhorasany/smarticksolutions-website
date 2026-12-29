@@ -47,7 +47,7 @@ const categoryColours: Record<string, string> = {
                   {post.data.category}
                 </span>
                 {post.data.readingTime && (
-                  <span class="text-xs text-gray-400">{post.data.readingTime} min read</span>
+                  <span class="text-xs text-gray-500">{post.data.readingTime} min read</span>
                 )}
               </div>
 
@@ -61,7 +61,7 @@ const categoryColours: Record<string, string> = {
                 {post.data.description}
               </p>
 
-              <div class="flex items-center justify-between text-xs text-gray-400">
+              <div class="flex items-center justify-between text-xs text-gray-500">
                 <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
                 <a
                   href={`/blog/${post.slug}`}

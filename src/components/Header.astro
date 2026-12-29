@@ -90,7 +90,7 @@ const productPrefixes = PRODUCT_MENU.map((p) => p.href);
                                   {group.href ? (
                                     <a href={group.href} class="flex items-center gap-2 px-2 text-xs font-bold uppercase tracking-wider text-navy hover:text-scarlet transition-colors"><MenuIcon name={group.icon} size="sm" />{group.label}</a>
                                   ) : (
-                                    <span class="block px-2 text-xs font-bold uppercase tracking-wider text-gray-400">{group.label}</span>
+                                    <span class="block px-2 text-xs font-bold uppercase tracking-wider text-gray-500">{group.label}</span>
                                   )}
                                   <ul class="mt-0.5 ml-4 border-l border-gray-100">
                                     {group.items.map((item) => (
@@ -156,7 +156,7 @@ const productPrefixes = PRODUCT_MENU.map((p) => p.href);
         if (megaMenu) {
           return (
             <div>
-              <p class="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">{label}</p>
+              <p class="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gray-500">{label}</p>
               {PRODUCT_MENU.map((product) => {
                 const productActive = pathname === product.href || pathname.startsWith(product.href + '/');
                 return (
@@ -174,7 +174,7 @@ const productPrefixes = PRODUCT_MENU.map((p) => p.href);
                               {group.href ? (
                                 <a href={group.href} class="flex items-center gap-2 px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-navy"><MenuIcon name={group.icon} size="sm" />{group.label}</a>
                               ) : (
-                                <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">{group.label}</p>
+                                <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-500">{group.label}</p>
                               )}
                               {group.items.map((item) => (
                                 <a

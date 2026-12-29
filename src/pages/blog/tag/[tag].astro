@@ -48,13 +48,14 @@ const categoryColours: Record<string, string> = {
   'Safeguarding':          'bg-navy-50 text-navy-700 ring-1 ring-inset ring-navy-200',
   'Software Development':  'bg-navy-50 text-navy-700 ring-1 ring-inset ring-navy-200',
   'Integration Services':  'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200',
-  'Mobile Development':    'bg-scarlet-50 text-scarlet-600 ring-1 ring-inset ring-scarlet-200',
+  'Mobile Development':    'bg-scarlet-50 text-scarlet-700 ring-1 ring-inset ring-scarlet-200',
   'Website Development':   'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200',
   'Technology Strategy':   'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200',
 };
 ---
 
 <BaseLayout
+  noindex
   title={`Articles tagged "${label}"`}
   description={`All Smartick Solutions articles tagged with "${label}" — guidance on sign-in, registers, collections and safeguarding.`}
   breadcrumbs={[
@@ -97,7 +98,7 @@ const categoryColours: Record<string, string> = {
                     <span class={`text-xs font-bold px-2.5 py-1 rounded-md ${categoryClass}`}>
                       {post.data.category}
                     </span>
-                    <span class="text-xs text-gray-400 tabular-nums">{readingTime} min read</span>
+                    <span class="text-xs text-gray-500 tabular-nums">{readingTime} min read</span>
                   </div>
 
                   <h2
@@ -114,7 +115,7 @@ const categoryColours: Record<string, string> = {
                   </p>
 
                   <div class="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <time class="text-xs text-gray-400" datetime={post.data.pubDate.toISOString()}>
+                    <time class="text-xs text-gray-500" datetime={post.data.pubDate.toISOString()}>
                       {formatDate(post.data.pubDate)}
                     </time>
                     <span class="inline-flex items-center gap-1 text-xs font-bold text-scarlet group-hover:gap-2 transition-all duration-200" aria-hidden="true">

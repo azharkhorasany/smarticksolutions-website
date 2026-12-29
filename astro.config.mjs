@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import trailingSlashLinks from './integrations/trailing-slash.mjs';
+import sitemapOptions from './integrations/sitemap-options.mjs';
 
 export default defineConfig({
   site: 'https://smarticksolutions.co.uk',
@@ -44,7 +45,7 @@ export default defineConfig({
   },
   integrations: [
     tailwind(),
-    sitemap(),
+    sitemap(sitemapOptions),
     trailingSlashLinks('https://smarticksolutions.co.uk'),
   ],
 });
