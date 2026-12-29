@@ -3,8 +3,6 @@ import Screenshot from '../Screenshot.astro';
 
 import kioskStart from '../../assets/product/kiosk-start.png';
 import heldCollection from '../../assets/product/alerts-held-collection.png';
-import parentApproval from '../../assets/product/parent-approval.png';
-import evacuation from '../../assets/product/evacuation-roll-call.png';
 import dailyRegister from '../../assets/product/reports-daily-register.png';
 
 const steps = [
@@ -20,29 +18,11 @@ const steps = [
   {
     time: 'Home time',
     title: 'Someone unexpected comes to collect.',
-    text: 'They are not on the child’s list, so the collection is held. Staff are alerted and make the final decision.',
+    text: 'They are not on the child’s list, so the collection is held. The parent is asked from their phone, and staff make the final decision.',
     link: { label: 'Verified collection', href: '/safecarehub/verified-children-collection' },
     image: heldCollection,
     variant: 'screen' as const,
     alt: 'The staff alerts page showing a held collection, with buttons to release the child or not release them.',
-  },
-  {
-    time: 'A moment later',
-    title: 'The parent is asked from their phone.',
-    text: '“Were you expecting them?” No account and no password. Just a link by text or email.',
-    link: { label: 'Parent links', href: '/safecarehub/parent-links' },
-    image: parentApproval,
-    variant: 'phone' as const,
-    alt: 'A parent’s phone asking whether they were expecting the person who has come to collect their child, with yes and no buttons.',
-  },
-  {
-    time: 'Any time',
-    title: 'A fire drill, or the real thing.',
-    text: 'Anyone on staff starts it from a phone. Everyone on site is listed, and people are ticked off at the assembly points.',
-    link: { label: 'Fire drills and evacuations', href: '/safecarehub/fire-drills-and-evacuations' },
-    image: evacuation,
-    variant: 'phone' as const,
-    alt: 'A phone showing a fire drill in progress with a list of people still missing and a green Here button next to each name.',
   },
   {
     time: 'End of day',

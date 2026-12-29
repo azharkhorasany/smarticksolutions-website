@@ -37,27 +37,11 @@ const places = [
   },
 ];
 
-const benefits = [
-  {
-    title: 'Parents kept in the loop',
-    text: 'A text or email when a child arrives or is collected, if you want it. Parents report absences and name who is collecting, from their phone.',
-    href: '/safecarehub/parent-links',
-  },
-  {
-    title: 'Ready for a fire drill or an inspection',
-    text: 'Start a drill from any phone. Everyone on site is listed, and a printable record of each drill is kept.',
-    href: '/safecarehub/fire-drills-and-evacuations',
-  },
-  {
-    title: 'Your own look',
-    text: 'Your logo and colours, on the kiosk and on every parent link.',
-    href: '/safecarehub/features#kiosk',
-  },
-  {
-    title: 'Easy to start',
-    text: 'Use your own tablet, or we can supply one at no separate charge. Set-up takes about an hour, and you can use the door and the register the morning after.',
-    href: '/safecarehub/getting-started',
-  },
+const more = [
+  { title: 'Parents kept in the loop', href: '/safecarehub/parent-links' },
+  { title: 'Ready for a fire drill or an inspection', href: '/safecarehub/fire-drills-and-evacuations' },
+  { title: 'Your own look', href: '/safecarehub/features#kiosk' },
+  { title: 'Easy to start', href: '/safecarehub/getting-started' },
 ];
 
 const pains = [
@@ -184,30 +168,6 @@ const schema = {
       </div>
     </section>
 
-    <!-- Benefits -->
-    <section class="py-16 md:py-24 bg-navy-50">
-      <div class="container-custom">
-        <div class="max-w-2xl reveal">
-          <p class="section-label">What it does for you</p>
-          <h2 class="section-title">Less paperwork. More peace of mind.</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-          {benefits.map((item) => (
-            <a href={item.href} class="card p-7 block reveal group">
-              <h3 class="text-lg font-extrabold text-navy-dark">{item.title}</h3>
-              <p class="text-gray-600 mt-3 leading-relaxed">{item.text}</p>
-              <span class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-navy group-hover:text-scarlet transition-colors">
-                Find out more
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <!-- Verified collection -->
     <FeatureSection
       tone="dark"
@@ -233,7 +193,7 @@ const schema = {
 
     <!-- Live register -->
     <FeatureSection
-      label="Your register"
+      label="Less paperwork. More peace of mind."
       title="A live register that is always up to date."
       intro="Every sign-in and sign-out is recorded the moment it happens. No paper to lose, no list to copy out."
       points={[
@@ -255,6 +215,19 @@ const schema = {
         />
       </div>
     </FeatureSection>
+
+    <!-- More of what it does -->
+    <nav class="container-custom pb-12 md:pb-16" aria-label="More of what SafeCareHub does">
+      <ul class="flex flex-wrap justify-center gap-2 reveal">
+        {more.map((item) => (
+          <li>
+            <a href={item.href} class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-navy-200 bg-white text-navy-800 text-sm font-medium hover:border-navy hover:bg-navy hover:text-white transition-colors">
+              {item.title} &rarr;
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     <!-- Face recognition teaser -->
     <section class="py-16 md:py-20 bg-navy-50">
@@ -280,7 +253,7 @@ const schema = {
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
           <a href="/safecarehub/school-run" class="card overflow-hidden block reveal group">
-            <div class="bg-navy-50 p-6 flex justify-center">
+            <div class="max-md:hidden bg-navy-50 p-6 flex justify-center">
               <Screenshot
                 variant="phone"
                 zoom={false}
@@ -295,7 +268,7 @@ const schema = {
             </div>
           </a>
           <a href="/safecarehub/uc-receipts" class="card overflow-hidden block reveal group">
-            <div class="bg-navy-50 p-6">
+            <div class="max-md:hidden bg-navy-50 p-6">
               <Screenshot
                 zoom={false}
                 src={receiptsWorkspace}
@@ -309,7 +282,7 @@ const schema = {
             </div>
           </a>
           <a href="/safecarehub/staff-rotas#attendance-credit" class="card overflow-hidden block reveal group">
-            <div class="bg-navy-50 p-6">
+            <div class="max-md:hidden bg-navy-50 p-6">
               <Screenshot
                 zoom={false}
                 src={timePerson}

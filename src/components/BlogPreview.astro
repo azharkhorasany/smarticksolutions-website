@@ -38,7 +38,7 @@ const categoryColours: Record<string, string> = {
         });
 
         return (
-          <article class="card group overflow-hidden reveal" style={`transition-delay: ${i * 80}ms`}>
+          <article class:list={['card group overflow-hidden reveal', i > 0 && 'max-md:hidden']} style={`transition-delay: ${i * 80}ms`}>
             <!-- Colour band -->
             <div class="h-1.5" style="background: linear-gradient(90deg, #070838, #1B1F8A 40%, #E8001D 100%);"></div>
             <div class="p-7">

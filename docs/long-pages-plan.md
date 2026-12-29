@@ -43,6 +43,48 @@ Done on this computer. Phone screens before and after:
 
 Desktop is unchanged. The home page has no question cards, so it is still about 18.5 screens. The targets are not met yet, so steps 2 and 3 are still worth doing.
 
+## Steps 2 and 3 result (29 December 2026)
+
+Done on this computer. Waiting for approval, not published.
+
+| Page | At the start | Now, phone | Now, desktop |
+|---|---|---|---|
+| Home | 18.8 | 12.9 | 10.2 |
+| SafeCareHub | 20.0 | 15.3 | 11.5 |
+
+### Home
+
+| Change | Where it shows |
+|---|---|
+| Feature list shows names only; descriptions hidden | Phones |
+| "Built for children's settings" shows headings only | Phones |
+| New link under it: "How we look after children's data" | All screens |
+| One blog post instead of three | Phones |
+| "A day" shows three moments. "The parent is asked from their phone" and "A fire drill, or the real thing" removed, with their two pictures | All screens |
+
+"Home time" text:
+
+- Before: They are not on the child's list, so the collection is held. Staff are alerted and make the final decision.
+- After: They are not on the child's list, so the collection is held. The parent is asked from their phone, and staff make the final decision.
+
+### SafeCareHub
+
+| Change | Where it shows |
+|---|---|
+| Add-on cards lose their pictures | Phones |
+| "What it does for you" section removed. Its heading "Less paperwork. More peace of mind." now heads the register section, replacing the small label "Your register". Its four cards are now four links with the same titles; their descriptions are removed | All screens |
+
+Shorter EYFS card text (headings unchanged; also affects desktop):
+
+| Card | Before | After |
+|---|---|---|
+| Register | Paragraph 3.104 asks for a daily record of the children cared for, their hours of attendance and each child's key person. Sign-ins at the door build the attendance record as the day happens. | Paragraph 3.104 asks for a daily record of children, hours and key persons. Sign-ins build the attendance record as the day happens. |
+| Collection | Paragraph 3.89 says children are only released to people a parent or carer has named. Each child has a list of who may collect, and anyone unexpected is held for your staff to decide. | Paragraph 3.89: children only leave with people a parent or carer has named. Anyone unexpected is held for your staff to decide. |
+| Visitors | The same paragraph asks for an agreed procedure for checking the identity of visitors. Visitors sign in at the door, so your visitor book is complete and easy to find. | The same paragraph asks for an agreed procedure to check visitors' identity. Visitors sign in at the door, so your visitor book is complete. |
+| Absence | Paragraph 3.11 asks you to follow up absences promptly. Parents report absences from their link, and children who have not arrived stand out. | Paragraph 3.11: follow up absences promptly. Parents report them from their link, and missing children stand out. |
+| Fire | Paragraph 3.81 requires an emergency evacuation procedure. Run drills from any phone and keep a printable record of each one. | Paragraph 3.81 requires an evacuation procedure. Run drills from any phone and keep a record of each. |
+| Ratios | See staff-to-child ratios for each room as people sign in, and check next week's rota against bookings before there is a gap. | See ratios for each room as people sign in, and check next week's rota before there is a gap. |
+
 ## Step 2: tighten the home page
 
 | Section | Phone screens now | Proposal |
@@ -64,7 +106,7 @@ Desktop is unchanged. The home page has no question cards, so it is still about 
 ## Decisions for you
 
 1. **Step 1:** done. It added only the button labels "See what changes" and "Show less".
-2. **Steps 2 and 3:** these remove or merge text. I would show you the before and after wording first.
+2. **Steps 2 and 3:** done. Approve the changes listed above before they are published.
 3. **Search:** the SafeCareHub text section was written partly for search. Shortening it is a small risk, so I would keep the headings and search terms.
 
 Suggested order: step 1 first, then measure again and see whether steps 2 and 3 are still needed.
