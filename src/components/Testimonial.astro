@@ -1,24 +1,32 @@
 ---
-import { testimonials } from '../data/testimonials';
+import { testimonials as quotes } from '../data/testimonials';
 
-// One customer quote, shown without the company name (we do not name customers).
-const { quote, name, role, initials } = testimonials.find((t) => t.name === 'Amjad Khan')!;
+// Shows every quote in src/data/testimonials.ts, without company names.
+const single = quotes.length === 1;
+// Two or four sit in pairs; three, five or more sit in rows of three
+const columns = quotes.length === 2 || quotes.length === 4 ? 'md:grid-cols-2 max-w-5xl mx-auto' : 'md:grid-cols-2 lg:grid-cols-3';
 ---
 
-<section class="py-16 md:py-24 bg-navy-50" aria-label="What a customer says">
-  <div class="container-custom">
-    <figure class="max-w-3xl mx-auto text-center reveal">
-      <p class="section-label-center">From a customer</p>
-      <blockquote class="mt-6 text-xl md:text-2xl leading-relaxed text-navy-dark text-balance">
-        <p>&ldquo;{quote}&rdquo;</p>
-      </blockquote>
-      <figcaption class="mt-8 flex items-center justify-center gap-3 text-left">
-        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" aria-hidden="true">{initials}</span>
-        <span>
-          <span class="block font-bold text-navy-dark">{name}</span>
-          <span class="block text-sm text-gray-600">{role}</span>
-        </span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
+{quotes.length > 0 && (
+  <section class="py-16 md:py-24 bg-navy-50" aria-label="What our customers say">
+    <div class="container-custom">
+      <div class="text-center reveal"><p class="section-label-center">{single ? 'From a customer' : 'From our customers'}</p></div>
+      <div class:list={['grid gap-6', single ? 'mt-6 max-w-3xl mx-auto' : ['mt-10 grid-cols-1', columns]]}>
+        {quotes.map(({ quote, name, role, initials }) => (
+          <figure class:list={['reveal flex flex-col', single ? 'text-center' : 'card p-7']}>
+            <blockquote class:list={['text-navy-dark leading-relaxed', single ? 'text-xl md:text-2xl text-balance' : 'text-base flex-1']}>
+              <p>&ldquo;{quote}&rdquo;</p>
+            </blockquote>
+            <figcaption class:list={['flex items-center gap-3 text-left', single ? 'mt-8 justify-center' : 'mt-6']}>
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" aria-hidden="true">{initials}</span>
+              <span>
+                <span class="block font-bold text-navy-dark">{name}</span>
+                <span class="block text-sm text-gray-600">{role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

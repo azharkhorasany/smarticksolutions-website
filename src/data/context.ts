@@ -100,7 +100,7 @@ const context = {
     intro: 'A paper book at reception can be skipped, misread or seen by the next visitor.',
     items: [
       { heading: 'Visitor identity', text: 'The EYFS (paragraph 3.89) asks for an agreed procedure for checking the identity of visitors. A sign-in record with name, organisation and who they are visiting sits alongside your staff’s checks.' },
-      { heading: 'Privacy at the door', text: 'No list of names is shown on the kiosk, so one visitor cannot see who else is in the building.' },
+      { heading: 'Privacy at the door', text: 'No list of names is shown on the kiosk, so one visitor cannot see who else is in the building. A visitor who asks to be erased is removed from the visitor book.' },
       { heading: 'Ready to hand over', text: 'Search the visitor book by date and download it when an inspector, a parent or an insurer asks.' },
     ],
     source: 'eyfs',
@@ -121,6 +121,7 @@ const context = {
     intro: 'Finding out at 8 am that a room is short is the expensive way. A rota checked against bookings shows it in advance.',
     items: [
       { heading: 'Plan for ratios', text: 'The EYFS sets staff-to-child ratios by age. The team rota shows the times when a room would have too few staff for the children booked.' },
+      { heading: 'Holiday allowance', text: 'Each person’s allowance is worked out from their rota, at 5.6 weeks, or set by hand.' },
       { heading: 'Fewer spreadsheets', text: 'Rotas, holidays, bank holidays and hours live together, with reports you can hand to payroll.' },
       { heading: 'Fewer questions', text: 'Staff see their own rota and ask for holiday from their phone.' },
     ],

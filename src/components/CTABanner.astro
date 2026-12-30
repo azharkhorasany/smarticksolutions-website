@@ -12,6 +12,9 @@ const {
   primaryCta = { label: 'Get a Free Quote', href: '/contact' },
   secondaryCta = { label: 'Explore SafeCareHub', href: '/safecarehub' },
 } = Astro.props;
+
+// SafeCareHub sub-pages: say who builds it, for visitors arriving from a search
+const showTrust = /^\/safecarehub\/.+/.test(Astro.url.pathname);
 ---
 
 <section class="relative py-20 md:py-24 overflow-hidden" style="background: linear-gradient(135deg, #7a0010 0%, #A80016 30%, #c90019 70%, #E8001D 100%);" aria-labelledby="cta-heading">
@@ -82,6 +85,9 @@ const {
           {secondaryCta.label}
         </a>
       </div>
+      {showTrust && (
+        <p class="text-white text-sm mt-8">Hosted in the UK on Microsoft Azure · Built by Smartick Solutions Ltd · Set-up in about an hour</p>
+      )}
     </div>
   </div>
 </section>

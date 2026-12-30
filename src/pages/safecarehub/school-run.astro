@@ -1,4 +1,5 @@
 ---
+import WhyItMatters from '../../components/WhyItMatters.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -114,7 +115,7 @@ const pains = [
     <ProductHero
       eyebrow="Add-on to Smartick SafeCareHub"
       title="School Run: from the school gate to your door, safely."
-      body="For clubs whose staff walk children from local schools to the club. Know who is at the gate, who has been collected and who is not there."
+      body="A school run and walking bus register for after-school clubs whose staff walk children from local schools. Staff see on their phone who is at the school gate, who has been collected and who is not there, even without a signal."
       primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
       secondaryCta={{ label: 'Back to SafeCareHub', href: '/safecarehub' }}
     >
@@ -185,6 +186,8 @@ const pains = [
       </div>
     </FeatureSection>
 
+    <WhyItMatters page="schoolRun" />
+
     <!-- For parents -->
     <FeatureSection
       reverse
@@ -207,7 +210,7 @@ const pains = [
         <div class="max-w-xl mx-auto">
           <div class="card p-7 reveal">
             <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">Part of SafeCareHub</h3>
-            <p class="text-gray-600 mt-3 leading-relaxed">School Run is an add-on to Smartick SafeCareHub. We switch it on for the sites that need it.</p>
+            <p class="text-gray-600 mt-3 leading-relaxed">School Run is a paid add-on to Smartick SafeCareHub. We switch it on for the sites that need it, when you start or later.</p>
           </div>
         </div>
       </div>

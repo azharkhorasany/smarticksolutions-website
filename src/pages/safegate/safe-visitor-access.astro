@@ -1,4 +1,5 @@
 ---
+import DeveloperSnapshot from '../../components/DeveloperSnapshot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -55,8 +56,8 @@ const connection = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Visitors"
-      title="White-label visitor sign-in for your software."
-      body="Visitors sign in with a short form, and the visitor book writes itself."
+      title="White-label visitor management API for your software."
+      body="A branded sign-in kiosk and visitor book for workplace, school and leisure platforms. Visitors sign in with a short form, and your system can read the visitor book."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
     />
@@ -111,6 +112,17 @@ const connection = [
     </section>
 
     <WhyItMatters page="gateVisitors" />
+
+    <DeveloperSnapshot
+      calls={[
+        'Read the visitor book',
+        'Sign out a visitor who forgot to',
+        'See who is on site now',
+      ]}
+      events={[
+        'When a drill or evacuation starts and ends, with a list that includes visitors',
+      ]}
+    />
 
     <RelatedPages
       items={[

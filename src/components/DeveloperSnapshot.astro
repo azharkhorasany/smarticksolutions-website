@@ -1,0 +1,37 @@
+---
+// A short technical summary on each SafeGate page, in plain words. Facts come from the developer guide.
+interface Props {
+  calls: string[];
+  events?: string[];
+}
+const { calls, events = [] } = Astro.props;
+const groups = [
+  { title: 'What your system can do', rows: calls },
+  { title: 'What SafeGate sends you', rows: events },
+].filter((group) => group.rows.length > 0);
+---
+
+<section class="py-16 md:py-20 bg-gray-50">
+  <div class="container-custom">
+    <div class="reveal">
+      <p class="section-label">For developers</p>
+      <h2 class="section-title">The integration at a glance.</h2>
+      <p class="section-subtitle max-w-none">REST calls over HTTPS with scoped API keys for each customer, and signed webhooks (HMAC-SHA256) that are retried if your system does not answer. Ask us for the developer guide and OpenAPI reference.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+      {groups.map((group) => (
+        <div class="card p-5 md:p-7 reveal">
+          <h3 class="font-bold text-navy-dark text-sm uppercase tracking-wide">{group.title}</h3>
+            <ul class="mt-4 space-y-2 list-disc pl-5 text-sm text-gray-700">
+              {group.rows.map((row) => (
+                <li>{row}</li>
+              ))}
+            </ul>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-gray-600 reveal">
+      SafeGate is the sign-in and sign-out gate inside <a href="/safecarehub" class="text-navy font-semibold underline hover:text-scarlet">Smartick SafeCareHub</a>, our product for childcare settings.
+    </p>
+  </div>
+</section>

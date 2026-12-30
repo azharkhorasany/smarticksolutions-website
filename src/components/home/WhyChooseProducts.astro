@@ -33,12 +33,19 @@ const reasons = [
     text: 'We are a specialist UK company. You talk to the people who build the products.',
   },
 ];
+
+const data = [
+  { title: 'A child’s objection wins', text: 'If a child objects to face recognition, their face data is erased at once.' },
+  { title: 'Photos', text: 'Not kept unless your setting chooses to keep them.' },
+  { title: 'Team logins', text: 'Roles and one-time codes, and each person sees only their own sites.' },
+  { title: 'Your paperwork', text: 'An impact assessment, consent forms, a parents’ leaflet, privacy notice wording and a data processing agreement.' },
+];
 ---
 
 <section class="py-16 md:py-24 bg-white" aria-labelledby="why-heading">
   <div class="container-custom">
     <div class="max-w-2xl reveal">
-      <p class="section-label">Why choose Smartick</p>
+      <p class="section-label">Why choose Smartick Solutions</p>
       <h2 id="why-heading" class="section-title">Built for children&rsquo;s settings, with care.</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6 mt-8 md:mt-12">
@@ -49,6 +56,17 @@ const reasons = [
           <p class="max-md:hidden text-gray-600 mt-2 leading-relaxed">{reason.text}</p>
         </div>
       ))}
+    </div>
+    <div class="mt-10 md:mt-16 reveal">
+      <h3 class="text-xl md:text-2xl font-extrabold text-navy-dark">Your data: UK GDPR, security and hosting</h3>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+        {data.map((item) => (
+          <div class="border-l-4 border-navy-100 pl-4">
+            <dt class="font-bold text-navy-dark">{item.title}</dt>
+            <dd class="text-sm text-gray-600 mt-1 leading-relaxed">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
     <a href="/safecarehub/safeguarding-and-data-protection" class="inline-flex items-center gap-1 mt-8 text-sm font-bold text-navy hover:text-scarlet transition-colors">How we look after children&rsquo;s data &rarr;</a>
   </div>

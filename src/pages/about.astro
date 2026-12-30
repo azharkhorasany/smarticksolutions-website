@@ -7,38 +7,55 @@ import CTABanner from '../components/CTABanner.astro';
 import MenuIcon from '../components/MenuIcon.astro';
 import { SAFECAREHUB_DEMO_URL } from '../data/products';
 
-const values = [
+const principles = [
   {
     icon: 'shield',
-    title: 'Safeguarding comes first',
-    description: 'Collections, ratios and fire drills are the heart of SafeCareHub, not an afterthought. We design around what could go wrong at the door.',
+    title: 'Safeguarding by design',
+    description: 'Safety is not an add-on. Collections, staff alerts and evacuation lists are designed around what can go wrong at a busy entrance.',
   },
   {
     icon: 'smile',
-    title: 'Consent and privacy',
-    description: 'Face recognition is off by default for children and is used only with a parent’s consent. If consent is withdrawn, it is erased.',
+    title: 'Privacy and UK GDPR',
+    description: 'Face data is special category data under UK GDPR. For children, face recognition is off by default, needs a parent’s consent, and is erased at once if consent is withdrawn.',
+  },
+  {
+    icon: 'pin',
+    title: 'Hosted in the UK',
+    description: 'Your data is hosted in the UK, on Microsoft Azure in UK South.',
   },
   {
     icon: 'link',
-    title: 'Simple for parents',
-    description: 'No account and no password. A link by text or email for the one thing a parent needs to do.',
+    title: 'Simple for families',
+    description: 'No account and no password. When someone unexpected comes to collect, a parent is asked by a link sent by text or email, and staff make the final decision.',
   },
   {
     icon: 'users',
-    title: 'Founder-led and plain-spoken',
-    description: 'You talk to the people who build the products. We will tell you plainly what they do before you decide.',
+    title: 'Founder-led support',
+    description: 'You talk to the people who build and support the software, and we tell you honestly whether it fits your setting or your product.',
   },
 ];
 
 const products = [
   {
+    kind: 'Childcare safeguarding',
     name: 'Smartick SafeCareHub',
-    text: 'Safeguarding, digital register, ratios and verified collection for childcare centres, nurseries, clubs, tuition centres and wraparound care.',
+    text: 'The door, the register and verified collection for childcare centres, day nurseries, pre-schools, out-of-school clubs, wraparound care and tuition centres.',
+    points: [
+      'A tablet kiosk at your door in place of paper registers and visitor books.',
+      'Verified children collection, with parent links by text or email.',
+      'Live staff-to-child ratios, fire evacuation roll-calls from any phone, attendance reports and Universal Credit receipts, to help you stay ready for Ofsted inspection.',
+    ],
     href: '/safecarehub',
   },
   {
+    kind: 'Sign-in and visitor management for software companies',
     name: 'Smartick SafeGate',
-    text: 'White-label sign-in, visitor management and QR or face access for software companies.',
+    text: 'A white-label sign-in and sign-out gate for software serving schools, colleges, gyms, leisure centres and workplaces.',
+    points: [
+      'A kiosk in your customer’s own look, so your team does not spend months building one.',
+      'Staff, children, visitors and temporary passes, with QR cards, keyfobs and optional face recognition.',
+      'Connected to your product by API and webhooks, including held collections and discreet staff alerts.',
+    ],
     href: '/safegate',
   },
 ];
@@ -46,98 +63,109 @@ const products = [
 
 <BaseLayout
   title="About Us: UK Safeguarding Software"
-  description="Smartick Solutions is a founder-led UK engineering and safeguarding software company, makers of SafeCareHub and SafeGate."
+  description="A founder-led UK software company behind SafeCareHub, childcare safeguarding software, and SafeGate, a white-label sign-in and visitor API."
   breadcrumbs={[{ name: 'About', url: '/about' }]}
 >
   <Header />
   <main id="main-content">
     <Hero
-      title="Bridging physical security and software"
-      subtitle="Smartick Solutions is a founder-led UK engineering and safeguarding software company, founded in 2020."
+      title="About Smartick Solutions"
+      subtitle="A founder-led UK software company building safeguarding, attendance and sign-in products. Since 2020."
       compact
       badge="About Us"
     />
 
     <!-- Story -->
-    <section class="py-20 md:py-28 bg-white">
+    <section class="py-16 md:py-24 bg-white">
       <div class="container-custom">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div class="reveal">
-            <p class="section-label">Our story</p>
-            <h2 class="section-title">We started where safeguarding gets practical: the door.</h2>
-            <div class="space-y-4 mt-6 text-gray-600 leading-relaxed">
-              <p>
-                Children’s settings have plenty of software for observations, billing and parent apps. The gap we saw was at the door: knowing who is in the building, and who each child is going home with, at the busiest moments of the day.
-              </p>
-              <p>
-                In England, the Early Years Foundation Stage framework expects settings to release children only to people a parent or carer has named, to follow up absences, to keep a daily record of attendance and to check the identity of visitors. A paper book and a good memory make that hard work at home time.
-              </p>
-              <h3 class="text-xl font-extrabold text-navy-dark pt-4">Why two products</h3>
-              <p>
-                Solving those rules for childcare settings meant building a dependable access engine: a kiosk anyone can use, ways in that never leave someone stuck, consent-first face recognition and a record of every entry. Smartick SafeCareHub is the full childcare product built around it.
-              </p>
-              <p>
-                Software companies for schools, gyms and offices face the same problem inside their own platforms. So we offer the engine on its own as Smartick SafeGate, and they can add sign-in at the door without building it from scratch.
-              </p>
-              <h3 class="text-xl font-extrabold text-navy-dark pt-4">Our mission</h3>
-              <p>
-                To make the door the safest and simplest part of the day: every person accounted for, every child going home with the right adult, and the paperwork done as it happens.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-5 reveal">
-            {products.map((product) => (
-              <a href={product.href} class="card p-6 block group">
-                <h3 class="font-extrabold text-navy-dark group-hover:text-scarlet transition-colors">{product.name}</h3>
-                <p class="text-gray-600 text-sm mt-2 leading-relaxed">{product.text}</p>
-                <span class="inline-block mt-3 text-sm font-bold text-navy group-hover:text-scarlet transition-colors">Find out more &rarr;</span>
-              </a>
-            ))}
+        <div class="max-w-3xl reveal">
+          <p class="section-label">From the founder</p>
+          <h2 class="section-title">Why I started Smartick Solutions.</h2>
+          <div class="space-y-4 mt-6 text-gray-600 leading-relaxed">
+            <p>
+              I started Smartick Solutions to help protect children. I saw a gap: childcare settings did not have a proper tool to verify a collection, and above all to check who had come to collect the child.
+            </p>
+            <p>
+              I have been working on a product to close that gap ever since.
+            </p>
+            <p>
+              I have worked in software for more than 18 years, as a developer, technical lead and solutions architect, in sectors including financial services, automotive, healthcare and education. I hold master’s degrees in software engineering and in information technology.
+            </p>
+            <p>
+              Safeguarding technology is not new to me. Before this, I led a team building a classroom product for teachers in primary and secondary schools, and led the delivery of a free safeguarding product for schools in the UK, the USA, Australia and Canada.
+            </p>
+            <p>
+              I bring that experience to the door: software that is secure, dependable and simple enough for a busy member of staff at home time. When you talk to us, you are talking to someone who builds it.
+            </p>
+            <p>
+              Much childcare software looks after what happens inside the room: learning journals, parent messages and invoices. We look after the door, at the busiest moments of the day: who is in the building, and who each child is going home with.
+            </p>
+            <p>
+              In England, the Early Years Foundation Stage (EYFS) framework expects settings to check the identity of visitors, keep a daily record of attendance and release children only to people a parent or carer has named. Paper books and memory make that hard at home time, during an evacuation or when an inspector asks.
+            </p>
+            <p>
+              SafeCareHub records sign-ins, collections and fire drills as people move through the building. The sign-in and sign-out gate inside it is also offered on its own, as SafeGate, so other software companies can add it to their products.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Values -->
-    <section class="py-20 bg-gray-50">
+    <!-- Products -->
+    <section class="py-16 md:py-24 bg-navy-50">
       <div class="container-custom">
-        <div class="text-center reveal">
-          <p class="section-label-center">How we work</p>
-          <h2 class="section-title mx-auto">What we care about</h2>
+        <div class="reveal">
+          <p class="section-label">What we build</p>
+          <h2 class="section-title">Two products, one gate.</h2>
         </div>
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {values.map((value, i) => (
-            <div class="card p-7 reveal" style={`transition-delay: ${i * 80}ms`}>
-              <MenuIcon name={value.icon} />
-              <h3 class="font-bold text-navy-dark text-lg mt-4 mb-2">{value.title}</h3>
-              <p class="text-gray-500 text-sm leading-relaxed">{value.description}</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+          {products.map((product) => (
+            <div class="card p-7 md:p-8 reveal flex flex-col">
+              <p class="text-xs font-bold uppercase tracking-wider text-scarlet">{product.kind}</p>
+              <h3 class="text-2xl font-extrabold text-navy-dark mt-3">{product.name}</h3>
+              <p class="text-gray-600 mt-3 leading-relaxed">{product.text}</p>
+              <ul class="mt-5 space-y-2 text-gray-600 leading-relaxed list-disc pl-5 flex-1">
+                {product.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <a href={product.href} class="btn-secondary self-start mt-7">Explore {product.name.replace('Smartick ', '')}</a>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Hosting and company -->
-    <section class="py-20 bg-white">
+    <!-- Principles -->
+    <section class="py-16 md:py-24 bg-gray-50">
       <div class="container-custom">
-        <div class="max-w-3xl reveal">
-          <p class="section-label">Where your data lives</p>
-          <h2 class="section-title">Hosted in the UK.</h2>
-          <p class="mt-6 text-gray-600 leading-relaxed">
-            Your data is hosted in the UK, on Microsoft Azure in UK South. Read more about how we look after it on our
-            <a href="/safecarehub/safeguarding-and-data-protection" class="text-scarlet font-semibold hover:underline">safeguarding and data protection page</a>.
-          </p>
-          <p class="mt-4 text-gray-600 leading-relaxed">
-            Smartick Solutions Ltd is registered in England and Wales, company number 12768446.
-          </p>
+        <div class="text-center reveal">
+          <p class="section-label-center">How we work</p>
+          <h2 class="section-title mx-auto">What we care about</h2>
         </div>
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {principles.map((item) => (
+            <div class="card p-7 reveal">
+              <MenuIcon name={item.icon} />
+              <h3 class="font-bold text-navy-dark text-lg mt-4 mb-2">{item.title}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Company -->
+    <section class="py-12 bg-white">
+      <div class="container-custom">
+        <p class="max-w-3xl text-gray-600 leading-relaxed reveal">
+          Smartick Solutions Ltd is registered in England and Wales, company number 12768446. Read how we look after data on our
+          <a href="/safecarehub/safeguarding-and-data-protection" class="text-scarlet font-semibold hover:underline">safeguarding and data protection page</a>.
+        </p>
       </div>
     </section>
 
     <CTABanner
       title="Come and talk to us"
-      subtitle="Book a demo and we will show you the kiosk, the register and the parent links."
+      subtitle="Whether you run a childcare setting or build software, we would be glad to show you how it works."
       primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
       secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
     />

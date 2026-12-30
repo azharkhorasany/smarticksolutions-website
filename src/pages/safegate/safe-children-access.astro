@@ -1,4 +1,5 @@
 ---
+import DeveloperSnapshot from '../../components/DeveloperSnapshot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -10,7 +11,7 @@ import RelatedPages from '../../components/RelatedPages.astro';
 import { SAFEGATE_ACCESS_URL } from '../../data/products';
 
 const ways = [
-  { title: 'A QR card or keyfob', text: 'Printed with a QR code, the child’s first name and the setting’s name. There is no photo on it. A lost card is cancelled at once.' },
+  { title: 'A QR card or keyfob', text: 'Printed with a QR code, the child’s first name and your customer’s name. There is no photo on it. A lost card is cancelled at once.' },
   { title: 'A member of staff', text: 'Staff can sign a child in or out for them, so nobody is ever stuck at the gate.' },
   { title: 'Face recognition', text: 'Only with a parent’s consent. It is never required.' },
 ];
@@ -44,8 +45,8 @@ const settings = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Children"
-      title="Safeguarding-ready child sign-in for your platform."
-      body="Let children sign in and out the way that suits them and their families. Face recognition is a choice, never a requirement."
+      title="Child sign-in API for school, nursery and club platforms."
+      body="Add safeguarding-ready child sign-in and kiosk attendance to your school management, tuition or club software. Face recognition is off by default and needs consent; QR cards, keyfobs and staff sign-in are built in."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
     />
@@ -101,11 +102,11 @@ const settings = [
       <div class="container-custom">
         <div class="max-w-3xl reveal">
           <p class="section-label">Privacy by design</p>
-          <h2 class="section-title">Holds your ids, not names.</h2>
+          <h2 class="section-title">Face data holds your ids, not names.</h2>
           <ul class="mt-6 space-y-3">
             {[
               'Face recognition is always optional. A QR card or a member of staff is always an alternative.',
-              'SafeGate holds no names. It holds only your own ids for each person.',
+              'Face recognition holds no names, only your own ids for each person.',
               'Faces are erased at once on request.',
               'It is hosted in the UK.',
             ].map((item) => (
@@ -120,6 +121,18 @@ const settings = [
     </section>
 
     <WhyItMatters page="gateChildren" />
+
+    <DeveloperSnapshot
+      calls={[
+        'Keep each child in step, using your own ids',
+        'Record consent for face recognition',
+        'Issue a QR card',
+      ]}
+      events={[
+        'Each sign-in and sign-out: who, where, when and how',
+        'A notice when consent is given or withdrawn, or a child objects',
+      ]}
+    />
 
     <RelatedPages
       items={[

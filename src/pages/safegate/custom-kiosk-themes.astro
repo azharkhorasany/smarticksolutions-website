@@ -1,4 +1,5 @@
 ---
+import DeveloperSnapshot from '../../components/DeveloperSnapshot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -17,11 +18,11 @@ import kioskDesign from '../../assets/product/setup-kiosk-design.png';
 import setupKiosks from '../../assets/product/setup-kiosks.png';
 
 const looks = [
-  { title: 'Your logo and colours', text: 'The sign-in screen carries the logo and colours you choose.' },
-  { title: 'Four themes', text: 'Start from one of four themes, then make it your own.' },
-  { title: 'A background picture', text: 'Add your own background picture.' },
+  { title: 'Logo and colours', text: 'Each customer’s sign-in screen carries their own logo and colours.' },
+  { title: 'Four themes', text: 'Each customer starts from one of four themes, then adjusts it.' },
+  { title: 'A background picture', text: 'Customers can add their own background picture.' },
   { title: 'A corner picture', text: 'Add a picture beside the clock.' },
-  { title: 'Your choice of font', text: 'Pick the font that suits you.' },
+  { title: 'Your choice of font', text: 'Customers pick the font that matches their brand.' },
 ];
 ---
 
@@ -39,8 +40,8 @@ const looks = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Sign In Kiosks"
-      title="A white-label kiosk that looks like your customer’s own."
-      body="Your logo and your colours, on a tablet that anyone can use. See your changes live as you make them."
+      title="White-label sign-in kiosk software your customers make their own."
+      body="Offer each customer a check-in kiosk on an Android tablet in their own logo, colours and theme, without building an Android app yourself. Designs can be set in the portal or by API."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
     >
@@ -57,7 +58,7 @@ const looks = [
       <div class="container-custom">
         <div class="max-w-2xl reveal">
           <p class="section-label">Your own look</p>
-          <h2 class="section-title">Make it yours.</h2>
+          <h2 class="section-title">One gate, each customer’s own look.</h2>
           <p class="section-subtitle">A live preview shows each change as you make it.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
@@ -86,9 +87,9 @@ const looks = [
             <h2 class="section-title">Big tiles, one step.</h2>
             <ul class="mt-6 space-y-3 text-gray-700">
               <li><strong class="text-navy-dark">One step.</strong> Sign-in and sign-out are recorded straight away, with a short &ldquo;Not you? Undo&rdquo;.</li>
-              <li><strong class="text-navy-dark">Easy to see and press.</strong> Big tiles sized to the screen, and a Help button that alerts your staff.</li>
-              <li><strong class="text-navy-dark">Reasons.</strong> Sign-out reasons, so you know why someone is leaving.</li>
-              <li><strong class="text-navy-dark">Looks after itself.</strong> It sits on an Android tablet and updates itself. Use your own tablet, or we can supply one at no separate charge. If the internet goes down it says so clearly.</li>
+              <li><strong class="text-navy-dark">Easy to see and press.</strong> Big tiles sized to the screen, and a Help button that alerts staff on site.</li>
+              <li><strong class="text-navy-dark">Reasons.</strong> Sign-out reasons, so your customer knows why someone is leaving.</li>
+              <li><strong class="text-navy-dark">Looks after itself.</strong> It sits on an Android tablet and updates itself. Your customers use their own tablet, or we can supply one at no separate charge. If the internet goes down it says so clearly.</li>
             </ul>
           </div>
           <div class="reveal grid grid-cols-2 gap-4">
@@ -114,7 +115,29 @@ const looks = [
       </div>
     </section>
 
+    <!-- Hardware and deployment -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="container-custom">
+        <div class="max-w-3xl reveal">
+          <p class="section-label">Hardware and deployment</p>
+          <h2 class="section-title">What each site needs.</h2>
+          <ul class="mt-6 space-y-3 text-gray-700">
+            <li><strong class="text-navy-dark">Tablet.</strong> Android 10 or later, a screen of 10 inches or larger and a front camera of at least 5 MP.</li>
+            <li><strong class="text-navy-dark">Lock-down.</strong> Keep it on the kiosk with Android app pinning, a kiosk browser or your customer’s device management.</li>
+            <li><strong class="text-navy-dark">Connection.</strong> The kiosk needs the internet. If it drops, the screen says so and asks people to use the paper register; nothing is saved on the tablet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <WhyItMatters page="gateThemes" />
+
+    <DeveloperSnapshot
+      calls={[
+        'Read or set a customer’s kiosk design',
+        'Set the background picture',
+      ]}
+    />
 
     <RelatedPages
       items={[

@@ -1,4 +1,5 @@
 ---
+import DeveloperSnapshot from '../../components/DeveloperSnapshot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -57,7 +58,7 @@ const connection = [
     <ProductHero
       eyebrow="Smartick SafeGate · Visitors"
       title="QR visitor passes your customers can print at reception."
-      body="An optional bank-card size pass for each visitor. Reception prints it from the visitor book, and the visitor scans it at the kiosk to leave."
+      body="Add QR visitor passes to the visitor management in your platform. Reception prints a bank-card size pass from the visitor book, and the visitor scans it at the kiosk to leave."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
     />
@@ -143,6 +144,12 @@ const connection = [
     </section>
 
     <WhyItMatters page="gatePass" />
+
+    <DeveloperSnapshot
+      calls={[
+        'Read the visitor book, including pass details',
+      ]}
+    />
 
     <RelatedPages
       items={[

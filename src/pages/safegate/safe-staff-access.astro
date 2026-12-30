@@ -1,4 +1,5 @@
 ---
+import DeveloperSnapshot from '../../components/DeveloperSnapshot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -38,8 +39,8 @@ const faceFacts = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Staff"
-      title="Staff sign-in for your platform, already built."
-      body="Give the staff in your product a sign-in and sign-out that suits them: their face, a QR card or keyfob, or a colleague's help."
+      title="Staff sign-in and attendance API for your platform."
+      body="A staff sign-in kiosk for workforce, gym and workplace platforms, with each sign-in and sign-out sent to your system. Face recognition is optional, and QR cards, keyfobs or a colleague’s help work too."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
     />
@@ -96,7 +97,7 @@ const faceFacts = [
           </div>
           <div class="card p-7 reveal">
             <h3 class="text-lg font-extrabold text-navy-dark">Keys for each customer</h3>
-            <p class="text-gray-600 mt-3 leading-relaxed">Each of your customers gets their own keys, and holds only your own ids for each person, never names.</p>
+            <p class="text-gray-600 mt-3 leading-relaxed">Each of your customers gets their own keys. Face recognition holds only your own ids for each person, never names.</p>
           </div>
           <div class="card p-7 reveal">
             <h3 class="text-lg font-extrabold text-navy-dark">A developer guide</h3>
@@ -107,6 +108,18 @@ const faceFacts = [
     </section>
 
     <WhyItMatters page="gateStaff" />
+
+    <DeveloperSnapshot
+      calls={[
+        'Keep each person in step, using your own ids',
+        'Enrol a face, where face recognition is used',
+        'Read the sign-in history',
+      ]}
+      events={[
+        'Each sign-in and sign-out: who, where, when and how',
+        'A notice when an entry is removed or corrected',
+      ]}
+    />
 
     <RelatedPages
       items={[

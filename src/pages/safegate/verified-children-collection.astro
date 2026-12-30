@@ -1,4 +1,5 @@
 ---
+import DeveloperSnapshot from '../../components/DeveloperSnapshot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WhyItMatters from '../../components/WhyItMatters.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -54,8 +55,8 @@ const connection = [
 
     <ProductHero
       eyebrow="Smartick SafeGate · Children"
-      title="Verified child collection, ready for your platform."
-      body="Make sure only the right adult takes a child home. The check works the same way every time, whoever is on shift."
+      title="Child collection API with a safeguarding handover workflow."
+      body="Make sure only the right adult takes a child home. Your platform keeps collector lists in step and receives each hold, parent answer and release, while staff make the final decision."
       primaryCta={{ label: 'Talk to us about access', href: SAFEGATE_ACCESS_URL }}
       secondaryCta={{ label: 'Back to SafeGate', href: '/safegate' }}
     />
@@ -130,6 +131,19 @@ const connection = [
     </section>
 
     <WhyItMatters page="gateCollection" />
+
+    <DeveloperSnapshot
+      calls={[
+        'Say who may collect each child',
+        'Keep each person in step, using your own ids',
+      ]}
+      events={[
+        'A collection held at the kiosk',
+        'A parent’s answer, while staff still decide',
+        'Whether staff released or refused',
+        'A child leaving with someone who was checked',
+      ]}
+    />
 
     <RelatedPages
       items={[

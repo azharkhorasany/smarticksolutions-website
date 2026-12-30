@@ -10,6 +10,7 @@ export default defineConfig({
     // Pricing is hidden until prices are ready: the page is kept as src/pages/_pricing.astro.
     // When it comes back, rename that file to pricing.astro, restore the Pricing link in NAV_LINKS (src/config/site.ts) and delete this redirect.
     '/pricing': '/contact',
+    '/safecarehub/universal-credit-receipts': '/safecarehub/uc-receipts',
     '/blog/mobile-native-vs-crossplatform': '/blog/mobile-native-vs-cross-platform',
     // Services and portfolio were removed when the business moved to products.
     // Consultancy blog posts are drafts now.
