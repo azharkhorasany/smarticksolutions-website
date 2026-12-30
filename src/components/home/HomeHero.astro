@@ -9,8 +9,8 @@ interface Props {
   body?: string;
 }
 const {
-  title = 'UK safeguarding software, from the front door to your platform.',
-  body = "We are a UK safeguarding software company. SafeCareHub helps childcare settings run a safer door, an accurate register and less compliance admin.",
+  title = 'UK safeguarding and physical access software, built for places that look after people.',
+  body = 'Smartick Solutions builds dependable front-door sign-in, verified collection and visitor management systems. We help UK childcare settings protect children at the door, and give software companies a sign-in and sign-out gate they can connect by API, without months of building their own.',
 } = Astro.props;
 ---
 
@@ -18,9 +18,8 @@ const {
   eyebrow="Smartick Solutions"
   title={title}
   body={body}
-  primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
-  secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
-  note="Also from us: Smartick SafeGate, white-label sign-in and visitor management for software companies."
+  primaryCta={{ label: 'Explore our products', href: '#products' }}
+  secondaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
 >
   <Screenshot
     slot="media"

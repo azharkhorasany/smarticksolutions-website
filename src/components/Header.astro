@@ -37,14 +37,11 @@ const productPrefixes = PRODUCT_MENU.map((p) => p.href);
 
       <!-- Logo -->
       <a href="/" class="flex-shrink-0" aria-label={SITE.name}>
-        <img
-          src="/logo.svg"
-          alt={SITE.name}
-          width="1149"
-          height="100"
-          class="h-5 min-[360px]:h-6 lg:h-8 w-auto"
-          loading="eager"
-        />
+        <!-- Phones get the stacked logo, so it leaves room in the header -->
+        <picture>
+          <source media="(min-width: 640px)" srcset="/logo.svg" width="1149" height="100" />
+          <img src="/logo-stacked.svg" alt={SITE.name} width="651" height="162" class="h-10 sm:h-6 lg:h-8 w-auto" />
+        </picture>
       </a>
 
       <!-- Desktop nav -->

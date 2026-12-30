@@ -5,19 +5,90 @@ import Footer from '../components/Footer.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import CTABanner from '../components/CTABanner.astro';
 import Testimonial from '../components/Testimonial.astro';
+import PainPoints from '../components/PainPoints.astro';
+import MenuIcon from '../components/MenuIcon.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import AudienceCards from '../components/home/AudienceCards.astro';
-import DayAtTheDoor from '../components/home/DayAtTheDoor.astro';
-import FeatureGrid from '../components/home/FeatureGrid.astro';
-import Sectors from '../components/home/Sectors.astro';
-import WhyChooseProducts from '../components/home/WhyChooseProducts.astro';
 import { SITE } from '../config/site';
 import { SAFECAREHUB_DEMO_URL } from '../data/products';
+
+const glance = [
+  { icon: 'users', title: 'Since 2020', text: 'A founder-led UK software company, registered in England and Wales (No. 12768446).' },
+  { icon: 'pin', title: 'Hosted in the UK', text: 'On Microsoft Azure, UK South.' },
+  { icon: 'shield', title: 'Built around the EYFS', text: 'Collection, attendance, visitors, evacuation and ratios.' },
+  { icon: 'link', title: 'Two products', text: 'SafeCareHub for childcare settings, and SafeGate for software companies.' },
+];
+
+const problems = [
+  {
+    pain: 'Is your paper register right at this moment?',
+    detail: 'A book only knows what someone remembered to write. In a fire drill, or when an inspector asks, gaps show.',
+    answer: 'Each sign-in and sign-out is recorded as it happens, and the list of who is on site is on any staff phone.',
+  },
+  {
+    pain: 'Are you copying the same names from one system to another?',
+    detail: 'Separate books, spreadsheets and apps mean writing things twice, and nobody sees the whole day.',
+    answer: 'The door, the register, visitors and rotas share one set of records.',
+  },
+  {
+    pain: 'What happens when someone new is on the door?',
+    detail: 'They may face an adult they have never met, with no quick way to check.',
+    answer: 'Anyone unexpected is held, staff are alerted and the parent is asked. Staff make the final decision.',
+  },
+  {
+    pain: 'Thinking of building it yourself?',
+    detail: 'A kiosk means devices, cameras, lost connections and updates. Face data adds duties under UK GDPR. It becomes a second product to look after.',
+    answer: 'SafeGate gives your software a branded kiosk, connected by API.',
+  },
+];
+
+const outcomes = [
+  {
+    title: 'Safer handovers',
+    items: [
+      { name: 'Verified collection', what: 'Holds anyone unexpected, alerts staff and asks the parent from their phone. Staff make the final decision.', why: 'The same checks run whoever is on shift.' },
+      { name: 'Parent links', what: 'Sends a link by text or email. No account, no password.', why: 'Parents can answer quickly, or say who is collecting before that person arrives.' },
+      { name: 'Staff alerts', what: 'Shows alerts in the portal and on staff phones, without a child’s name.', why: 'Problems are seen without giving away who they are about.' },
+    ],
+  },
+  {
+    title: 'Records ready for inspection',
+    items: [
+      { name: 'Live register', what: 'Records each sign-in and sign-out as it happens.', why: 'The EYFS asks for a daily record of attendance.' },
+      { name: 'Ratios and rotas', what: 'Shows staff-to-child ratios for each room, and checks rotas against bookings.', why: 'You see a gap before it becomes a problem.' },
+      { name: 'Visitor management', what: 'Keeps your visitor book, with optional passes.', why: 'You know who came in, and why.' },
+      { name: 'Fire drills', what: 'Lists everyone on site from any phone and keeps a record.', why: 'Nobody depends on a clipboard by the door.' },
+    ],
+  },
+  {
+    title: 'Less admin',
+    items: [
+      { name: 'Universal Credit receipts', what: 'Makes receipts from your bank statement.', why: 'Parents get proof of payment without an afternoon of typing.' },
+    ],
+  },
+  {
+    title: 'Access for your own platform (SafeGate)',
+    items: [
+      { name: 'White-label kiosk', what: 'Carries your customer’s logo, colours and theme.', why: 'You do not build or maintain a kiosk.' },
+      { name: 'Ways to sign in', what: 'QR card, keyfob, staff sign-in, or optional face recognition.', why: 'Nobody is left outside because of a camera or a choice.' },
+      { name: 'API and webhooks', what: 'Keeps people in step and sends events to your system as they happen.', why: 'Your screens and records stay up to date.' },
+    ],
+  },
+];
+
+const data = [
+  { title: 'Hosted in the UK', text: 'On Microsoft Azure in UK South.' },
+  { title: 'Face recognition is a choice', text: 'For children it is off by default, switches on only with a parent’s consent, and the face data is erased at once if consent is withdrawn.' },
+  { title: 'A child’s objection wins', text: 'A child’s own objection is recorded and always wins.' },
+  { title: 'Photos', text: 'Not kept unless your setting chooses to keep them.' },
+  { title: 'Team logins', text: 'Roles and one-time codes, and each person sees only their own sites.' },
+  { title: 'Your paperwork', text: 'An impact assessment, consent forms, a parents’ leaflet, privacy notice wording and a data processing agreement.' },
+];
 ---
 
 <BaseLayout
   title="Safeguarding and Sign-In Software UK"
-  description="UK safeguarding software: SafeCareHub for nurseries, clubs and childcare centres, and SafeGate, a white-label sign-in and visitor API for software companies."
+  description="UK safeguarding software: SafeCareHub for childcare settings, and SafeGate, a white-label sign-in and visitor API for software companies."
 >
   <!-- JSON-LD: WebSite -->
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -43,19 +114,94 @@ import { SAFECAREHUB_DEMO_URL } from '../data/products';
   <Header />
   <main id="main-content">
     <HomeHero />
+
+    <section class="py-12 md:py-14 bg-navy-dark" aria-label="Smartick Solutions at a glance">
+      <div class="container-custom">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {glance.map((fact) => (
+            <li class="reveal flex items-start gap-4">
+              <MenuIcon name={fact.icon} />
+              <div>
+                <p class="font-extrabold text-white">{fact.title}</p>
+                <p class="text-navy-100 text-sm mt-1 leading-snug">{fact.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <PainPoints
+      label="What goes wrong at the door"
+      title="The problems we work on."
+      answerLabel="With Smartick"
+      items={problems}
+    />
+
+    <section class="py-16 md:py-24 bg-white" aria-labelledby="outcomes-heading">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">What you get</p>
+          <h2 id="outcomes-heading" class="section-title">What changes for your organisation.</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12 items-start">
+          {outcomes.map((group) => (
+            <div class="card p-5 md:p-7 reveal">
+              <h3 class="text-lg md:text-xl font-extrabold text-navy-dark">{group.title}</h3>
+              <dl class="mt-4 space-y-4">
+                {group.items.map((item) => (
+                  <div class="border-l-4 border-navy-100 pl-4">
+                    <dt class="font-bold text-navy-dark">{item.name}</dt>
+                    <dd class="text-sm text-gray-600 mt-1 leading-relaxed">{item.what}</dd>
+                    <dd class="max-md:hidden text-sm text-navy mt-1"><span class="font-bold">Why it matters:</span> {item.why}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-navy-50" aria-labelledby="data-heading">
+      <div class="container-custom">
+        <div class="max-w-2xl reveal">
+          <p class="section-label">Your data</p>
+          <h2 id="data-heading" class="section-title">UK GDPR, security and hosting.</h2>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 md:mt-12">
+          {data.map((item) => (
+            <div class="border-l-4 border-navy-200 pl-4 reveal">
+              <dt class="font-bold text-navy-dark">{item.title}</dt>
+              <dd class="text-sm text-gray-600 mt-1 leading-relaxed">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/safecarehub/safeguarding-and-data-protection" class="inline-flex items-center gap-1 mt-8 text-sm font-bold text-navy hover:text-scarlet transition-colors">How we look after children&rsquo;s data &rarr;</a>
+      </div>
+    </section>
+
     <AudienceCards />
-    <DayAtTheDoor />
-    <FeatureGrid />
-    <Sectors />
-    <WhyChooseProducts />
+
+    <section class="py-16 md:py-20 bg-gray-50" aria-labelledby="why-heading">
+      <div class="container-custom">
+        <div class="max-w-3xl reveal">
+          <p class="section-label">Why Smartick</p>
+          <h2 id="why-heading" class="section-title">You talk to the people who build it.</h2>
+          <p class="section-subtitle max-w-none">A busy door at home time is a hard test: collection duties, evacuations and parental consent all meet there. We built SafeCareHub around those moments, and SafeGate is the gate inside it.</p>
+          <a href="/about" class="inline-flex items-center gap-1 mt-6 text-sm font-bold text-navy hover:text-scarlet transition-colors">About Smartick Solutions &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <BlogPreview />
     <Testimonial />
 
     <CTABanner
       title="Want to see it working?"
-      subtitle="Book a demo and we will show you the kiosk, the register and the parent links."
+      subtitle="A short walkthrough of SafeCareHub or SafeGate."
       primaryCta={{ label: 'Book a demo', href: SAFECAREHUB_DEMO_URL }}
-      secondaryCta={{ label: 'Explore SafeCareHub', href: '/safecarehub' }}
+      secondaryCta={{ label: 'Contact us', href: '/contact' }}
     />
   </main>
   <Footer />

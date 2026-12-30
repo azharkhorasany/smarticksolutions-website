@@ -11,14 +11,6 @@ export interface Testimonial {
   colour: string;
 }
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Smartick Solutions transformed how we run our operations. The custom system they built replaced three separate tools we were cobbling together — and the time saving has been extraordinary. They were professional, transparent, and delivered exactly what they promised. We will continue to work with them for the automation of our other processes.",
-    name: "Amjad Khan",
-    role: "CEO",
-    company: "A2Z Learning Centre Ltd",
-    initials: "AK",
-    colour: "bg-navy",
-  },
-];
+// Empty hides the section. Amjad Khan (CEO) comes back with a new quote once
+// their centre has moved to SafeCareHub.
+export const testimonials: Testimonial[] = [];
