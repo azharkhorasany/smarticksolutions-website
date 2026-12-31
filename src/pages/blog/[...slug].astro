@@ -5,6 +5,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import { SITE } from '../../config/site';
+import { SAFECAREHUB_DEMO_URL } from '../../data/products';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -204,8 +205,8 @@ const relatedPosts = allPosts
               </svg>
               Back to all articles
             </a>
-            <a href="/contact" class="btn-primary text-sm">
-              Discuss a Project
+            <a href={SAFECAREHUB_DEMO_URL} class="btn-primary text-sm">
+              Book a demo
             </a>
           </div>
         </div>
