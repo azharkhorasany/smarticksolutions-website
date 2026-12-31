@@ -87,7 +87,7 @@ const data = [
 ---
 
 <BaseLayout
-  title="Safeguarding and Sign-In Software UK"
+  title="Safeguarding Software and Sign-In UK"
   description="UK safeguarding software: SafeCareHub for childcare settings, and SafeGate, a white-label sign-in and visitor API for software companies."
 >
   <!-- JSON-LD: WebSite -->
@@ -106,7 +106,6 @@ const data = [
     "@type": "Organization",
     "name": SITE.name,
     "url": SITE.url,
-    "email": SITE.email,
     "address": { "@type": "PostalAddress", "addressCountry": "GB" },
     "sameAs": [SITE.linkedin],
   })} />
@@ -142,7 +141,7 @@ const data = [
       <div class="container-custom">
         <div class="max-w-2xl reveal">
           <p class="section-label">What you get</p>
-          <h2 id="outcomes-heading" class="section-title">What changes for your organisation.</h2>
+          <h2 id="outcomes-heading" class="section-title">What our safeguarding software changes.</h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12 items-start">
           {outcomes.map((group) => (
@@ -177,6 +176,11 @@ const data = [
             </div>
           ))}
         </dl>
+        <p class="text-sm text-gray-600 mt-8">
+          Official guidance: <a href="https://www.gov.uk/government/publications/early-years-foundation-stage-framework--2" target="_blank" rel="noopener noreferrer" class="font-bold text-navy underline hover:text-scarlet">EYFS statutory framework (GOV.UK)</a>,
+          <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer" class="font-bold text-navy underline hover:text-scarlet">UK GDPR guidance (ICO)</a> and
+          <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/" target="_blank" rel="noopener noreferrer" class="font-bold text-navy underline hover:text-scarlet">biometric recognition guidance (ICO)</a>.
+        </p>
         <a href="/safecarehub/safeguarding-and-data-protection" class="inline-flex items-center gap-1 mt-8 text-sm font-bold text-navy hover:text-scarlet transition-colors">How we look after children&rsquo;s data &rarr;</a>
       </div>
     </section>

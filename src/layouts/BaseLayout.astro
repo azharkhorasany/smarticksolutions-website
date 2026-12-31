@@ -4,6 +4,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import BackToTop from '../components/BackToTop.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface BreadcrumbItem {
   name: string;
@@ -62,7 +63,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
 
     <!-- Security headers (via meta where HTTP headers unavailable on GitHub Pages) -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; form-action https://api.web3forms.com 'self'; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; form-action https://api.web3forms.com 'self'; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self';" />
 
     <!-- Primary SEO -->
     <title>{pageTitle}</title>
@@ -105,12 +106,13 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
       "name": SITE.name,
       "url": SITE.url,
       "logo": `${SITE.url}/logo.png`,
-      "email": SITE.email,
       "sameAs": [SITE.linkedin],
       "address": {
         "@type": "PostalAddress",
-        "addressCountry": "GB",
-        "addressRegion": "England"
+        "streetAddress": "Hare House, 732 Whittingham Lane",
+        "addressLocality": "Preston",
+        "postalCode": "PR3 2JJ",
+        "addressCountry": "GB"
       },
       "description": SITE.description,
     })} />
@@ -124,6 +126,17 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
     <slot />
     <BackToTop />
     <ImageLightbox />
+    <CookieConsent />
+
+    <!-- Email links: built here so the address is not in the page source -->
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('a[data-email-user]').forEach((a) => {
+        const address = `${a.dataset.emailUser}@${a.dataset.emailDomain}`;
+        a.href = `mailto:${address}`;
+        const text = a.querySelector('[data-email-text]');
+        if (text) text.textContent = address;
+      });
+    </script>
 
     <!-- Scroll reveal -->
     <script>

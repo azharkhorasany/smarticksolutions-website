@@ -1,10 +1,11 @@
 ---
+import { EMAIL_LINK, EMAIL_TEXT } from '../config/email';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 
-const lastUpdated = '29 December 2026';
+const lastUpdated = '31 December 2026';
 ---
 
 <BaseLayout
@@ -36,7 +37,7 @@ const lastUpdated = '29 December 2026';
             Smartick Solutions Ltd is a software company registered in England and Wales. We make and run two products: Smartick SafeCareHub, a safeguarding platform for childcare centres, nurseries, clubs and tuition centres, and Smartick SafeGate, a sign-in and sign-out gate for software companies.
           </p>
           <p>
-            When this policy refers to "we", "us", or "our", it means Smartick Solutions Ltd. You can contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+            When this policy refers to "we", "us", or "our", it means Smartick Solutions Ltd. You can contact us at <a {...EMAIL_LINK}><span data-email-text>{EMAIL_TEXT}</span></a>.
           </p>
           <p>
             This policy has two parts. The first sections cover our website and our business dealings with you. The section <a href="#our-products">Our Products</a> explains how we handle personal data when a childcare setting or software company uses SafeCareHub or SafeGate.
@@ -49,7 +50,19 @@ const lastUpdated = '29 December 2026';
             <li><strong>Email correspondence</strong> — any personal data contained in emails you send to us.</li>
             <li><strong>Business enquiries</strong> — information you share with us during discovery calls or meetings.</li>
           </ul>
-          <p>We do not use cookies for tracking or analytics, and we do not run advertising on our website. Our website does not require you to create an account.</p>
+          <p>We do not run advertising on our website, and our website does not require you to create an account. If you accept cookies, we also collect information about your visit, as described in <a href="#cookies">Cookies and analytics</a>.</p>
+
+          <h2 id="cookies">Cookies and analytics</h2>
+          <p>We use Google Analytics to understand how people find and use our website, so we can improve it. It runs only if you accept cookies. If you reject them, or make no choice, nothing is loaded from Google Analytics. We rely on your <strong>consent</strong>.</p>
+          <p>If you accept, Google Analytics records:</p>
+          <ul>
+            <li>The pages you visit and what you do on them, such as scrolling and following links.</li>
+            <li>How you reached us, for example from a search engine, another website or an AI assistant.</li>
+            <li>Your approximate location, and the type of device and browser you use.</li>
+            <li>Whether you sent us a message with the contact form. The message itself is not sent to Google.</li>
+          </ul>
+          <p>It sets two cookies, <code>_ga</code> and <code>_ga_9D6K03NGNP</code>, which last for up to 2 years. Google processes this information for us and may do so outside the UK, using the safeguards that UK data protection law requires. Visit data is kept in Google Analytics for no longer than 14 months.</p>
+          <p>We remember your choice in your browser’s local storage. You can change it at any time using <strong>Cookie settings</strong> at the bottom of any page. Rejecting removes the Google Analytics cookies.</p>
 
           <h2>How We Use Your Personal Data</h2>
           <p>We use personal data you provide for the following purposes:</p>
@@ -73,6 +86,7 @@ const lastUpdated = '29 December 2026';
           <p>We use the following third-party services which may process data on our behalf:</p>
           <ul>
             <li><strong>Web3Forms</strong> — processes contact form submissions. Submissions are delivered to our email inbox. Web3Forms does not store submitted data beyond delivery.</li>
+            <li><strong>Google Analytics</strong> — measures visits to our website, only if you accept cookies.</li>
           </ul>
 
           <h2 id="our-products">Our Products (SafeCareHub and SafeGate)</h2>
@@ -151,7 +165,7 @@ const lastUpdated = '29 December 2026';
             <li><strong>Right to object</strong> — you can object to processing based on legitimate interests.</li>
           </ul>
           <p>These rights apply to the personal data we hold as controller (for example, your website enquiry). For data held in SafeCareHub or SafeGate, please contact the setting that uses the product, as explained in <a href="#our-products">Our Products</a>.</p>
-          <p>To exercise any of these rights, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We will respond within 30 days.</p>
+          <p>To exercise any of these rights, contact us at <a {...EMAIL_LINK}><span data-email-text>{EMAIL_TEXT}</span></a>. We will respond within 30 days.</p>
           <p>If you believe we have not handled your data correctly, you have the right to lodge a complaint with the <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">Information Commissioner's Office (ICO)</a>.</p>
 
           <h2>Data Security</h2>
@@ -164,8 +178,9 @@ const lastUpdated = '29 December 2026';
           <p>For any privacy-related questions or to exercise your data rights, contact us at:</p>
           <p>
             <strong>Smartick Solutions Ltd</strong><br />
-            Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
-            {SITE.registered}
+            Email: <a {...EMAIL_LINK}><span data-email-text>{EMAIL_TEXT}</span></a><br />
+            {SITE.registered}<br />
+            Registered office: {SITE.address}
           </p>
 
         </div>

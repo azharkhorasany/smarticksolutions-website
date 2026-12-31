@@ -8,7 +8,11 @@ export const SITE = {
   email: "hello@smarticksolutions.co.uk",
   linkedin: "https://www.linkedin.com/company/smartick-solutions-ltd",
   registered: "Registered in England & Wales",
+  /** Registered office, which company websites must show. */
+  address: "Hare House, 732 Whittingham Lane, Preston, United Kingdom, PR3 2JJ",
   ogImage: "/og-image.png",
+  /** Google Analytics measurement ID. Used only after the visitor accepts cookies. */
+  gaId: "G-9D6K03NGNP",
 };
 
 export interface NavLink {

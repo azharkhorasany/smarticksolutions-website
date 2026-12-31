@@ -48,7 +48,8 @@ const widthClass = variant === 'phone' ? 'max-w-[250px] mx-auto' : 'w-full';
       <Image
         src={src}
         alt={alt}
-        widths={[400, 700, 1100]}
+        width={Math.min(src.width, 700)}
+        widths={[400, 560, 700, 1100]}
         sizes={variant === 'phone' ? '250px' : sizes}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"

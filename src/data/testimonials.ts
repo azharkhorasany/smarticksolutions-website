@@ -11,6 +11,15 @@ export interface Testimonial {
   colour: string;
 }
 
-// Empty hides the section. Amjad Khan (CEO) comes back with a new quote once
-// their centre has moved to SafeCareHub.
-export const testimonials: Testimonial[] = [];
+// Empty hides the section. Publish only words the person has agreed to.
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      'SafeCareHub gives us a clear view of who is in our building. Sign-in, collection and our records are in one place, and the team behind it are professional and straightforward to deal with.',
+    name: 'Amjad Khan',
+    role: 'CEO',
+    company: 'A2Z Learning Centre Ltd',
+    initials: 'AK',
+    colour: 'bg-navy',
+  },
+];

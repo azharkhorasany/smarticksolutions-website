@@ -6,6 +6,8 @@ import sitemapOptions from './integrations/sitemap-options.mjs';
 
 export default defineConfig({
   site: 'https://smarticksolutions.co.uk',
+  // Put the CSS in each page, so there is no separate file to wait for before it shows
+  build: { inlineStylesheets: 'always' },
   redirects: {
     // Pricing is hidden until prices are ready: the page is kept as src/pages/_pricing.astro.
     // When it comes back, rename that file to pricing.astro, restore the Pricing link in NAV_LINKS (src/config/site.ts) and delete this redirect.

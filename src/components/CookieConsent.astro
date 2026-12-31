@@ -1,0 +1,87 @@
+---
+// Asks before using Google Analytics. Nothing from Google is loaded until the visitor accepts.
+// Included once in BaseLayout; the footer's "Cookie settings" button reopens it.
+import { SITE } from '../config/site';
+---
+
+<section
+  id="cookie-banner"
+  hidden
+  aria-labelledby="cookie-title"
+  data-ga-id={SITE.gaId}
+  data-host={new URL(SITE.url).hostname}
+  class="fixed inset-x-0 bottom-0 z-[60] border-t border-navy-100 bg-white shadow-navy-lg"
+>
+  <div class="container-custom py-4 md:flex md:items-center md:justify-between md:gap-8">
+    <div class="max-w-3xl">
+      <h2 id="cookie-title" class="text-base font-extrabold text-navy-dark">Cookies on this website</h2>
+      <p class="mt-1 text-sm text-gray-600">
+        We would like to use Google Analytics cookies to see how people find and use this website. We only set them if you accept.
+        <a href="/privacy-policy#cookies" class="font-semibold text-navy underline">Read more</a>.
+      </p>
+    </div>
+    <div class="mt-3 grid grid-cols-2 gap-3 md:mt-0 md:flex md:flex-shrink-0">
+      <button type="button" data-cookie-choice="denied" class="rounded-lg border-2 border-navy px-6 py-2.5 text-sm font-bold text-navy hover:bg-navy-50">Reject</button>
+      <button type="button" data-cookie-choice="granted" class="rounded-lg border-2 border-navy px-6 py-2.5 text-sm font-bold text-navy hover:bg-navy-50">Accept</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const banner = document.getElementById('cookie-banner') as HTMLElement;
+  const gaId = banner.dataset.gaId as string;
+  const KEY = 'cookie-consent';
+  const w = window as unknown as Record<string, any>;
+
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const save = (value: string) => { try { localStorage.setItem(KEY, value); } catch {} };
+
+  const startAnalytics = () => {
+    // Only the live site reports, so local testing does not show up in the figures
+    if (location.hostname !== banner.dataset.host) return;
+    w['ga-disable-' + gaId] = false;
+    w.dataLayer = w.dataLayer || [];
+    const gtag = function (..._args: unknown[]) { w.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    // The contact form comes back to /contact?success=true once it has been sent
+    if (location.pathname.startsWith('/contact') && new URLSearchParams(location.search).get('success') === 'true') {
+      gtag('event', 'generate_lead');
+    }
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.appendChild(script);
+  };
+
+  const removeCookies = () => {
+    w['ga-disable-' + gaId] = true;
+    const domain = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
+      for (const d of ['', `; domain=${domain}`, `; domain=.${domain}`]) {
+        document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+      }
+    });
+  };
+
+  banner.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((button) =>
+    button.addEventListener('click', () => {
+      const before = read();
+      const choice = button.dataset.cookieChoice as string;
+      save(choice);
+      banner.hidden = true;
+      if (choice === 'granted' && before !== 'granted') startAnalytics();
+      if (choice === 'denied') {
+        removeCookies();
+        // Reload so a running Google script stops
+        if (before === 'granted') location.reload();
+      }
+    })
+  );
+
+  document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => { banner.hidden = false; }));
+
+  const choice = read();
+  if (choice === 'granted') startAnalytics();
+  else if (choice !== 'denied') banner.hidden = false;
+</script>
