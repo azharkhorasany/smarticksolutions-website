@@ -180,3 +180,9 @@
     transform: none;
   }
 }
+
+/* Blog tables: tighter on the narrowest phones so they do not push the page sideways */
+@media (max-width: 359px) {
+  .prose table { font-size: 0.8125rem; }
+  .prose :is(th, td) { padding-left: 0.25rem; padding-right: 0.25rem; overflow-wrap: anywhere; }
+}
