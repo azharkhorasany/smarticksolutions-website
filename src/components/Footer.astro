@@ -138,7 +138,7 @@ const year = new Date().getFullYear();
     <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <p class="text-xs text-gray-400">Registered office: {SITE.address}</p>
       <div class="text-xs text-gray-400 md:text-right">
-        <p>© {year} {SITE.name}. All rights reserved.</p>
+        <p>© <span data-year>{year}</span> {SITE.name}. All rights reserved.</p>
         <p class="mt-1">{SITE.registered}. Company No. 12768446</p>
         <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 md:justify-end">
           <a href="/privacy-policy" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
@@ -149,6 +149,13 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  // The build year goes stale after 31 December, so show the current year.
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
 
 <style>
   .f-dots {
